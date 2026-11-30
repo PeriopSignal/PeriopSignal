@@ -1,7 +1,52 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-11-26T09:13:24+00:00",
+ "generatedAt": "2026-11-30T09:09:10+00:00",
  "posts": [
+  {
+   "id": "jama-2026-vital-tiva-vs-volatile-noncardiac",
+   "date": "2026-08-12",
+   "dateApprox": false,
+   "addedAt": "2026-11-29",
+   "journal": "JAMA",
+   "jshort": "JAMA",
+   "kind": "RCT",
+   "topics": [
+    "general"
+   ],
+   "headline": "VITAL: propofol TIVA did not add days at home after major noncardiac surgery versus volatile anaesthesia in 2,508 older adults",
+   "summary": "A pragmatic open-label trial in 49 UK NHS hospitals randomized patients aged 50 or older having elective major noncardiac surgery to maintenance with propofol TIVA or a volatile agent, leaving all other care to the clinician.",
+   "takeHome": [
+    "TIVA did not improve days alive and at home at 30 days: mean 22.5 vs 22.4 days, incidence rate ratio 1.00 (95% CI 0.99-1.02).",
+    "No differences in days at home at 90 days, mortality to 6 months, QoR-15 at day 3, day-3 delirium or major complications (12.4% overall).",
+    "TIVA patients reported less thirst, hoarseness and nausea and vomiting; both cases of probable unintentional awareness occurred with TIVA."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Whether propofol TIVA or a volatile agent is the better maintenance choice has been argued for decades, with claims about recovery quality, delirium, cancer recurrence and sustainability. VITAL is the large pragmatic test of the patient-centred question: does the choice change how quickly older patients get home and stay there?\n\n**What they did.** Between January 2022 and April 2024, 2,508 patients aged 50 or older (mean age 67) scheduled for elective major noncardiac surgery in 49 NHS hospitals were randomized 1:1 to TIVA with a propofol infusion or volatile-based maintenance. The trial was open label, and everything else, including depth monitoring and analgesia, was left to the anaesthetist. The primary outcome was days alive and at home at 30 days.\n\n**What they found.**\n- Days alive and at home at 30 days: 22.5 vs 22.4 (IRR 1.00, 95% CI 0.99-1.02; adjusted P = .68).\n- No difference at 90 days, in 30-day, 90-day or 6-month mortality, in QoR-15 at day 3 or in major complications.\n- Most patients (87.6%) had no delirium at day 3, with similar rates in both arms.\n- Thirst, hoarseness and PONV were less common with TIVA; the two probable awareness cases were both in the TIVA arm.\n\n**Caveats.** Clinicians knew the allocation, care was otherwise unprotocolized, and the population was elective UK surgery; cancer outcomes and cardiac surgery are outside its scope. We could read only the abstract, which lists no limitations.\n\n**For anesthesiologists.** For older adults having major noncardiac surgery, the maintenance agent does not move a hard patient-centred recovery outcome, so either technique is defensible. Choose TIVA where PONV, airway irritation or malignant hyperthermia risk argue for it, and take the awareness signal seriously: with propofol infusions, processed EEG and line checks matter.",
+   "url": "https://doi.org/10.1001/jama.2026.11065",
+   "impact": 3,
+   "trialName": "VITAL",
+   "firstAuthor": "Jhanji",
+   "title": "Total Intravenous vs Volatile Inhalational Anesthesia for Major Noncardiac Surgery: A Randomized Clinical Trial",
+   "glance": {
+    "design": "Pragmatic open-label multicentre RCT, 49 UK NHS hospitals",
+    "n": "2,508 adults aged 50 or older having elective major noncardiac surgery",
+    "outcome": "Days alive and at home at 30 days",
+    "result": "22.5 vs 22.4 days, IRR 1.00 (95% CI 0.99-1.02); no difference"
+   },
+   "quiz": {
+    "question": "In VITAL, 2,508 adults aged 50 or older having major noncardiac surgery were randomized to propofol TIVA or volatile maintenance. What happened to days alive and at home at 30 days?",
+    "options": [
+     "TIVA added about two days at home, driven by less delirium",
+     "Volatile maintenance added about one day at home through faster discharge",
+     "No difference: 22.5 vs 22.4 days, incidence rate ratio 1.00",
+     "TIVA added days at home only in patients over 75 years"
+    ],
+    "answer": 2,
+    "explanation": "Days alive and at home were 22.5 vs 22.4 (IRR 1.00, 95% CI 0.99-1.02), and delirium was similar between arms, so the delirium option is wrong. TIVA did reduce thirst, hoarseness and PONV. The trial was open label."
+   }
+  },
   {
    "id": "lrm-2026-fissh-ringers-lactate-vs-saline-septic-shock",
    "date": "2026-11-24",
@@ -227,7 +272,7 @@
     "cardiac",
     "echo"
    ],
-   "headline": "TRI-FR extended follow-up: tricuspid TEER cuts heart failure hospitalization or death over a median 31 months",
+   "headline": "TRI-FR 31-month follow-up: tricuspid TEER cuts HF hospitalizations; CV death or surgery alone did not differ",
    "summary": "The French randomized trial of 300 patients with severe symptomatic tricuspid regurgitation, comparing transcatheter edge-to-edge repair plus medical therapy with medical therapy alone, now reports clinical events over a median follow-up of 30.8 months.",
    "takeHome": [
     "T-TEER plus optimized medical therapy reduced first composite events (HF hospitalization, tricuspid surgery, CV death) vs medical therapy alone: HR 0.56 (0.36-0.88).",
@@ -2194,9 +2239,14 @@
     "Renal replacement therapy initiation was lower with bicarbonate: RR 0.74 (95% CrI 0.59-0.98), posterior probability of benefit 97.2%",
     "Effects on other outcomes were small or imprecise with no consistent safety signal; further trials should define who is most likely to benefit"
    ],
-   "authorLimitations": [],
+   "authorLimitations": [
+    "Only four trials were available, limiting precision for several outcomes and for heterogeneity estimates.",
+    "The trials enrolled clinically distinct populations, which may limit how well the pooled estimates generalise.",
+    "BICAR-ICU and BICARICU-2 enrolled more severe acidaemia (BICARICU-2 also stage 2-3 AKI); SODa-BIC enrolled milder acidaemia without advanced AKI.",
+    "The Bayesian framework cannot overcome the limitations of the underlying evidence, including few trials and clinical heterogeneity."
+   ],
    "takeHomeBy": "authors",
-   "authorBasis": "abstract",
+   "authorBasis": "full text",
    "deepDive": "**Why it matters.** Recent trials pulled in different directions: BICARICU-2 reported less dialysis, while SODa-BIC found no gain in kidney outcomes or death. This pooled analysis, searched through April 2026, gives a single estimate to set against those headlines.\n\n**What they did.** A systematic review of MEDLINE, Embase and CENTRAL, with Bayesian random-effects pooling of RCTs of IV sodium bicarbonate against placebo or usual care in adult ICU patients with metabolic acidosis. The abstract does not name the four trials.\n\n**What they found.**\n- Short-term mortality: RR 0.94 (95% CrI 0.73-1.22), a 72.1% probability of benefit.\n- RRT initiation: RR 0.74 (95% CrI 0.59-0.98), a 97.2% probability of benefit.\n- Other outcomes were small or imprecise, and no consistent safety signal appeared.\n\n**Caveats.** Only four trials, so the mortality interval still spans a meaningful benefit and meaningful harm. The decision to start RRT is made by clinicians and can follow the numbers on the gas, so a lower start rate is not automatically better kidney biology. We read the abstract only; it gives no pH thresholds or subgroup results.\n\n**For the anesthesiologist.** This does not make bicarbonate routine for acidosis in the shocked patient, in the OR or the ICU. It does support considering it when the question is avoiding or delaying dialysis, with eyes open: it adds a sodium load and generates CO2 that your ventilation has to clear.",
    "url": "https://doi.org/10.1007/s00134-026-08602-3",
    "impact": 1,

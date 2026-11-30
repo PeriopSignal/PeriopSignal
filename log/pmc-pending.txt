@@ -25,7 +25,6 @@ lancet-2026-prospect-prone-hfov-pards | 42956771 | PMID; NIH-funded, no PMC copy
 hepatology-2026-global-aclf-consensus-definitions | 42960623 | PMID; no PMC copy yet; criteria read from news and society coverage
 circ-2026-season-ar-tavr-pure-ar | 42965504 | PMID; no PMC copy yet
 nejm-2026-progress-tavr-moderate-as | 42970708 | PMID; no PMC copy yet
-icm-2026-bicarbonate-bayesian-meta-analysis | 42970124 | PMID; no PMC copy yet
 lancet-2026-iris-main-left-main-pci-cabg | 42976899 | PMID; no PMC copy yet
 eja-2026-sugammadex-neostigmine-165-rct-meta | 42973066 | PMID; no PMC copy yet
 bmj-2026-topic-2-paravertebral-vs-epidural-thoracotomy | 42988384 | PMID; no PMC copy yet
@@ -34,3 +33,7 @@ bmj-2026-lma-vs-ett-pediatric-adenotonsillectomy | 42982504 | PMID; no PMC copy 
 lancet-2026-dapt-shock-ami-cangrelor-vs-crushed-ticagrelor | 42998670 | PMID; no PMC copy yet
 jama-2026-ischemia-extend-long-term-survival | 42998244 | PMID; no PMC copy yet
 nejm-2026-pepper-aspirin-rivaroxaban-warfarin-arthroplasty | 43013818 | PMID; no PMC copy yet
+jama-2026-vital-tiva-vs-volatile-noncardiac | 42584898 | PMID; embargoed
+jama-2026-pitstop-prehospital-ceftriaxone-sepsis | PMC13798123 | PMC full text empty; BioC not reachable this run
+jama-2026-pitstop-prehospital-fluids-sepsis | PMC13798122 | PMC full text empty; BioC not reachable this run
+lrm-2026-fissh-ringers-lactate-vs-saline-septic-shock | 43078115 | PMID; no PMC copy yet
