@@ -28,7 +28,7 @@
    "impact": 3,
    "trialName": "VITAL",
    "firstAuthor": "Jhanji",
-   "title": "Total Intravenous vs Volatile Inhalational Anesthesia for Major Noncardiac Surgery: A Randomized Clinical Trial",
+   "title": "Total Intravenous vs Volatile Inhalational Anesthesia for Major Noncardiac Surgery",
    "glance": {
     "design": "Pragmatic open-label multicentre RCT, 49 UK NHS hospitals",
     "n": "2,508 adults aged 50 or older having elective major noncardiac surgery",
@@ -51,6 +51,29 @@
     "seconds": 202,
     "bytes": 1616108,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Total Intravenous vs Volatile Inhalational Anesthesia for Major Noncardiac Surgery",
+    "authors": [
+     "Jhanji S",
+     "Booth K",
+     "Hiller L",
+     "Braun J",
+     "Dunn J",
+     "Eggleston L",
+     "Fenton-May L",
+     "Frempong S",
+     "Gilchrist K",
+     "Jacques C",
+     "Jefford M",
+     "Kandiyali R"
+    ],
+    "journal": "JAMA",
+    "doi": "10.1001/jama.2026.11065",
+    "year": 2026,
+    "volume": "336",
+    "issue": "12",
+    "pages": "1039"
    }
   },
   {
