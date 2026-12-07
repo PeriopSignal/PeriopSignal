@@ -1,4 +1,8 @@
-[0;93m2026-11-30 09:09:42.073371052 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-1 post(s) to synthesize with kokoro:af_heart
-  jama-2026-vital-tiva-vs-volatile-noncardiac: 202 s, 1578 KB, 65 s to make
-synthesized 1, failed 0, 2456 characters, 1 min
+[0;93m2026-12-07 09:13:38.397314385 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+5 post(s) to synthesize with kokoro:af_heart
+  lancet-2026-rocket-ketamine-chronic-postsurgical-pain: 239 s, 1866 KB, 94 s to make
+  anaesthesia-2026-euro-relax-deep-vs-standard-nmb: 191 s, 1492 KB, 73 s to make
+  jtcvs-2026-aats-sts-small-aortic-root-consensus: 150 s, 1172 KB, 58 s to make
+  jase-2026-ase-genetic-cardiomyopathies-imaging-guideline: 162 s, 1263 KB, 63 s to make
+  fda-2026-butterflybvm-bag-valve-mask-class-i-recall: 179 s, 1399 KB, 69 s to make
+synthesized 5, failed 0, 11292 characters, 6 min
