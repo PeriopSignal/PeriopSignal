@@ -47,6 +47,12 @@
     ],
     "answer": 0,
     "explanation": "Chronic pain or death at 3 months was 22.6% vs 24.6% (RR 0.91, 95.1% CI 0.83-1.01), short of the 25% reduction the trial sought, while psychomimetic effects were 28.0% vs 13.0%. Many ketamine infusions were stopped early, and cardiac surgery was not studied."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/lancet-2026-rocket-ketamine-chronic-postsurgical-pain.mp3",
+    "seconds": 239,
+    "bytes": 1910828,
+    "voice": "kokoro:af_heart"
    }
   },
   {
@@ -92,6 +98,12 @@
     ],
     "answer": 1,
     "explanation": "Suboptimal surgical conditions fell from 43.5% to 6.6%, but significant adverse events were 14.9% vs 18.3% (p=0.26) and postoperative outcomes were similar. Only standard insufflation pressure was tested."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/anaesthesia-2026-euro-relax-deep-vs-standard-nmb.mp3",
+    "seconds": 191,
+    "bytes": 1528364,
+    "voice": "kokoro:af_heart"
    }
   },
   {
@@ -121,7 +133,13 @@
    "impact": 1,
    "trialName": "",
    "firstAuthor": "Lau",
-   "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) expert consensus document: Surgical management of the small aortic root and annulus"
+   "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) expert consensus document: Surgical management of the small aortic root and annulus",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jtcvs-2026-aats-sts-small-aortic-root-consensus.mp3",
+    "seconds": 150,
+    "bytes": 1200812,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "jase-2026-ase-genetic-cardiomyopathies-imaging-guideline",
@@ -150,7 +168,13 @@
    "impact": 1,
    "trialName": "",
    "firstAuthor": "Woo",
-   "title": "Guidelines for the Multimodality Cardiovascular Imaging of Adult Patients with Genetic Cardiomyopathies: Recommendations from the American Society of Echocardiography in Collaboration with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Department of Cardiovascular Imaging of the Brazilian Society of Cardiology"
+   "title": "Guidelines for the Multimodality Cardiovascular Imaging of Adult Patients with Genetic Cardiomyopathies: Recommendations from the American Society of Echocardiography in Collaboration with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Department of Cardiovascular Imaging of the Brazilian Society of Cardiology",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jase-2026-ase-genetic-cardiomyopathies-imaging-guideline.mp3",
+    "seconds": 162,
+    "bytes": 1294124,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "fda-2026-butterflybvm-bag-valve-mask-class-i-recall",
@@ -179,7 +203,13 @@
    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/bag-valve-mask-resuscitator-recall-compact-medical-removes-and-updates-use-instructions-butterflybvm",
    "impact": 1,
    "trialName": "",
-   "firstAuthor": ""
+   "firstAuthor": "",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/fda-2026-butterflybvm-bag-valve-mask-class-i-recall.mp3",
+    "seconds": 179,
+    "bytes": 1432748,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "jama-2026-vital-tiva-vs-volatile-noncardiac",
