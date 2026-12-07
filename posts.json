@@ -53,6 +53,26 @@
     "seconds": 239,
     "bytes": 1910828,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial",
+    "authors": [
+     "Peyton PJ",
+     "Leslie K",
+     "Story DA",
+     "Myles PS",
+     "Chan MTV",
+     "Schug SA",
+     "Evered L",
+     "Sidiropoulos S",
+     "Phillips N",
+     "De Silva A",
+     "Braat S",
+     "Peyton PJ"
+    ],
+    "journal": "The Lancet",
+    "doi": "10.1016/s0140-6736(26)01764-2",
+    "year": 2026
    }
   },
   {
@@ -81,7 +101,7 @@
    "impact": 2,
    "trialName": "EURO-relax",
    "firstAuthor": "Snoek",
-   "title": "Deep vs. standard neuromuscular blockade and intra-operative safety in complex laparoscopic surgery: a multicentre randomised controlled trial",
+   "title": "Deep vs. standard neuromuscular blockade and intra‐operative safety in complex laparoscopic surgery: a multicentre randomised controlled trial*",
    "glance": {
     "design": "Multicentre RCT, European hospitals",
     "n": "723 adults having complex robotic or laparoscopic abdominal surgery",
@@ -104,6 +124,26 @@
     "seconds": 191,
     "bytes": 1528364,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Deep vs. standard neuromuscular blockade and intra‐operative safety in complex laparoscopic surgery: a multicentre randomised controlled trial*",
+    "authors": [
+     "Snoek M",
+     "Reijnders‐Boerboom G",
+     "Honing M",
+     "Díaz‐Cambronero O",
+     "van Velzen M",
+     "Martini C",
+     "Dell‐Kuster S",
+     "Broens S",
+     "Buder TF",
+     "Bevers R",
+     "Mazzinari G",
+     "Keijzer C"
+    ],
+    "journal": "Anaesthesia",
+    "doi": "10.1111/anae.70464",
+    "year": 2026
    }
   },
   {
@@ -139,6 +179,26 @@
     "seconds": 150,
     "bytes": 1200812,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) expert consensus document: Surgical management of the small aortic root and annulus",
+    "authors": [
+     "Lau C",
+     "Desai ND",
+     "Romano MA",
+     "Accola KD",
+     "Allen KB",
+     "Arnaoutakis G",
+     "Davies JE",
+     "El-Hamamsy I",
+     "Harrington KB",
+     "Fleischman F",
+     "Hui D",
+     "Kelly JJ"
+    ],
+    "journal": "The Journal of Thoracic and Cardiovascular Surgery",
+    "doi": "10.1016/j.jtcvs.2026.04.057",
+    "year": 2026
    }
   },
   {
@@ -174,6 +234,29 @@
     "seconds": 162,
     "bytes": 1294124,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Guidelines for the Multimodality Cardiovascular Imaging of Adult Patients with Genetic Cardiomyopathies: Recommendations from the American Society of Echocardiography in Collaboration with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Department of Cardiovascular Imaging of the Brazilian Society of Cardiology",
+    "authors": [
+     "Woo A",
+     "Doan TT",
+     "Abraham TP",
+     "Fine NM",
+     "Ignatowski D",
+     "Martinez H",
+     "Barros Pena JL",
+     "Sanborn DY",
+     "Spina S",
+     "Tavares de Melo MD",
+     "Tsang TSM",
+     "Vasquez Ortiz ZY"
+    ],
+    "journal": "Journal of the American Society of Echocardiography",
+    "doi": "10.1016/j.echo.2026.09.003",
+    "year": 2026,
+    "volume": "39",
+    "issue": "12",
+    "pages": "1103-1145"
    }
   },
   {
