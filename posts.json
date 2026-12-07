@@ -1,7 +1,186 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-11-30T09:09:10+00:00",
+ "generatedAt": "2026-12-07T09:12:44+00:00",
  "posts": [
+  {
+   "id": "lancet-2026-rocket-ketamine-chronic-postsurgical-pain",
+   "date": "2026-12-03",
+   "dateApprox": false,
+   "addedAt": "2026-12-06",
+   "journal": "Lancet",
+   "jshort": "Lancet",
+   "kind": "RCT",
+   "topics": [
+    "general",
+    "regional",
+    "thoracic"
+   ],
+   "headline": "ROCKet: perioperative ketamine failed to prevent chronic post-surgical pain and doubled psychomimetic effects",
+   "summary": "A placebo-controlled trial in 36 hospitals in Australia, New Zealand and Hong Kong gave adults having major noncardiac surgery a ketamine bolus and infusion for up to 72 hours, or saline, and asked about pain at 3 months.",
+   "takeHome": [
+    "Chronic post-surgical pain or death at 3 months: 22.6% with ketamine vs 24.6% with placebo (RR 0.91, 95.1% CI 0.83-1.01; p=0.074).",
+    "Moderate or severe chronic pain at 3 months was also not significantly reduced: 14.9% vs 16.4% (RR 0.91, 95.1% CI 0.80-1.03).",
+    "Psychomimetic side-effects occurred in 28.0% vs 13.0% (RR 2.15), and clinicians stopped the infusion early in 17.0% vs 7.6%."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Ketamine infusions became a fixture of multimodal analgesia partly on the hope, built from meta-analyses of small trials, that blocking NMDA receptors around incision would stop acute pain turning chronic. ROCKet is the large, blinded test of that idea, run by the ANZCA Clinical Trials Network.\n\n**What they did.** Between December 2017 and March 2025, 4,884 adults aged 18-85 at risk of chronic pain and having major surgery under general anaesthesia (abdominal incisions of at least 8 cm, thoracic surgery, hip, knee or shoulder arthroplasty, spine surgery) were randomized on the day of surgery. The ketamine arm received 0.5 mg/kg before incision, then 0.125 mg/kg/h intraoperatively and for 72 hours or until discharge; the control arm received identical saline. The primary outcome was chronic post-surgical pain at 3 months, assessed by structured telephone interview; a 25% relative reduction was deemed clinically important.\n\n**What they found.**\n- Pain or death at 3 months: 532/2,353 (22.6%) vs 575/2,339 (24.6%), RR 0.91, p=0.074.\n- Moderate or severe chronic pain: 14.9% vs 16.4%.\n- Psychomimetic effects: 28.0% vs 13.0%, prompting early infusion stops in 17.0% vs 7.6%.\n- No meaningful differences in major complications, readmission or reoperation.\n\n**Caveats.** The point estimate leans toward ketamine, but the confidence interval excludes the 25% relative reduction the trial was designed to find. Many ketamine-arm patients did not get the full infusion, and cardiac surgery was not included. We read only the abstract, which states no limitations.\n\n**For anesthesiologists.** Prolonged low-dose ketamine should not be given with the expectation of preventing chronic pain after major noncardiac surgery. It may still earn its place for acute opioid-sparing or opioid-tolerant patients, but the cost is real: roughly one in four patients had psychomimetic effects.",
+   "url": "https://doi.org/10.1016/s0140-6736(26)01764-2",
+   "impact": 3,
+   "trialName": "ROCKet",
+   "firstAuthor": "Peyton",
+   "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial",
+   "glance": {
+    "design": "Multicentre double-blind placebo-controlled RCT, 36 hospitals (Australia, NZ, Hong Kong)",
+    "n": "4,884 adults having major noncardiac surgery at risk of chronic pain",
+    "outcome": "Chronic post-surgical pain (or death) at 3 months",
+    "result": "22.6% vs 24.6%, RR 0.91 (95.1% CI 0.83-1.01); not significant"
+   },
+   "quiz": {
+    "question": "In ROCKet, adults having major noncardiac surgery received ketamine 0.5 mg/kg then 0.125 mg/kg/h for up to 72 hours, or placebo. What was the main finding?",
+    "options": [
+     "No significant reduction in 3-month chronic pain, with about twice the psychomimetic effects",
+     "A 25% relative reduction in 3-month chronic pain with similar side-effects",
+     "Less chronic pain only after thoracic surgery, with fewer psychomimetic effects",
+     "More chronic pain at 3 months because infusions were stopped early"
+    ],
+    "answer": 0,
+    "explanation": "Chronic pain or death at 3 months was 22.6% vs 24.6% (RR 0.91, 95.1% CI 0.83-1.01), short of the 25% reduction the trial sought, while psychomimetic effects were 28.0% vs 13.0%. Many ketamine infusions were stopped early, and cardiac surgery was not studied."
+   }
+  },
+  {
+   "id": "anaesthesia-2026-euro-relax-deep-vs-standard-nmb",
+   "date": "2026-12-03",
+   "dateApprox": false,
+   "addedAt": "2026-12-06",
+   "journal": "Anaesthesia",
+   "jshort": "Anaes",
+   "kind": "RCT",
+   "topics": [
+    "general"
+   ],
+   "headline": "Deep neuromuscular block gave better surgical fields but no fewer intra-operative adverse events in 723 patients",
+   "summary": "A European multicentre trial randomized adults having complex robotic or laparoscopic abdominal surgery at standard insufflation pressure to deep or standard neuromuscular blockade and compared significant intra-operative adverse events.",
+   "takeHome": [
+    "Significant intra-operative adverse events: 14.9% with deep vs 18.3% with standard block (risk difference -3.4%, 95% CI -8.7 to 2.1%; p=0.26).",
+    "Suboptimal surgical conditions (6.6% vs 43.5%) and surgical discontinuations from patient movement (0% vs 4.2%) were less frequent with deep block.",
+    "Postoperative outcomes were similar; further studies are needed to define where deep blockade gives meaningful benefit."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Deep block (post-tetanic count 1-2) reliably gives surgeons a better field, and sugammadex makes it easy to reverse. The open question has been whether better working conditions translate into fewer intra-operative complications and better recovery, which would justify routine deep block for complex laparoscopic and robotic surgery.\n\n**What they did.** The EURO-relax group, led from Leiden, randomized adults having complex robotic or laparoscopic abdominal operations at standard insufflation pressure to deep or standard neuromuscular blockade. The primary endpoint was significant intra-operative adverse events; secondary outcomes included the surgical field, postoperative complications, pain, opioid use, length of stay and 30-day readmission.\n\n**What they found.**\n- 723 patients were analysed (362 deep, 361 standard).\n- Significant intra-operative adverse events: 14.9% vs 18.3% (p=0.26).\n- Suboptimal surgical conditions: 6.6% vs 43.5%; unplanned surgical pauses from patient movement: 0% vs 4.2%.\n- Postoperative outcomes did not differ.\n\n**Caveats.** The trial may have been too small to confirm a 3-4 point absolute difference in adverse events, and only standard insufflation pressure was tested, so low-pressure pneumoperitoneum is a different question. The registered primary outcome (ClassIntra grade above 1 on the day of surgery) and planned enrollment of 731 match the paper. We read only the abstract, which states no limitations.\n\n**For anesthesiologists.** Deep block remains a sensible way to give the surgeon a quiet field and avoid movement-related stops, but it should not be sold as a safety intervention. Tailor depth to the operation and the surgeon's needs, and confirm full reversal with quantitative monitoring.",
+   "url": "https://doi.org/10.1111/anae.70464",
+   "impact": 2,
+   "trialName": "EURO-relax",
+   "firstAuthor": "Snoek",
+   "title": "Deep vs. standard neuromuscular blockade and intra-operative safety in complex laparoscopic surgery: a multicentre randomised controlled trial",
+   "glance": {
+    "design": "Multicentre RCT, European hospitals",
+    "n": "723 adults having complex robotic or laparoscopic abdominal surgery",
+    "outcome": "Significant intra-operative adverse events",
+    "result": "14.9% vs 18.3%, risk difference -3.4% (95% CI -8.7 to 2.1%); no difference"
+   },
+   "quiz": {
+    "question": "In the EURO-relax trial of complex laparoscopic or robotic abdominal surgery, what did deep neuromuscular blockade achieve compared with standard blockade?",
+    "options": [
+     "Fewer significant intra-operative adverse events and shorter hospital stay",
+     "Better surgical conditions, but no significant reduction in intra-operative adverse events",
+     "No change in surgical conditions, but fewer postoperative complications",
+     "More intra-operative adverse events because of residual block"
+    ],
+    "answer": 1,
+    "explanation": "Suboptimal surgical conditions fell from 43.5% to 6.6%, but significant adverse events were 14.9% vs 18.3% (p=0.26) and postoperative outcomes were similar. Only standard insufflation pressure was tested."
+   }
+  },
+  {
+   "id": "jtcvs-2026-aats-sts-small-aortic-root-consensus",
+   "date": "2026-11-20",
+   "dateApprox": false,
+   "addedAt": "2026-12-06",
+   "journal": "J Thorac Cardiovasc Surg / Ann Thorac Surg",
+   "jshort": "JTCVS",
+   "kind": "Consensus",
+   "topics": [
+    "cardiacSurgery",
+    "echo"
+   ],
+   "headline": "AATS/STS reach consensus on 13 statements for the small aortic root, aimed at avoiding prosthesis-patient mismatch",
+   "summary": "An AATS Clinical Practice Standards Committee panel, with STS, used a literature review and a modified Delphi process to agree recommendations on managing the small aortic root during aortic valve replacement; the document appears in both JTCVS and The Annals of Thoracic Surgery.",
+   "takeHome": [
+    "Minimizing significant prosthesis-patient mismatch is necessary to improve valve haemodynamics, left ventricular mass regression and long-term outcomes.",
+    "Consensus covered 13 statements across 8 topics: definitions, natural history, imaging, prosthesis choice, root enlargement, root replacement, transcatheter options and reoperation.",
+    "Despite heterogeneous strategies, the panel says the recommendations provide guidance for treating patients who present with a small aortic root."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** A small aortic root pushes surgeons toward a choice between accepting a small prosthesis, enlarging the root or replacing it, and the rise of valve-in-valve TAVR has made the size of the first valve more consequential. Until now there was no agreed approach.\n\n**What they did.** The AATS Clinical Practice Standards Committee, working with STS, convened cardiac surgeons experienced in small-root and structural heart disease. A librarian-supported literature review fed a modified Delphi process.\n\n**What they found.** The panel agreed 13 statements grouped under 8 topics:\n- definition of the small aortic root and of prosthesis-patient mismatch\n- incidence and natural history\n- diagnostic imaging\n- prosthesis selection\n- root-enlargement and root-replacement techniques\n- transcatheter procedures and reoperation\n\n**Caveats.** This is expert consensus rather than a graded guideline, and the abstract does not list the individual statements, so check the full document before quoting specific thresholds.\n\n**For anesthesiologists.** Expect more root enlargements and replacements in small-annulus patients, with longer cross-clamp times and more bleeding risk than a simple AVR. Intraoperative TEE of annulus size and post-implant gradients will feed directly into the mismatch conversation, so be ready to report effective orifice area and gradients carefully after separation from bypass.",
+   "url": "https://doi.org/10.1016/j.jtcvs.2026.04.057",
+   "impact": 1,
+   "trialName": "",
+   "firstAuthor": "Lau",
+   "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) expert consensus document: Surgical management of the small aortic root and annulus"
+  },
+  {
+   "id": "jase-2026-ase-genetic-cardiomyopathies-imaging-guideline",
+   "date": "2026-12-03",
+   "dateApprox": true,
+   "addedAt": "2026-12-06",
+   "journal": "J Am Soc Echocardiogr",
+   "jshort": "JASE",
+   "kind": "Guideline",
+   "topics": [
+    "echo",
+    "cardiac"
+   ],
+   "headline": "ASE guideline maps multimodality imaging for genetic cardiomyopathies, from HCM and amyloid to arrhythmogenic disease",
+   "summary": "The American Society of Echocardiography, with Inter-American and Brazilian imaging societies, published recommendations on using echocardiography, cardiac MRI, CT and nuclear imaging to diagnose, risk-stratify and follow adults with inherited cardiomyopathies.",
+   "takeHome": [
+    "Covers hypertrophic cardiomyopathy, Fabry disease, storage disorders, Friedreich ataxia, variant transthyretin amyloidosis, familial dilated and arrhythmogenic cardiomyopathy.",
+    "Multimodality imaging improves diagnostic precision, early detection of subclinical disease, risk stratification and treatment monitoring.",
+    "Synthesizes key imaging features, phenotype-specific considerations and surveillance recommendations to support family screening and prognostication."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Patients with inherited cardiomyopathies turn up in the operating room for cardiac and noncardiac surgery, often with a label but no recent imaging. A single reference that ties each genetic phenotype to its imaging signature and surveillance plan helps the perioperative echocardiographer know what to look for.\n\n**What it is.** ASE, together with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Brazilian Society of Cardiology imaging department, reviewed the role of echocardiography, cardiac MRI, CT and nuclear techniques across the major genetic cardiomyopathies.\n\n**What it covers.**\n- Increased wall thickness phenotypes: hypertrophic cardiomyopathy, Fabry disease, mucopolysaccharidoses, glycogen storage disorders, Friedreich ataxia and variant transthyretin amyloidosis.\n- Dilated phenotypes: familial dilated cardiomyopathy.\n- Arrhythmogenic cardiomyopathy.\n- For each: key imaging features, phenotype-specific points, surveillance and prognostic markers, and family screening.\n\n**Caveats.** The abstract summarizes scope rather than specific numeric recommendations, so read the full document for cut-offs. Much of it concerns outpatient diagnosis and follow-up rather than intraoperative care.\n\n**For anesthesiologists.** Before anaesthesia for a patient with a known or suspected inherited cardiomyopathy, look for the phenotype-specific findings the guideline highlights, such as wall thickness pattern, outflow obstruction and right ventricular involvement, and make sure the latest imaging is recent enough to plan haemodynamic goals.",
+   "url": "https://doi.org/10.1016/j.echo.2026.09.003",
+   "impact": 1,
+   "trialName": "",
+   "firstAuthor": "Woo",
+   "title": "Guidelines for the Multimodality Cardiovascular Imaging of Adult Patients with Genetic Cardiomyopathies: Recommendations from the American Society of Echocardiography in Collaboration with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Department of Cardiovascular Imaging of the Brazilian Society of Cardiology"
+  },
+  {
+   "id": "fda-2026-butterflybvm-bag-valve-mask-class-i-recall",
+   "date": "2026-12-03",
+   "dateApprox": false,
+   "addedAt": "2026-12-06",
+   "journal": "FDA",
+   "jshort": "FDA",
+   "kind": "Safety alert",
+   "topics": [
+    "general",
+    "criticalCare",
+    "trauma"
+   ],
+   "headline": "FDA Class I recall: ButterflyBVM bag-valve-mask resuscitators can develop bellows holes that leak tidal volume",
+   "summary": "Compact Medical is removing nine lots and correcting 22 more of its ButterflyBVM single-use resuscitators because a hole can form in the bellows. FDA posted an early alert on November 3 and classified the recall as Class I on December 3.",
+   "takeHome": [
+    "A bellows hole can leak tidal volume away from the patient, causing inadequate ventilation, hypoxia, serious injury or death.",
+    "Remove READY lots 000109-000113 and 000115-000117 and ButterflyBVM lot 000114 once a replacement BVM is in place; quarantine them.",
+    "For corrected lots, run the pre-use test before every use, carry backup BVMs, and switch immediately if ventilation seems poor."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** The bag-valve-mask is the backup for every other airway device: in the OR when the machine fails, on transport, during codes and in the ED. A resuscitator that silently leaks part of each breath is dangerous exactly when the patient is most dependent on it.\n\n**What happened.** Compact Medical found that holes can develop in the bellows of its ButterflyBVM single-use resuscitators, with a higher rate in lots 000109-000117. The company wrote to customers on September 26 and October 7, FDA posted an early alert on November 3, and on December 3 FDA classified the recall as Class I, its most serious type. As of November 2, no serious injuries or deaths had been reported.\n\n**What is affected.**\n- Removal: READY (R300/R308) lots 000109-000113, 000115-000117; ButterflyBVM (A100/A108) lot 000114.\n- Correction: 22 further lots of READY, ButterflyBVM and PLUS (P200/P208) models, listed on the FDA page.\n\n**What users are told.** Put a replacement BVM in place before removing affected units; quarantine them marked DO NOT USE. For corrected lots, perform the pre-use equipment check before every use, never use a unit that fails, and always carry a backup. If ventilation seems poor, look at the back of the device for a hole and change to the backup.\n\n**For anesthesiologists.** Check which BVMs sit on your anaesthesia machines, airway carts, transport bags and code carts. If they are ButterflyBVM devices, match lot numbers against the FDA list and make the pre-use squeeze test routine.",
+   "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/bag-valve-mask-resuscitator-recall-compact-medical-removes-and-updates-use-instructions-butterflybvm",
+   "impact": 1,
+   "trialName": "",
+   "firstAuthor": ""
+  },
   {
    "id": "jama-2026-vital-tiva-vs-volatile-noncardiac",
    "date": "2026-08-12",
