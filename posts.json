@@ -1,7 +1,128 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-07T09:12:44+00:00",
+ "generatedAt": "2026-12-14T09:13:05+00:00",
  "posts": [
+  {
+   "id": "ajrccm-2026-pet-eit-guided-peep-ards",
+   "date": "2026-12-10",
+   "dateApprox": false,
+   "addedAt": "2026-12-13",
+   "journal": "Am J Respir Crit Care Med",
+   "jshort": "AJRCCM",
+   "kind": "RCT",
+   "topics": [
+    "criticalCare"
+   ],
+   "headline": "PET trial: EIT-guided PEEP did not lower 28-day ARDS mortality versus the low PEEP/FiO2 table (30.4% vs 30.0%)",
+   "summary": "A 17-ICU Chinese trial randomized 676 ventilated adults with mild-to-severe ARDS to PEEP titrated by electrical impedance tomography or set from the low PEEP/FiO2 table, with 28-day mortality as the primary outcome.",
+   "takeHome": [
+    "28-day mortality was 30.4% (100/329) with EIT-guided PEEP and 30.0% (104/347) with the table; adjusted HR 1.01 (95% CI 0.77-1.33).",
+    "ICU stay, 28-day ventilator-free days and 48-hour SOFA change did not differ between groups.",
+    "The EIT group had higher plateau and driving pressures and lower compliance at 1 hour; group-level PEEP was broadly similar through day 7."
+   ],
+   "authorLimitations": [
+    "The authors state the result applies to the specific EIT-guided strategy tested and should not be generalized to all uses of EIT-guided ventilation."
+   ],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Electrical impedance tomography lets you see regional overdistension and collapse at the bedside, and EIT-guided PEEP has been promoted as the way to individualize ventilation in ARDS. Physiology studies look good; what has been missing is a mortality trial.\n\n**What they did.** The PET trial (Peking Union Medical College Hospital and 16 other ICUs) randomized 676 intubated adults with Berlin-defined mild-to-severe ARDS to PEEP chosen by EIT after a titration manoeuvre, or to the ARDSNet low PEEP/FiO2 table. Randomization used minimization by aetiology and PaO2/FiO2. The primary outcome was 28-day mortality.\n\n**What they found.**\n- 28-day mortality: 30.4% vs 30.0%; risk difference 0.00 (95% CI -0.07 to 0.07); adjusted HR 1.01.\n- No difference in ICU stay, ventilator-free days or early SOFA change.\n- One hour after the intervention the EIT arm had higher plateau and driving pressures and lower compliance, and average PEEP ended up similar between arms over the first week.\n\n**Caveats.** The arms did not separate much on PEEP, so the trial tests one EIT protocol rather than the idea of individualization; the authors say exactly that. Patients with haemodynamic instability, pacemakers or ICDs, and barotrauma risk were excluded. The ClinicalTrials.gov registration (NCT05307913: 28-day survival, 676 patients) matches the paper.\n\n**For anesthesiologists.** For ARDS in the ICU or a long case in the OR, the low PEEP/FiO2 table remains a defensible default. EIT is still a useful window on lung behaviour, but a titration step that raises driving pressure should prompt a second look rather than be followed automatically.",
+   "url": "https://doi.org/10.1093/ajrccm/aamag668",
+   "impact": 2,
+   "trialName": "PET",
+   "firstAuthor": "He",
+   "title": "Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial.",
+   "glance": {
+    "design": "Multicentre RCT, 17 ICUs in China",
+    "n": "676 ventilated adults with mild-to-severe ARDS",
+    "outcome": "28-day mortality",
+    "result": "30.4% vs 30.0%, adjusted HR 1.01 (95% CI 0.77-1.33); no difference"
+   },
+   "quiz": {
+    "question": "In the PET trial of 676 adults with ARDS, what happened one hour after EIT-guided PEEP titration compared with the low PEEP/FiO2 table?",
+    "options": [
+     "Driving pressure fell and compliance improved, but mortality was unchanged",
+     "Plateau and driving pressures were higher and compliance was lower",
+     "Mortality fell from 30.4% to 30.0% with a hazard ratio of 0.77",
+     "PEEP was consistently higher in the EIT arm through day 7"
+    ],
+    "answer": 1,
+    "explanation": "The EIT arm had higher plateau and driving pressures and lower compliance at 1 hour, and 28-day mortality was 30.4% vs 30.0% (HR 1.01). Group-level PEEP was broadly similar through day 7, so the trial tests one EIT protocol, not EIT in general."
+   }
+  },
+  {
+   "id": "bja-2026-snapp-sugammadex-neostigmine-ponv",
+   "date": "2026-12-10",
+   "dateApprox": false,
+   "addedAt": "2026-12-13",
+   "journal": "Br J Anaesth",
+   "jshort": "BJA",
+   "kind": "RCT",
+   "topics": [
+    "general",
+    "thoracic"
+   ],
+   "headline": "SNaPP: sugammadex did not reduce PONV versus neostigmine in 3,473 patients (39.5% vs 39.1%)",
+   "summary": "A pre-planned secondary analysis of the international SNaPP trial compared postoperative nausea and vomiting after sugammadex or neostigmine reversal in adults having major abdominal or thoracic surgery, including subgroups defined by PONV risk factors.",
+   "takeHome": [
+    "PONV from PACU to postoperative day 1: 684/1730 (39.5%) with sugammadex vs 682/1743 (39.1%) with neostigmine; RR 1.01 (95% CI 0.93-1.10).",
+    "No dose effect of either drug and no subgroup, including Apfel score or PONV history, in which sugammadex helped or harmed.",
+    "The authors conclude that recommendations to use sugammadex to prevent PONV should be reconsidered."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Consensus PONV guidance lists sugammadex in place of neostigmine as a way to cut nausea and vomiting, largely on the back of meta-analyses of small trials. That recommendation shapes drug choice and cost in many departments.\n\n**What they did.** SNaPP randomized adults having major abdominal or thoracic surgery to sugammadex or neostigmine reversal; its primary result on pulmonary complications was published earlier this year. In this pre-planned secondary analysis, the outcome was any PONV from PACU arrival to assessment on postoperative day 1, with subgroups by age, sex, BMI, ethnicity, smoking, PONV or motion sickness history, Apfel score, prophylaxis compliance, surgical approach and anaesthesia duration.\n\n**What they found.**\n- 3,473 patients were assessed on day 1.\n- PONV 39.5% vs 39.1%; RR 1.01 (95% CI 0.93-1.10).\n- No dose-response for either drug and no subgroup with benefit or harm.\n\n**Caveats.** This is a secondary outcome, and the population was mostly older adults having major surgery, so ambulatory or high-risk young patients are not directly addressed. PONV was not split into early and late components in the abstract. The trial was registered with ANZCTR (ACTRN12623000394640), outside ClinicalTrials.gov. We read only the abstract, which states no limitations.\n\n**For anesthesiologists.** Choose the reversal agent for the quality and reliability of reversal, guided by quantitative monitoring, not for antiemetic effect. Keep investing in multimodal PONV prophylaxis matched to risk; swapping neostigmine for sugammadex will not do that job.",
+   "url": "https://doi.org/10.1016/j.bja.2026.10.028",
+   "impact": 2,
+   "trialName": "SNaPP",
+   "firstAuthor": "Leslie",
+   "title": "Sugammadex, neostigmine, and postoperative nausea and vomiting: a pre-planned secondary analysis of the SNaPP international randomised clinical trial.",
+   "glance": {
+    "design": "Pre-planned secondary analysis of an international multicentre RCT",
+    "n": "3,473 adults after major abdominal or thoracic surgery",
+    "outcome": "PONV from PACU arrival to postoperative day 1",
+    "result": "39.5% vs 39.1%, RR 1.01 (95% CI 0.93-1.10); no difference"
+   },
+   "quiz": {
+    "question": "In the SNaPP secondary analysis, which patients had less PONV with sugammadex than with neostigmine?",
+    "options": [
+     "Patients with an Apfel score of 3 or 4",
+     "Patients with a history of PONV or motion sickness",
+     "No subgroup; PONV was 39.5% vs 39.1% overall",
+     "Patients having laparoscopic rather than open surgery"
+    ],
+    "answer": 2,
+    "explanation": "PONV was 39.5% with sugammadex and 39.1% with neostigmine (RR 1.01), with no dose effect and no subgroup showing benefit or harm, including by Apfel score or PONV history. It is a secondary outcome in older adults having major surgery."
+   }
+  },
+  {
+   "id": "fda-2026-cardiosave-iabp-autofill-correction",
+   "date": "2026-12-07",
+   "dateApprox": false,
+   "addedAt": "2026-12-13",
+   "journal": "FDA",
+   "jshort": "FDA",
+   "kind": "Safety alert",
+   "topics": [
+    "mcs",
+    "cardiac"
+   ],
+   "headline": "FDA flags Cardiosave IABP software D.03: autofill failure alarms can stop or block counterpulsation",
+   "summary": "FDA posted Datascope/Getinge's correction of use instructions for Cardiosave Hybrid intra-aortic balloon pumps running software D.03 and identified it as the most serious type of recall. The affected customers are all outside the United States.",
+   "takeHome": [
+    "Software D.03 reduces compressor speed during autofill, which can lower vacuum, trigger an Autofill Failure Alarm and prevent therapy starting or resuming.",
+    "Weigh the risk of interruption before using a D.03 Cardiosave, especially for transport; if therapy cannot resume, switch to another IABP or other support.",
+    "No injuries or deaths were reported as of October 14, 2026."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** A balloon pump that stops in a patient with cardiogenic shock or a failing post-bypass ventricle can tip them into haemodynamic collapse, and transport is when a console alarm is hardest to manage. FDA placed this correction in its most serious category.\n\n**What happened.** Datascope, part of Getinge, found that Cardiosave intra-aortic balloon pumps running software version D.03 lower compressor speed during an autofill cycle. The resulting drop in system vacuum can set off an Autofill Failure Alarm and stop therapy from starting or resuming. The company wrote to customers on October 14, 2026; FDA posted the notice on December 7.\n\n**What is affected.**\n- Cardiosave Hybrid IABP, seven product codes, made May 2011 to July 2026 and distributed March 2012 to September 2026 (serial list on the FDA page). Cardiosave Rescue is named in the title.\n- FDA states that all affected customers are outside the United States.\n\n**What users are told.**\n- Consider the risk of interruption when choosing a D.03 console and avoid transport on it unless the benefit clearly outweighs the risk.\n- Follow the IFU troubleshooting and help screens when the alarm occurs.\n- If therapy cannot resume, change to another IABP console or alternative support; take a persistently failing unit out of service and call Getinge.\n\n**For anesthesiologists.** US programs should not be directly affected, but international colleagues, and anyone receiving transfers from abroad, should check console software versions. Wherever balloon pumps are used, keep a backup console reachable and plan for loss of counterpulsation during transport.",
+   "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/balloon-pump-correction-datascopegetinge-updates-use-instructions-cardiosave-hybrid-and-cardiosave",
+   "impact": 1,
+   "trialName": "",
+   "firstAuthor": ""
+  },
   {
    "id": "lancet-2026-rocket-ketamine-chronic-postsurgical-pain",
    "date": "2026-12-03",
