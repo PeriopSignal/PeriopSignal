@@ -47,6 +47,12 @@
     ],
     "answer": 1,
     "explanation": "The EIT arm had higher plateau and driving pressures and lower compliance at 1 hour, and 28-day mortality was 30.4% vs 30.0% (HR 1.01). Group-level PEEP was broadly similar through day 7, so the trial tests one EIT protocol, not EIT in general."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/ajrccm-2026-pet-eit-guided-peep-ards.mp3",
+    "seconds": 210,
+    "bytes": 1677932,
+    "voice": "kokoro:af_heart"
    }
   },
   {
@@ -93,6 +99,12 @@
     ],
     "answer": 2,
     "explanation": "PONV was 39.5% with sugammadex and 39.1% with neostigmine (RR 1.01), with no dose effect and no subgroup showing benefit or harm, including by Apfel score or PONV history. It is a secondary outcome in older adults having major surgery."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/bja-2026-snapp-sugammadex-neostigmine-ponv.mp3",
+    "seconds": 192,
+    "bytes": 1538732,
+    "voice": "kokoro:af_heart"
    }
   },
   {
@@ -121,7 +133,13 @@
    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/balloon-pump-correction-datascopegetinge-updates-use-instructions-cardiosave-hybrid-and-cardiosave",
    "impact": 1,
    "trialName": "",
-   "firstAuthor": ""
+   "firstAuthor": "",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/fda-2026-cardiosave-iabp-autofill-correction.mp3",
+    "seconds": 163,
+    "bytes": 1300652,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "lancet-2026-rocket-ketamine-chronic-postsurgical-pain",
