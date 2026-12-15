@@ -30,7 +30,7 @@
    "impact": 2,
    "trialName": "PET",
    "firstAuthor": "He",
-   "title": "Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial.",
+   "title": "Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial",
    "glance": {
     "design": "Multicentre RCT, 17 ICUs in China",
     "n": "676 ventilated adults with mild-to-severe ARDS",
@@ -53,6 +53,26 @@
     "seconds": 210,
     "bytes": 1677932,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial",
+    "authors": [
+     "He H",
+     "Zhang R",
+     "Chi Y",
+     "Wang N",
+     "Yin C",
+     "Jia J",
+     "Wong H",
+     "Xu M",
+     "Chang J",
+     "Xu L",
+     "Ge H",
+     "Wang L"
+    ],
+    "journal": "American Journal of Respiratory and Critical Care Medicine",
+    "doi": "10.1093/ajrccm/aamag668",
+    "year": 2026
    }
   },
   {
@@ -82,7 +102,7 @@
    "impact": 2,
    "trialName": "SNaPP",
    "firstAuthor": "Leslie",
-   "title": "Sugammadex, neostigmine, and postoperative nausea and vomiting: a pre-planned secondary analysis of the SNaPP international randomised clinical trial.",
+   "title": "Sugammadex, neostigmine, and postoperative nausea and vomiting: a pre-planned secondary analysis of the SNaPP international randomised clinical trial",
    "glance": {
     "design": "Pre-planned secondary analysis of an international multicentre RCT",
     "n": "3,473 adults after major abdominal or thoracic surgery",
@@ -105,6 +125,22 @@
     "seconds": 192,
     "bytes": 1538732,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Sugammadex, neostigmine, and postoperative nausea and vomiting: a pre-planned secondary analysis of the SNaPP international randomised clinical trial",
+    "authors": [
+     "Leslie K",
+     "Fitzpatrick P",
+     "Chan MTV",
+     "Xiang P",
+     "Peyton PJ",
+     "Story DA",
+     "Braat S",
+     "Darvall JN"
+    ],
+    "journal": "British Journal of Anaesthesia",
+    "doi": "10.1016/j.bja.2026.10.028",
+    "year": 2026
    }
   },
   {
