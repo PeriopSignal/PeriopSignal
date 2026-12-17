@@ -54,6 +54,26 @@
     "seconds": 225,
     "bytes": 1801388,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Reduced-dose intravenous thrombolysis for acute intermediate-risk pulmonary embolism (PEITHO-3): an international, randomised, double-blind, placebo-controlled trial",
+    "authors": [
+     "Sanchez O",
+     "Pereira H",
+     "Meneveau N",
+     "Thiele H",
+     "Schmidt J",
+     "Hobohm L",
+     "Genet T",
+     "Pruszczyk P",
+     "Becattini C",
+     "Bouvaist H",
+     "de Wit K",
+     "Moises Lafuente J"
+    ],
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(26)02412-8",
+    "year": 2026
    }
   },
   {
@@ -88,7 +108,7 @@
    "impact": 2,
    "trialName": "ICAROS",
    "firstAuthor": "Memtsoudis",
-   "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia-Related Outcomes after Surgery (ICAROS) Group, based on a systematic review and meta-analysis",
+   "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia‐Related Outcomes after Surgery ( ICAROS ) Group, based on a systematic review and meta‐analysis",
    "quiz": {
     "question": "In the ICAROS hip fracture review, which benefit of neuraxial over general anaesthesia was seen in pooled randomised trials (n = 9,749)?",
     "options": [
@@ -105,6 +125,26 @@
     "seconds": 265,
     "bytes": 2119532,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia‐Related Outcomes after Surgery ( ICAROS ) Group, based on a systematic review and meta‐analysis",
+    "authors": [
+     "Memtsoudis SG",
+     "Poeran J",
+     "Liu J",
+     "Hargett MJ",
+     "Soffin EM",
+     "Giannakis P",
+     "Aliste J",
+     "Athanassoglou V",
+     "Baaklini LR",
+     "Barrington MJ",
+     "Borgeat A",
+     "Chan W"
+    ],
+    "journal": "Anaesthesia",
+    "doi": "10.1111/anae.70465",
+    "year": 2026
    }
   },
   {
