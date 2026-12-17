@@ -1,7 +1,100 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-14T09:13:05+00:00",
+ "generatedAt": "2026-12-17T09:13:47+00:00",
  "posts": [
+  {
+   "id": "lancet-2026-peitho3-reduced-dose-alteplase-intermediate-risk-pe",
+   "date": "2026-12-14",
+   "dateApprox": false,
+   "addedAt": "2026-12-17",
+   "journal": "Lancet",
+   "jshort": "Lancet",
+   "kind": "RCT",
+   "topics": [
+    "criticalCare",
+    "cardiac"
+   ],
+   "headline": "PEITHO-3: reduced-dose alteplase did not beat placebo in intermediate-risk PE (14 vs 20 events in 798 patients)",
+   "summary": "A double-blind trial in 58 hospitals gave adults with intermediate-risk pulmonary embolism either reduced-dose alteplase or placebo on top of anticoagulation and followed them for 30 days.",
+   "takeHome": [
+    "The 30-day composite of death, haemodynamic decompensation or recurrent PE occurred in 14 (4%) vs 20 (5%); OR 0.69 (95.1% CI 0.34-1.38), p=0.29.",
+    "Fatal or severe bleeding occurred in 6 (2%) of 395 alteplase patients and none of 400 on placebo (OR 13.39, 95% CI 0.82-217.59).",
+    "The authors conclude reduced-dose alteplase was not superior to placebo; event numbers were lower than expected and major bleeding was numerically higher."
+   ],
+   "authorLimitations": [
+    "The number of events in both treatment groups was lower than expected."
+   ],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Full-dose thrombolysis reduces haemodynamic decompensation in intermediate-risk pulmonary embolism but costs bleeding, so most patients get anticoagulation alone. PEITHO-3 asked whether a reduced dose could keep the benefit and shed the harm.\n\n**What they did.** An academic, double-blind, placebo-controlled, adaptive trial in 58 hospitals in ten countries. Adults with intermediate-risk PE (RV:LV ratio >1.0 on CT or echo, plus raised troponin) and at least one severity criterion (systolic pressure <110 mm Hg, respiratory rate >20 or hypoxaemia, or chronic heart failure) received alteplase 0.6 mg/kg (maximum 50 mg over 15 minutes) or placebo within 6 hours, both with anticoagulation. Rescue reperfusion was allowed. 798 patients were analysed.\n\n**What they found.** The 30-day composite of death, haemodynamic decompensation or symptomatic recurrent PE occurred in 14 (4%) vs 20 (5%): adjusted absolute difference -1.5 points (95.1% CI -4.3 to 1.3), OR 0.69 (0.34-1.38), p=0.29. Fatal or GUSTO severe or life-threatening bleeding occurred in 6 (2%) of 395 alteplase patients vs none of 400 on placebo (OR 13.39, 0.82-217.59). There were two intracranial haemorrhages and four bleeds with haemodynamic compromise; none was fatal.\n\n**Caveats.** Events were fewer than expected, so a modest benefit or harm cannot be excluded, and the bleeding interval is very wide. We read only the abstract.\n\n**For anesthesiologists.** In haemodynamically stable PE with RV strain, anticoagulation stays the baseline, and this trial gives no reason to add reduced-dose alteplase routinely. Keep rescue reperfusion (lysis, catheter or surgical) ready for decompensation. Per its registration the trial excluded recent surgery or trauma, so it says little about the postoperative patient.",
+   "url": "https://doi.org/10.1016/S0140-6736(26)02412-8",
+   "impact": 2,
+   "trialName": "PEITHO-3",
+   "firstAuthor": "Sanchez",
+   "title": "Reduced-dose intravenous thrombolysis for acute intermediate-risk pulmonary embolism (PEITHO-3): an international, randomised, double-blind, placebo-controlled trial",
+   "glance": {
+    "design": "Double-blind placebo-controlled adaptive RCT, 58 hospitals, 10 countries",
+    "n": "798 adults with intermediate-risk pulmonary embolism (ITT)",
+    "outcome": "Death, haemodynamic decompensation or recurrent PE within 30 days",
+    "result": "14 (4%) vs 20 (5%), OR 0.69 (95.1% CI 0.34-1.38), p=0.29; no difference"
+   },
+   "quiz": {
+    "question": "In PEITHO-3, what did reduced-dose alteplase plus anticoagulation show versus placebo plus anticoagulation in intermediate-risk PE?",
+    "options": [
+     "Fewer deaths, decompensations or recurrences (14 vs 20), a significant benefit",
+     "No difference in the primary outcome and no major bleeding in either arm",
+     "A higher rate of the primary outcome with alteplase because of intracranial haemorrhage",
+     "No significant difference in the primary outcome, with numerically more major bleeding on alteplase"
+    ],
+    "answer": 3,
+    "explanation": "The composite was 14 (4%) vs 20 (5%), OR 0.69 (95.1% CI 0.34-1.38; p=0.29). Fatal or severe bleeding occurred in 6 alteplase patients and none on placebo. Events were fewer than expected."
+   }
+  },
+  {
+   "id": "anaesthesia-2026-icaros-neuraxial-vs-general-hip-fracture",
+   "date": "2026-12-15",
+   "dateApprox": false,
+   "addedAt": "2026-12-17",
+   "journal": "Anaesthesia",
+   "jshort": "Anaes",
+   "kind": "Consensus",
+   "topics": [
+    "regional",
+    "general"
+   ],
+   "headline": "ICAROS consensus: neuraxial anaesthesia preferred for hip fracture surgery when feasible, after review of 133 studies",
+   "summary": "The ICAROS group reviewed 133 studies comparing neuraxial and general anaesthesia for hip fracture surgery, and a 71-member Delphi panel turned the evidence into a practice recommendation.",
+   "takeHome": [
+    "Pooled RCTs (n=9,749) favoured neuraxial for acute kidney injury (OR 0.54), pneumonia (OR 0.56), DVT (OR 0.26) and blood loss (-109 ml).",
+    "Observational data (n=1,422,735): lower in-hospital mortality (OR 0.78) and 30-day mortality (OR 0.93); general anaesthesia was not consistently favoured for any outcome.",
+    "Panel recommendation: neuraxial is preferred when there are no contraindications and adequate resources exist; decisions should reflect patient preferences and clinician judgement."
+   ],
+   "authorLimitations": [
+    "Residual confounding in observational studies cannot be excluded, and overall certainty remained low for several outcomes.",
+    "Patients unable to consent, including those with significant cognitive impairment, were largely excluded from the randomised trials, limiting representativeness in hip fracture populations.",
+    "Outcome definitions varied considerably, particularly for delirium, and sedation with neuraxial anaesthesia was reported inconsistently so could not be evaluated separately.",
+    "Findings should not be read as evaluating peripheral nerve blocks, since the review compared primary anaesthetic technique rather than combined strategies."
+   ],
+   "takeHomeBy": "authors",
+   "authorBasis": "full text",
+   "deepDive": "**Why it matters.** Hip fracture surgery carries high morbidity and mortality, and trials have been too small to settle whether neuraxial or general anaesthesia changes major complications. This international consensus tackles the question with a full systematic review.\n\n**What they did.** The ICAROS group reviewed 133 studies (38 randomised trials, 95 observational) and meta-analysed 108 of them comparing neuraxial with general anaesthesia. Certainty of evidence was graded with GRADE, and a 71-member Delphi panel considered the implications for practice.\n\n**What they found.** Pooled randomised trials (n=9,749) favoured neuraxial for acute kidney injury (OR 0.54, 95% CI 0.36-0.82), pneumonia (OR 0.56, 0.32-0.96), deep venous thrombosis (OR 0.26, 0.14-0.48) and blood loss (-109 ml). Observational data (n=1,422,735) added lower in-hospital mortality (OR 0.78), 30-day mortality (OR 0.93), respiratory failure (OR 0.64), sepsis (OR 0.80), delirium (OR 0.90) and transfusion (OR 0.64). General anaesthesia was not consistently favoured for any outcome. Certainty was moderate overall and high for the four randomised findings.\n\n**Caveats.** The mortality and delirium signals come from observational cohorts, where residual confounding remains. The review did not evaluate peripheral nerve blocks or sedation depth, and cognitively impaired patients were largely absent from the trials.\n\n**For anesthesiologists.** Default to a neuraxial technique when it is feasible and resources allow, and individualise sedation and adjunct blocks. The recommendation is conditional on no contraindication and leaves room for patient preference and clinical judgement, so general anaesthesia remains reasonable when a spinal is not suitable.",
+   "url": "https://doi.org/10.1111/anae.70465",
+   "impact": 2,
+   "trialName": "ICAROS",
+   "firstAuthor": "Memtsoudis",
+   "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia-Related Outcomes after Surgery (ICAROS) Group, based on a systematic review and meta-analysis",
+   "quiz": {
+    "question": "In the ICAROS hip fracture review, which benefit of neuraxial over general anaesthesia was seen in pooled randomised trials (n = 9,749)?",
+    "options": [
+     "Lower odds of deep venous thrombosis (OR 0.26)",
+     "Lower in-hospital mortality (OR 0.78)",
+     "Lower odds of delirium (OR 0.90)",
+     "Lower odds of sepsis (OR 0.80)"
+    ],
+    "answer": 0,
+    "explanation": "Pooled RCTs showed lower odds of DVT (OR 0.26, 95% CI 0.14-0.48), along with acute kidney injury, pneumonia and blood loss. Mortality, sepsis and delirium differences came from observational cohorts, where residual confounding remains."
+   }
+  },
   {
    "id": "ajrccm-2026-pet-eit-guided-peep-ards",
    "date": "2026-12-10",
