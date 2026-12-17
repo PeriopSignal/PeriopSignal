@@ -1,6 +1,4 @@
-[0;93m2026-12-14 09:14:00.339188470 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-3 post(s) to synthesize with kokoro:af_heart
-  ajrccm-2026-pet-eit-guided-peep-ards: 210 s, 1638 KB, 82 s to make
-  bja-2026-snapp-sugammadex-neostigmine-ponv: 192 s, 1502 KB, 61 s to make
-  fda-2026-cardiosave-iabp-autofill-correction: 163 s, 1270 KB, 52 s to make
-synthesized 3, failed 0, 6735 characters, 3 min
+2 post(s) to synthesize with kokoro:af_heart
+  lancet-2026-peitho3-reduced-dose-alteplase-intermediate-risk-pe: 225 s, 1759 KB, 64 s to make
+  anaesthesia-2026-icaros-neuraxial-vs-general-hip-fracture: 265 s, 2069 KB, 74 s to make
+synthesized 2, failed 0, 5845 characters, 2 min
