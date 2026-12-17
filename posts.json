@@ -48,6 +48,12 @@
     ],
     "answer": 3,
     "explanation": "The composite was 14 (4%) vs 20 (5%), OR 0.69 (95.1% CI 0.34-1.38; p=0.29). Fatal or severe bleeding occurred in 6 alteplase patients and none on placebo. Events were fewer than expected."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/lancet-2026-peitho3-reduced-dose-alteplase-intermediate-risk-pe.mp3",
+    "seconds": 225,
+    "bytes": 1801388,
+    "voice": "kokoro:af_heart"
    }
   },
   {
@@ -93,6 +99,12 @@
     ],
     "answer": 0,
     "explanation": "Pooled RCTs showed lower odds of DVT (OR 0.26, 95% CI 0.14-0.48), along with acute kidney injury, pneumonia and blood loss. Mortality, sepsis and delirium differences came from observational cohorts, where residual confounding remains."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/anaesthesia-2026-icaros-neuraxial-vs-general-hip-fracture.mp3",
+    "seconds": 265,
+    "bytes": 2119532,
+    "voice": "kokoro:af_heart"
    }
   },
   {
