@@ -52,6 +52,26 @@
     "seconds": 188,
     "bytes": 1504556,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Oseltamivir for critically ill patients with influenza (REMAP-CAP): an open-label, randomised, controlled, adaptive platform trial",
+    "authors": [
+     "Murthy S",
+     "Green C",
+     "Berry L",
+     "Lorenzi E",
+     "Mouncey P",
+     "Angus DC",
+     "Annane D",
+     "Arabi Y",
+     "Aryal D",
+     "Au C",
+     "Badhan A",
+     "Barclay W"
+    ],
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(26)02249-X",
+    "year": 2026
    }
   },
   {
