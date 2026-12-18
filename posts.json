@@ -46,6 +46,12 @@
     ],
     "answer": 2,
     "explanation": "Both durations met the inferiority threshold: median adjusted OR 2.13 (5 days) and 2.17 (10 days), with about 98% posterior probability of harm. Caveat: open-label, 442 patients, credible intervals just above 1."
+   },
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/lancet-2026-remap-cap-oseltamivir-critically-ill-influenza.mp3",
+    "seconds": 188,
+    "bytes": 1504556,
+    "voice": "kokoro:af_heart"
    }
   },
   {
