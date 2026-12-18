@@ -1,7 +1,53 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-17T09:13:47+00:00",
+ "generatedAt": "2026-12-18T09:13:13+00:00",
  "posts": [
+  {
+   "id": "lancet-2026-remap-cap-oseltamivir-critically-ill-influenza",
+   "date": "2026-12-16",
+   "dateApprox": false,
+   "addedAt": "2026-12-18",
+   "journal": "Lancet",
+   "jshort": "Lancet",
+   "kind": "RCT",
+   "topics": [
+    "criticalCare",
+    "general"
+   ],
+   "headline": "REMAP-CAP: oseltamivir in critically ill influenza was ineffective, with a signal of higher 90-day mortality",
+   "summary": "An international Bayesian adaptive platform trial randomised critically ill patients with confirmed influenza to oseltamivir for 5 days, oseltamivir for 10 days, or no antiviral. Both oseltamivir arms were stopped for inferiority on 90-day mortality.",
+   "takeHome": [
+    "In critically ill patients with influenza, oseltamivir for 5 or 10 days was ineffective versus no antiviral, and recruitment stopped early for inferiority.",
+    "90-day mortality was 14% with no antiviral, 20% with 5 days and 19% with 10 days; median adjusted ORs 2.13 and 2.17 favoured no antiviral.",
+    "Posterior probability of harm was about 98% for both durations; authors call the signal unexpected. Attributable adverse events did not differ notably."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Oseltamivir is routinely given to critically ill patients with influenza, yet until now no randomised trial had tested it in this group.\n\n**What they did.** REMAP-CAP is an international Bayesian adaptive platform trial. In its influenza antiviral domain, patients aged 12 and older with confirmed influenza who were receiving respiratory or cardiovascular organ support were randomised, open-label and without stratification, to oseltamivir for 5 days, oseltamivir for 10 days, or no antiviral. The primary outcome was 90-day mortality.\n\n**What they found.** Between March 2020 and March 2026, 442 patients were randomised at 139 sites in 18 countries (162, 156 and 124 to the three arms). At a scheduled adaptive analysis both oseltamivir arms met the predefined inferiority threshold, and recruitment stopped. At 90 days, 14% (17 of 124) of the no-antiviral group had died, versus 20% (32 of 162) with 5 days and 19% (30 of 155) with 10 days. Median adjusted odds ratios were 2.13 (95% credible interval 1.03 to 4.52) and 2.17 (1.05 to 4.64), with about a 98% posterior probability of harm for each. Attributable adverse events did not differ notably.\n\n**Caveats.** The trial is open-label and modest in size, and the credible intervals are wide and sit just above 1. The authors describe the harm signal as unexpected, so the safest reading is no benefit, with possible harm.\n\n**For the anesthesiologist.** If you cover the ICU, ECMO or transplant units, this is a reason to question reflexive oseltamivir in the sickest influenza patients. Settle local practice with your ICU and infectious-disease colleagues rather than changing it on one trial.",
+   "url": "https://doi.org/10.1016/S0140-6736(26)02249-X",
+   "impact": 2,
+   "trialName": "REMAP-CAP",
+   "firstAuthor": "Murthy",
+   "title": "Oseltamivir for critically ill patients with influenza (REMAP-CAP): an open-label, randomised, controlled, adaptive platform trial",
+   "glance": {
+    "design": "Multicentre open-label Bayesian adaptive platform RCT, 139 sites, 18 countries",
+    "n": "442 critically ill patients aged 12+ with confirmed influenza",
+    "outcome": "90-day mortality",
+    "result": "14% (no antiviral) vs 20% (5 days) and 19% (10 days); adjusted OR 2.13 and 2.17"
+   },
+   "quiz": {
+    "question": "In REMAP-CAP, how did oseltamivir (5 or 10 days) compare with no antiviral for 90-day mortality in critically ill patients with influenza?",
+    "options": [
+     "Lower mortality with 10 days than with 5 days, and both beat no antiviral",
+     "No difference; both durations were non-inferior to no antiviral treatment",
+     "Higher mortality with oseltamivir; adjusted ORs of about 2.1 favoured no antiviral",
+     "Lower mortality with 5 days only; adjusted OR below 1 versus no antiviral"
+    ],
+    "answer": 2,
+    "explanation": "Both durations met the inferiority threshold: median adjusted OR 2.13 (5 days) and 2.17 (10 days), with about 98% posterior probability of harm. Caveat: open-label, 442 patients, credible intervals just above 1."
+   }
+  },
   {
    "id": "lancet-2026-peitho3-reduced-dose-alteplase-intermediate-risk-pe",
    "date": "2026-12-14",
