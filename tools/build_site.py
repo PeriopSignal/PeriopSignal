@@ -3,6 +3,7 @@
 
   src/page.html  ->  index.html   (full HTML document for GitHub Pages)
   posts.json     ->  feed.xml     (RSS 2.0, newest 50 posts)
+  posts.json     ->  latest.json  (the last 8 days' posts without their long text, for jobs that only need the new ones)
   manifest.webmanifest is written from the constants below.
 
 Usage:  python3 -I tools/build_site.py [--base-url https://user.github.io/periop-signal/] [--artifact-out PATH]
@@ -170,6 +171,18 @@ def build_rss(base_url, limit=50):
     return len(posts)
 
 
+def build_latest(days=8):
+    """The newest posts in a few kilobytes: the daily OpenEvidence check reads this instead of the whole feed."""
+    data = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8"))
+    newest = max(p["addedAt"] for p in data["posts"])
+    since = (datetime.date.fromisoformat(newest) - datetime.timedelta(days=days - 1)).isoformat()
+    keys = ["id", "addedAt", "date", "headline", "journal", "kind", "impact", "trialName", "firstAuthor", "title", "url",
+            "takeHome", "authorLimitations", "glance"]
+    posts = [{k: p[k] for k in keys if p.get(k) not in (None, "", [])} for p in data["posts"] if p["addedAt"] >= since]
+    posts.sort(key=lambda p: p["addedAt"], reverse=True)
+    write("latest.json", json.dumps({"newestAddedAt": newest, "posts": posts}, ensure_ascii=False, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default=os.environ.get("PERIOP_BASE_URL", ""))
@@ -181,6 +194,7 @@ def main():
             fh.write(inline_includes(read("src/page.html")))
     build_manifest()
     n = build_rss(a.base_url)
+    build_latest()
     print(f"built index.html ({title}), manifest.webmanifest, feed.xml ({n} items); base_url={a.base_url or '(none)'}")
 
 

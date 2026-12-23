@@ -4,17 +4,20 @@ name: Enumerate journals
 # registered in the last 21 days for the feed's journals, abstracts and open-access ids from OpenAlex, author-stated
 # limitations from open PMC full text, and snapshots of the society and FDA pages the runs check.
 # The result is data.json on the orphan branch "data" (force-pushed, so it holds one commit and never grows).
-# The feed run starts at 04:06 America/New_York; this runs at 06:07 UTC (02:07 EDT, 01:07 EST), early because
-# GitHub often starts scheduled workflows 30-60 minutes late.
+# The feed run starts at 04:06 America/New_York (08:06 or 09:06 UTC). GitHub starts scheduled workflows late, in
+# December 2026 anywhere from one hour to most of a day late, so this is asked for twice, well ahead. The second run is
+# short: what the first one found is kept, and only new articles are looked up.
 
 on:
   schedule:
-    - cron: "7 6 * * *"
+    - cron: "7 2 * * *"
+    - cron: "37 5 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "tools/enumerate.py"
+      - "tools/shortlist.py"
       - ".github/workflows/enumerate.yml"
 
 permissions:
@@ -46,7 +49,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           python3 -I tools/enumerate.py --days 21 \
             --previous "$RUNNER_TEMP/previous.json" \
-            --pending log/pmc-pending.txt \
+            --pending log/pmc-pending.txt --budget 22 \
             --out "$RUNNER_TEMP/out/data.json"
           python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['items'], 'no items'; print(len(d['items']), 'items')" "$RUNNER_TEMP/out/data.json"
 
@@ -65,11 +68,14 @@ jobs:
           - `journals`: per journal, the ISSNs tried, `status` (ok / failed), `detail`, `count` and `supplementAbstractsSkipped`
             (meeting-abstract supplements such as ESC Congress abstracts, left out of `items`).
           - `items`: each journal article: `doi`, `title`, `journal`, `group`, `created`, `published`, `firstAuthor`,
+            `keep`, `why`, `score` (whether tools/shortlist.py thinks it worth reading, and why), `firstSeen` and `abstractSeen`
+            (when it, and its abstract, first appeared here), `bulk` (meeting abstracts registered together, not looked up),
             `noise` (corrections, replies, letters and similar), `abstract` with `abstractSource` (crossref / openalex / europepmc / semanticscholar),
             `pmid`, `pmcid`, `oa`, `oaUrl`, and `limitations` (sentences around "limitation" in open PMC full text).
           - `pmcPending`: the same for posts listed in log/pmc-pending.txt, keyed by post id, with `status`
             (full text / not available / error).
-          - `societyPages`: per page, `url`, HTTP `status`, page `text` and `newLines` (not on the previous snapshot).
+          - `societyPages`: per page, `url`, HTTP `status`, page `text` `newLines` (not on the previous snapshot) and
+            `recent` (every new line of the last 21 days, with when it was `seen`).
           EOF
           git init -q -b data
           git config user.name "periop-signal-ci"
