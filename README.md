@@ -17,7 +17,7 @@ A curated research feed for cardiothoracic, critical care and trauma anesthesiol
 | `reference.json` | The Reference content (quick references, pediatric doses, infusions, ASRA timing, PONV agents, echo reference values). Read by the app and the website; check it with `tools/validate_reference.py`. |
 | `tools/test_reference_logic.js` | Unit tests for the website's calculators, mirroring `ios/Tests/ReferenceTests.swift`: `node tools/test_reference_logic.js`. |
 | `tools/build_site.py` | Builds `index.html` (inlining the include tags), `manifest.webmanifest` and `feed.xml`; `--artifact-out PATH` also writes the inlined page for the artifact mirror. |
-| `tools/validate_posts.py` | Checks `posts.json` (required fields, allowed values, duplicates, and the optional `glance`, `quiz`, `title` and `citation` objects). The runs and the citation workflow run it before committing. |
+| `tools/validate_posts.py` | Checks `posts.json` (required fields, allowed values, duplicates, and the optional `glance`, `title` and `citation` objects). The runs and the citation workflow run it before committing. |
 | `tools/backfill_citations.py` | Fills `title` and `citation` from Crossref for DOI posts; run daily by `.github/workflows/citations.yml`. |
 | `ios/` | The iPhone app (SwiftUI, built and shipped to TestFlight by GitHub Actions). See `ios/README.md` and `ios/OWNER_RUNBOOK.md`. |
 | `tools/make_icons.js` | Regenerates the icons and social preview image (needs the `sharp` npm package). |
@@ -47,12 +47,11 @@ python3 -I tools/build_site.py --base-url https://<user>.github.io/periop-signal
   "url": "https://doi.org/...", "impact": 2, "trialName": "ACRONYM", "firstAuthor": "Surname",
   "title": "The paper's title as published",
   "glance": {"design": "Multicentre RCT, 13 US hospitals", "n": "3,959 adults with septic shock", "outcome": "28-day mortality", "result": "31.8% vs 33.0%, adjusted OR 0.98; no difference"},
-  "quiz": {"question": "…?", "options": ["…", "…", "…", "…"], "answer": 2, "explanation": "…"},
   "citation": {"title": "…", "authors": ["Family IN"], "journal": "JAMA", "year": 2026, "volume": "336", "issue": "15", "pages": "1234-1245", "doi": "10.1001/…"}
 }
 ```
 
-The last four are optional and used by the iPhone app: `glance` (research kinds only; four strings of at most 90 characters, written only from what the paper states), `quiz` (impact 2 and 3; one single-best-answer question with four options, answerable from the post alone), `title` and `citation` (from Crossref, filled by the citation workflow). The website ignores them for now.
+The last three are optional and used by the iPhone app: `glance` (research kinds only; four strings of at most 90 characters, written only from what the paper states), `title` and `citation` (from Crossref, filled by the citation workflow). Posts from before December 2026 may also carry a `quiz`, which only app versions up to 1.13 show; new posts have none. The website ignores them for now.
 
 Topics: `cardiac`, `cardiacSurgery`, `mcs`, `echo`, `thoracic`, `regional`, `ob`, `trauma`, `pediatric`, `pedsCardiac`, `liver`, `criticalCare`, `general`. Impact: 3 landmark, 2 important, 1 notable.
 

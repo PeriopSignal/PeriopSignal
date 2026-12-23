@@ -43,13 +43,6 @@ struct DeepDiveView: View {
                     MarkdownBlocks(text: post.deepDive)
                 }
                 limitations
-                if post.quiz != nil {
-                    section(label: "Test yourself") {
-                        QuizView(post: post)
-                            .padding(14)
-                            .background(PS.surface, in: RoundedRectangle(cornerRadius: PS.cardRadius, style: .continuous))
-                    }
-                }
                 HStack(spacing: 14) {
                     ForEach(post.topics, id: \.self) { id in
                         let t = Topics.info(id)
@@ -384,7 +377,6 @@ struct MarkdownBlocks: View {
     .environment(PostStore())
     .environment(SavedStore())
     .environment(ReadStore())
-    .environment(QuizStore())
     .environment(SpeechPlayer())
     .environment(Preferences())
     .preferredColorScheme(.dark)

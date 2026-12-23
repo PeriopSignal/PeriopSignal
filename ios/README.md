@@ -10,10 +10,10 @@ The Xcode project is generated from `project.yml` with [XcodeGen](https://github
 |---|---|
 | `Shared/` | Model (`Post`, `Feed`), feed loader and cache, theme tokens, logo mark. Compiled into the app and the widget. |
 | `PeriopSignal/App` | App entry, router (deep links `periopsignal://post/<id>`), app delegate (notifications, background refresh). |
-| `PeriopSignal/Store` | `PostStore` (filters, related posts, guideline groups), `SavedStore` and `ReadStore` (iCloud key-value), `QuizStore` (question of the day, streak), `Preferences` (topics, alert time, text size), `SpeechPlayer` (listen, lock-screen controls), `SpotlightIndexer`, `Citations` (AMA, RIS, BibTeX), `NotificationManager`, `PushBridge` (Firebase topics, optional). |
-| `PeriopSignal/Views` | Feed (Today card, question of the day, filters), cards, deep dive (glance strip, quiz, related, cite and share menus), Guidelines tab, saved list, More (settings), onboarding, share image, mini player. |
+| `PeriopSignal/Store` | `PostStore` (filters, related posts, guideline groups), `SavedStore` and `ReadStore` (iCloud key-value), `Preferences` (topics, alert time, text size), `SpeechPlayer` (listen, lock-screen controls), `SpotlightIndexer`, `Citations` (AMA, RIS, BibTeX), `NotificationManager`, `PushBridge` (Firebase topics, optional). |
+| `PeriopSignal/Views` | Feed (Today card, filters), cards, deep dive (glance strip, related, cite and share menus), Guidelines tab, saved list, More (settings), onboarding, share image, mini player. |
 | `PeriopSignalWidget/` | WidgetKit extension. |
-| `Tests/` | Decoding, citation, society, speech-text and quiz tests. |
+| `Tests/` | Decoding, citation, society, and speech-text tests. |
 
 ## Notifications
 
@@ -21,4 +21,4 @@ Two layers. Background refresh posts a local notification when it finds new post
 
 ## Feed fields the app uses beyond the website
 
-`glance` (design, population, outcome, result), `quiz` (one question, four options, answer index, explanation), `title` and `citation` (from Crossref). All optional; `tools/validate_posts.py` checks them.
+`glance` (design, population, outcome, result), `title` and `citation` (from Crossref). All optional; `tools/validate_posts.py` checks them.

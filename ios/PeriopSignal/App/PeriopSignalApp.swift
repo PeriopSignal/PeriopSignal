@@ -10,7 +10,6 @@ struct PeriopSignalApp: App {
     @State private var speech: SpeechPlayer
     @State private var saved = SavedStore()
     @State private var read = ReadStore()
-    @State private var quiz = QuizStore()
     @State private var router = Router()
     @State private var refs = ReferenceStore()
     @State private var favorites = FavoritesStore()
@@ -54,7 +53,6 @@ struct PeriopSignalApp: App {
                 .environment(store)
                 .environment(saved)
                 .environment(read)
-                .environment(quiz)
                 .environment(speech)
                 .environment(preferences)
                 .environment(router)
@@ -122,8 +120,6 @@ enum Appearance: String, CaseIterable, Identifiable {
 final class Router {
     var pendingPostID: String?
     var selectedTab: Tab = .feed
-    /// Set to open today's question from a link or notification.
-    var openQuiz = false
     /// Presents the welcome screen (topics and alerts) from More or a link.
     var showWelcome = false
     /// A calculator or quick reference to open on the Reference tab (links, Spotlight, debug launches).
@@ -176,9 +172,6 @@ final class Router {
             selectedTab = .reference
             if let id = parts.first { pendingRefRoute = .quickref(id) }
         case "more", "about", "settings": selectedTab = .more
-        case "quiz", "question":
-            selectedTab = .feed
-            openQuiz = true
         case "welcome", "topics":
             showWelcome = true
         default: selectedTab = .feed

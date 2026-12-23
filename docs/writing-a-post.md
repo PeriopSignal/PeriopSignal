@@ -61,7 +61,6 @@ Plain and friendly, like a sharp colleague writing for other anesthesiologists. 
 | `trialName`, `firstAuthor` | acronym and surname, or "" |
 | `title` | the exact published title; leave out for pages without one |
 | `glance` | RCT, Observational, Registry, Meta-analysis and Trial update only: `design`, `n`, `outcome`, `result`, each at most 90 characters, no final period, the paper's exact numbers, "" when not stated |
-| `quiz` | impact 2 and 3 only: `question` (20 to 260 characters, one best answer, not negative), 4 parallel `options` (at most 120 characters each, plausible wrong ones), `answer` (0 to 3, vary the position), `explanation` (20 to 420 characters: the key number, why the closest wrong option is wrong, the main caveat). Every fact must be in the post itself |
 
 `addedAt` and `citation` are filled in for you. `tools/feed.py publish` checks every rule it can and says what to fix.
 
@@ -71,7 +70,7 @@ A review (weekly audit or OpenEvidence check) is a list of claims by another AI.
 source:
 
 - **Applied**: the source clearly confirms a factual error (number, direction, population, outcome, overstatement, a missing
-  stated limitation, a broken link). Change only the fields concerned, through `edits`, and the quiz if it uses the fact.
+  stated limitation, a broken link). Change only the fields concerned, through `edits`.
 - **Rejected**: the source supports the post. One line why.
 - **Needs Ben**: anything you cannot confirm, or a matter of judgment or emphasis. Change nothing.
 

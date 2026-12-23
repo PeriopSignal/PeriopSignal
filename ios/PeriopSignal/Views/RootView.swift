@@ -138,7 +138,6 @@ struct RootView: View {
         Task { await ReadStore.updateBadge(unread: unread) }
         #if DEBUG
         if let id = DebugLaunch.openPost { router.open(postID: id) }
-        if DebugLaunch.openQuiz { router.openQuiz = true }
         if DebugLaunch.showWelcome { router.showWelcome = true }
         if DebugLaunch.listen, let first = store.latestBatch.first {
             // Show the mini player for the screenshot, paused, without audio on the simulator.

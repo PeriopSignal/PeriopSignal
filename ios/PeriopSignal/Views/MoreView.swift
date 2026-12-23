@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
-/// Settings and about: the question of the day lives here, then topics, alerts, reading
+/// Settings and about: saved posts first, then topics, alerts, reading
 /// preferences and the feed. Built as cards on the feed's background rather than a system list.
 /// Pages pushed from More.
 enum MoreRoute: Hashable { case saved, terms }
@@ -11,7 +11,6 @@ struct MoreView: View {
     @Environment(PostStore.self) private var store
     @Environment(SavedStore.self) private var saved
     @Environment(Preferences.self) private var prefs
-    @Environment(QuizStore.self) private var quiz
     @Environment(SpeechPlayer.self) private var speech
     @Environment(Router.self) private var router
     @Environment(ReferenceStore.self) private var refs
@@ -30,7 +29,6 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         brand
                         savedRow
-                        questionCard
                         topicsCard(p: $p)
                         alertsCard(p: $p)
                         readingCard
@@ -124,45 +122,6 @@ struct MoreView: View {
             }
         }
         .padding(.top, 4)
-    }
-
-    @ViewBuilder
-    private var questionCard: some View {
-        @Bindable var p = prefs
-        SettingsCard(title: "Question of the day", info: "One question each morning, written from that post’s own text. Answers and the streak sync through iCloud.") {
-            if let post = quiz.todaysQuestion(from: store.posts), post.quiz != nil {
-                HStack(spacing: 6) {
-                    Circle().fill(Topics.info(post.primaryTopic).fg).frame(width: 7, height: 7)
-                    Text(post.journal).fontWeight(.semibold).foregroundStyle(PS.fg)
-                    Text("·").foregroundStyle(PS.fg3)
-                    Text(post.kind)
-                    Text("·").foregroundStyle(PS.fg3)
-                    Text(PSDate.display(post.date, long: true))
-                }
-                .font(PS.sys(size: 12.5)).foregroundStyle(PS.fg2).lineLimit(1)
-                QuizView(post: post, showPostLink: true, onOpenPost: { path.append($0) })
-                    .id(post.id)   // the next day's question starts unanswered
-                    .padding(.top, 2)
-            } else {
-                Text("Today’s question appears here once the feed has loaded.")
-                    .font(PS.sys(size: 14)).foregroundStyle(PS.fg3)
-            }
-            Hairline().padding(.top, 4)
-            HStack(spacing: 18) {
-                stat("\(quiz.streak)", "day streak")
-                stat("\(quiz.answeredCount)", "answered")
-                stat(quiz.answeredCount == 0 ? "—" : "\(Int((Double(quiz.correctCount) / Double(max(1, quiz.answeredCount)) * 100).rounded()))%", "correct")
-                Spacer()
-            }
-            Hairline()
-            Toggle(isOn: $p.showDailyQuestion) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Show at the top of the feed").font(PS.sys(size: 15))
-                    Text("Off: the question lives here only.").font(PS.sys(size: 12)).foregroundStyle(PS.fg3)
-                }
-            }
-            .tint(PS.accent)
-        }
     }
 
     private func topicsCard(p: Bindable<Preferences>) -> some View {
@@ -354,13 +313,6 @@ struct MoreView: View {
     }
 
     // MARK: Pieces
-
-    private func stat(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(value).font(PS.sys(size: 18, weight: .bold, design: .rounded)).foregroundStyle(PS.fg).lineLimit(1)
-            Text(label).font(PS.sys(size: 11.5)).foregroundStyle(PS.fg3)
-        }
-    }
 
     private func labelled<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {

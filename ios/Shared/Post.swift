@@ -58,16 +58,6 @@ enum PostBasis {
     }
 }
 
-/// One single-best-answer question written from the post.
-struct Quiz: Codable, Hashable {
-    var question: String
-    var options: [String]
-    var answer: Int
-    var explanation: String
-
-    var isValid: Bool { options.count == 4 && (0..<4).contains(answer) && !question.isEmpty }
-}
-
 /// A studio recording of the post (made by the repository's audio workflow).
 struct PostAudio: Codable, Hashable {
     var url: String
@@ -110,12 +100,11 @@ struct Post: Codable, Identifiable, Hashable {
     var takeHomeBy: String
     var title: String?
     var glance: Glance?
-    var quiz: Quiz?
     var citation: Citation?
     var audio: PostAudio?
 
     enum CodingKeys: String, CodingKey {
-        case id, date, dateApprox, addedAt, journal, jshort, kind, topics, headline, summary, takeHome, deepDive, url, impact, trialName, firstAuthor, authorLimitations, authorBasis, takeHomeBy, title, glance, quiz, citation, audio
+        case id, date, dateApprox, addedAt, journal, jshort, kind, topics, headline, summary, takeHome, deepDive, url, impact, trialName, firstAuthor, authorLimitations, authorBasis, takeHomeBy, title, glance, citation, audio
     }
 
     init(from decoder: Decoder) throws {
@@ -142,20 +131,18 @@ struct Post: Codable, Identifiable, Hashable {
         title = try c.decodeIfPresent(String.self, forKey: .title)
         glance = try? c.decodeIfPresent(Glance.self, forKey: .glance)
         if glance?.isEmpty == true { glance = nil }
-        quiz = try? c.decodeIfPresent(Quiz.self, forKey: .quiz)
-        if quiz?.isValid == false { quiz = nil }
         citation = try? c.decodeIfPresent(Citation.self, forKey: .citation)
         audio = try? c.decodeIfPresent(PostAudio.self, forKey: .audio)
         if let a = audio, a.seconds < 1 || URL(string: a.url) == nil { audio = nil }
     }
 
-    init(id: String, date: String, dateApprox: Bool = false, addedAt: String? = nil, journal: String, jshort: String, kind: String, topics: [String], headline: String, summary: String, takeHome: [String], deepDive: String, url: String, impact: Int, trialName: String = "", firstAuthor: String = "", authorLimitations: [String] = [], authorBasis: String = "", takeHomeBy: String = "", title: String? = nil, glance: Glance? = nil, quiz: Quiz? = nil, citation: Citation? = nil, audio: PostAudio? = nil) {
+    init(id: String, date: String, dateApprox: Bool = false, addedAt: String? = nil, journal: String, jshort: String, kind: String, topics: [String], headline: String, summary: String, takeHome: [String], deepDive: String, url: String, impact: Int, trialName: String = "", firstAuthor: String = "", authorLimitations: [String] = [], authorBasis: String = "", takeHomeBy: String = "", title: String? = nil, glance: Glance? = nil, citation: Citation? = nil, audio: PostAudio? = nil) {
         self.id = id; self.date = date; self.dateApprox = dateApprox; self.addedAt = addedAt ?? date
         self.journal = journal; self.jshort = jshort; self.kind = kind; self.topics = topics
         self.headline = headline; self.summary = summary; self.takeHome = takeHome; self.deepDive = deepDive
         self.url = url; self.impact = impact; self.trialName = trialName; self.firstAuthor = firstAuthor
         self.authorLimitations = authorLimitations; self.authorBasis = authorBasis; self.takeHomeBy = takeHomeBy
-        self.title = title; self.glance = glance; self.quiz = quiz; self.citation = citation; self.audio = audio
+        self.title = title; self.glance = glance; self.citation = citation; self.audio = audio
     }
 
     static func == (lhs: Post, rhs: Post) -> Bool { lhs.id == rhs.id }
@@ -224,9 +211,6 @@ struct Post: Codable, Identifiable, Hashable {
         authorLimitations: ["Open-label, cluster-level randomization with incomplete adherence."], authorBasis: "abstract", takeHomeBy: "authors",
         title: "Early vs Late Vasopressin Initiation in Septic Shock: The VASSPR Cluster-Crossover Trial",
         glance: Glance(design: "Cluster-crossover RCT, 13 US hospitals", n: "3,959 adults with septic shock", outcome: "28-day mortality", result: "31.8% vs 33.0%, adjusted OR 0.98; no difference"),
-        quiz: Quiz(question: "In VASSPR, what happened to 28-day mortality when vasopressin was added at a norepinephrine dose of 0.1 rather than 0.4 mcg/kg/min?",
-                   options: ["It fell by about 4 percentage points", "It did not change (31.8% vs 33.0%)", "It rose because of cardiogenic shock", "It fell only in patients on kidney replacement"],
-                   answer: 1, explanation: "Mortality was 31.8% vs 33.0% (adjusted OR 0.98), with no gain in organ-support-free days. The cardiogenic shock signal was exploratory and did not change mortality. Note the open-label, cluster-level design."),
         citation: Citation(title: "Early vs Late Vasopressin Initiation in Septic Shock: The VASSPR Cluster-Crossover Trial", authors: ["Peltan ID", "Brown SM", "Knox DB"], journal: "JAMA", year: 2026, volume: "336", issue: "15", pages: "1234-1245", doi: "10.1001/jama.2026.21333"))
 }
 

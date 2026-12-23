@@ -366,48 +366,13 @@ a { color: var(--accent-2); }
   .headline { font-size: 20px; }
   .post { padding: 18px 18px 16px; }
 }
-/* ---------- question of the day and quiz ---------- */
-.qotd-wrap { max-width: 660px; margin: 0 auto; padding-top: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* ---------- the strip above the feed ---------- */
+.today-wrap { max-width: 660px; margin: 0 auto; padding-top: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .today-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13.5px; color: var(--fg-2); min-width: 0; }
 .today-row .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
 .today-row .tdot.on { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .today-row .tline { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .today-row .pill-btn { flex: none; height: 26px; padding: 0 10px; font-size: 12px; }
-.qotd { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 13px 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s; }
-.qotd:hover { border-color: var(--line-2); }
-.qotd .qi { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--qc); background: color-mix(in srgb, var(--qc) 14%, transparent); }
-.qotd .qi svg { width: 17px; height: 17px; }
-.qotd .qt { flex: 1; min-width: 0; display: grid; gap: 3px; }
-.qotd .qe { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--qc); }
-.qotd .qq { font-size: 14.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.qotd > svg { flex: none; width: 13px; height: 13px; color: var(--fg-3); margin-top: 11px; }
-.quiz { display: grid; gap: 12px; }
-.quiz-q { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
-.quiz-opts { display: grid; gap: 8px; }
-.quiz-opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 11px 12px; text-align: left; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14.5px; line-height: 1.45; }
-.quiz-opt:hover:not(:disabled) { border-color: var(--fg-3); }
-.quiz-opt:disabled { cursor: default; color: inherit; }
-.quiz-opt .ql { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--fg-2); font-family: var(--font-mono); font-size: 11.5px; }
-.quiz-opt .qx { flex: 1; min-width: 0; }
-.quiz-opt .qm { flex: none; width: 18px; height: 18px; display: grid; }
-.quiz-opt .qm svg { width: 18px; height: 18px; }
-.quiz-opt.right { background: var(--new-soft); border-color: color-mix(in srgb, var(--new) 70%, transparent); font-weight: 600; }
-.quiz-opt.right .ql { background: var(--new); color: var(--bg); }
-.quiz-opt.right .qm { color: var(--new); }
-.quiz-opt.wrong { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
-.quiz-opt.wrong .ql { background: var(--accent); color: var(--accent-fg); }
-.quiz-opt.wrong .qm { color: var(--accent); }
-.quiz-ex { display: grid; gap: 8px; justify-items: start; padding: 12px; border-radius: 12px; background: var(--surface-2); }
-.quiz-ex strong { font-size: 14px; }
-.quiz-ex p { margin: 0; font-size: 14.5px; line-height: 1.55; }
-.quiz-stats { display: flex; gap: 22px; }
-.quiz-stats div { display: grid; gap: 1px; }
-.quiz-stats b { font-size: 19px; font-variant-numeric: tabular-nums; }
-.quiz-stats span { font-size: 11.5px; color: var(--fg-3); }
-.quiz-from { display: flex; gap: 10px; align-items: flex-start; }
-.quiz-from .avatar { width: 36px; height: 36px; border-radius: 11px; font-size: 10px; }
-.quiz-from p { margin: 0; display: grid; gap: 2px; font-size: 12.5px; color: var(--fg-2); }
-.quiz-from p span { color: var(--fg-3); }
 /* ---------- cite ---------- */
 .cite-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
 .cite-row .cl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); margin-right: 2px; }
@@ -1105,7 +1070,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   </div>
 </header>
 
-<div class="qotd-wrap" id="qotd" hidden></div>
+<div class="today-wrap" id="today" hidden></div>
 <main class="feed" id="feed" aria-live="polite">
   <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
 </main>
@@ -1211,7 +1176,6 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>',
     quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-3.5a2 2 0 0 0-2 2v3h5v5h-5"/></svg>',
-    question: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1.1-1.4 2.1v.5M12 18h.01"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
     chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
   };
@@ -1404,7 +1368,6 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <div class="deep">${md(p.deepDive)}</div>
       </div>
       ${authorsBlock(p, 'limits')}
-      ${validQuiz(p.quiz) ? `<div><p class="section-label">Test yourself</p>${quizHTML(p)}</div>` : ''}
       <div class="topics">${p.topics.map(t => `<span class="tag" ${topicStyle(t)}>${esc(TOPIC_NAME[t] || t)}</span>`).join('')}</div>
       <p class="note">Overview written by Claude from the paper, abstract and society pages, then checked against the source link. Confirm details against the paper before changing practice. Added to the feed ${esc(fmtDate(p.addedAt, true))}.</p>`;
     showSheet();
@@ -1466,10 +1429,6 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   sheetContent.addEventListener('click', (e) => {
-    const qb = e.target.closest('[data-quiz]');
-    if (qb) { answerQuiz(qb); return; }
-    const rd = e.target.closest('[data-sheet="read"]');
-    if (rd) { const p = state.posts.find((x) => x.id === rd.dataset.id); if (p) openSheet(p); return; }
     const b = e.target.closest('[data-sheet]'); if (!b || !state.current) return;
     if (b.dataset.sheet === 'listen') player.play([state.current]);
     if (b.dataset.sheet === 'cite') { const row = $('#cite-row'); row.hidden = !row.hidden; b.setAttribute('aria-expanded', String(!row.hidden)); }
@@ -1553,90 +1512,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   const longDate = (d) => LONG_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
   const SITE = 'https://periopsignal.github.io/PeriopSignal/';
 
-  // ---------- question of the day (same pick as the app: one per day, newest 40, weighted by impact) ----------
-  function feedToday() {
-    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-    catch (e) { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  }
-  function validQuiz(q) { return !!(q && q.question && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length); }
-  function seedIndex(s, n) {
-    if (typeof BigInt === 'function') {
-      const M = (BigInt(1) << BigInt(64)) - BigInt(1), HALF = BigInt(1) << BigInt(63);
-      let h = BigInt(5381);
-      for (const ch of s) h = ((h << BigInt(5)) + h + BigInt(ch.codePointAt(0))) & M;
-      if (h >= HALF) h = (M + BigInt(1)) - h;
-      return Number(h % BigInt(n));
-    }
-    let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.codePointAt(0)) >>> 0;
-    return h % n;
-  }
-  const quiz = {
-    answers: (() => { const a = LS.get('ps.quiz.answers', {}); return a && typeof a === 'object' ? a : {}; })(),
-    record(id, chosen, correct) { this.answers[id] = { chosen, correct, date: feedToday() }; LS.set('ps.quiz.answers', this.answers); },
-    get answered() { return Object.keys(this.answers).length; },
-    get correct() { return Object.values(this.answers).filter((a) => a && a.correct).length; },
-    streak() {
-      const days = new Set(Object.values(this.answers).map((a) => a && a.date));
-      const key = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-      const d = parseDate(feedToday());
-      if (!days.has(key(d))) { d.setDate(d.getDate() - 1); if (!days.has(key(d))) return 0; }
-      let n = 0; while (days.has(key(d))) { n++; d.setDate(d.getDate() - 1); }
-      return n;
-    },
-    today(posts) {
-      const today = feedToday(), saved = LS.get('ps.quiz.today', null);
-      if (saved && saved.date === today) { const p = posts.find((x) => x.id === saved.id && validQuiz(x.quiz)); if (p) return p; }
-      const withQuiz = posts.filter((p) => validQuiz(p.quiz));
-      if (!withQuiz.length) return null;
-      let pool = withQuiz.filter((p) => !this.answers[p.id]);
-      if (!pool.length) pool = withQuiz;
-      const recent = pool.slice().sort((a, b) => (a.addedAt === b.addedAt ? (a.id < b.id ? 1 : a.id > b.id ? -1 : 0) : (a.addedAt < b.addedAt ? 1 : -1))).slice(0, 40);
-      const weighted = [];
-      for (const p of recent) for (let i = 0; i < Math.max(1, p.impact); i++) weighted.push(p);
-      const pick = weighted[seedIndex(today, weighted.length)];
-      LS.set('ps.quiz.today', { date: today, id: pick.id });
-      return pick;
-    },
-  };
-  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
-  function quizHTML(p, opts) {
-    const q = p.quiz, a = quiz.answers[p.id], link = !!(opts && opts.postLink);
-    let h = `<div class="quiz" data-quiz-post="${esc(p.id)}" data-link="${link ? '1' : ''}"><p class="quiz-q">${esc(q.question)}</p><div class="quiz-opts">`;
-    q.options.forEach((o, i) => {
-      const cls = a ? (i === q.answer ? ' right' : (i === a.chosen ? ' wrong' : '')) : '';
-      const mark = a && i === q.answer ? icon.check : (a && i === a.chosen ? icon.x : '');
-      h += `<button class="quiz-opt${cls}" data-quiz="${i}"${a ? ' disabled' : ''}><span class="ql">${LETTERS[i]}</span><span class="qx">${esc(o)}</span>${mark ? `<span class="qm">${mark}</span>` : ''}</button>`;
-    });
-    h += '</div>';
-    if (a) {
-      const right = a.chosen === q.answer;
-      h += `<div class="quiz-ex"><strong style="color:${right ? 'var(--new)' : 'var(--accent)'}">${right ? 'Correct' : 'Not quite: the answer is ' + LETTERS[q.answer]}</strong><p>${esc(q.explanation)}</p>${link ? `<button class="btn primary" data-sheet="read" data-id="${esc(p.id)}">${icon.read} Read the post</button>` : ''}</div>`;
-    }
-    return h + '</div>';
-  }
-  const statsHTML = () => `<div class="quiz-stats" id="quiz-stats"><div><b>${quiz.streak()}</b><span>day streak</span></div><div><b>${quiz.correct}/${quiz.answered}</b><span>correct</span></div></div>`;
-  function answerQuiz(btn) {
-    const box = btn.closest('.quiz'); if (!box) return;
-    const p = state.posts.find((x) => x.id === box.dataset.quizPost);
-    if (!p || quiz.answers[p.id] || !validQuiz(p.quiz)) return;
-    const i = Number(btn.dataset.quiz);
-    quiz.record(p.id, i, i === p.quiz.answer);
-    box.outerHTML = quizHTML(p, { postLink: box.dataset.link === '1' });
-    const st = $('#quiz-stats'); if (st) st.outerHTML = statsHTML();
-    renderToday();
-  }
-  function openQuestion(p) {
-    state.current = null;
-    $('#sheet-kicker').textContent = 'Question of the day';
-    sheetContent.innerHTML = `<h2 id="sheet-title">Question of the Day</h2>
-      <div class="quiz-from"><div class="avatar" ${topicStyle(p.topics[0] || 'general')} aria-hidden="true">${esc(p.jshort)}</div><p>From ${esc(p.journal)} · ${esc(fmtDate(p.date, true))}<span>${esc(p.headline)}</span></p></div>
-      ${quizHTML(p, { postLink: true })}
-      ${statsHTML()}
-      <p class="note">One question each morning, written from that post’s own text. Your answers and streak are kept in this browser.</p>`;
-    showSheet();
-  }
-
-  // ---------- the strip above the feed: what is new, Listen, and the question of the day ----------
+  // ---------- the strip above the feed: what is new, and Listen ----------
   function listenList() {
     if (state.newIds.size) return state.posts.filter((p) => state.newIds.has(p.id));
     const newest = state.posts.reduce((a, p) => (p.addedAt > a ? p.addedAt : a), '0000');
@@ -1647,23 +1523,15 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     return Math.max(1, Math.round(secs / 60));
   }
   function renderToday() {
-    const el = $('#qotd'); if (!el) return;
+    const el = $('#today'); if (!el) return;
     if (!state.posts.length) { el.hidden = true; return; }
     const lp = listenList(), n = state.newIds.size;
     let h = `<div class="today-row"><span class="tdot${n ? ' on' : ''}"></span><span class="tline">${n ? n + ' new since your last visit' : 'Latest edition · ' + esc(fmtDate(lp[0] ? lp[0].addedAt : state.posts[0].addedAt, true))}</span>${lp.length ? `<button class="pill-btn listen" id="btn-listen">${icon.play} Listen · ${minutes(lp)} min</button>` : ''}</div>`;
-    const p = quiz.today(state.posts);
-    if (p) {
-      const a = quiz.answers[p.id];
-      const qc = !a ? 'var(--accent-2)' : (a.correct ? 'var(--new)' : 'var(--accent)');
-      h += `<button class="qotd" id="qotd-open" data-id="${esc(p.id)}" style="--qc:${qc}"><span class="qi">${!a ? icon.question : (a.correct ? icon.check : icon.x)}</span><span class="qt"><span class="qe">${a ? (a.correct ? 'Correct' : 'Missed') + ' · see the explanation' : 'Question of the day · ' + esc(p.jshort)}</span><span class="qq">${esc(p.quiz.question)}</span></span>${icon.chev}</button>`;
-    }
     el.innerHTML = h;
     el.hidden = false;
   }
-  $('#qotd').addEventListener('click', (e) => {
+  $('#today').addEventListener('click', (e) => {
     if (e.target.closest('#btn-listen')) { player.play(listenList()); return; }
-    const q = e.target.closest('#qotd-open');
-    if (q) { const p = state.posts.find((x) => x.id === q.dataset.id); if (p) openQuestion(p); }
   });
 
   // ---------- citations (same formats as the app) ----------

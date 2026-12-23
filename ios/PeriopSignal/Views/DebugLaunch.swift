@@ -11,7 +11,6 @@ import WidgetKit
 ///   -ps.presave <id>        bookmark a post before the first frame
 ///   -ps.topics a,b          follow these topics (turns on "For you")
 ///   -ps.favorites.debug a,b  star these Reference tools (RefRoute keys) for this launch
-///   -ps.openQuiz 1          open the question of the day
 ///   -ps.listen 1            show the mini player (paused)
 ///   -ps.screen widget       show the widget preview screen instead of the app
 ///   -ps.screen cards        show the two posts with the most topic tags as cards (button-row layout check)
@@ -43,7 +42,6 @@ enum DebugLaunch {
         let s = LaunchSeed.string("ps.ask.demo")
         return s.isEmpty ? nil : s
     }
-    static var openQuiz: Bool { UserDefaults.standard.bool(forKey: "ps.openQuiz") }
     static var listen: Bool { UserDefaults.standard.bool(forKey: "ps.listen") }
     static var showWelcome: Bool { UserDefaults.standard.bool(forKey: "ps.showWelcome") }
     /// Any `RefRoute.key`: score:rcri, quickref:<id>, peds, local, infusions, neuraxial, fasting, airway, valves, folder:<id>.

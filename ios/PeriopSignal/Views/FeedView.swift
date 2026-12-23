@@ -2,13 +2,11 @@ import SwiftUI
 
 struct FeedView: View {
     @Environment(PostStore.self) private var store
-    @Environment(QuizStore.self) private var quiz
     @Environment(Preferences.self) private var prefs
     @Environment(Router.self) private var router
     @Environment(ReferenceStore.self) private var refs
     @State private var path = NavigationPath()
     @State private var webLink: WebLink?
-    @State private var quizPost: Post?
     @State private var ask: AskPrompt?
     @State private var searching = false
     @FocusState private var searchFocused: Bool
@@ -27,8 +25,6 @@ struct FeedView: View {
                     }
                     TodayHero(onOpen: { path.append($0) })
                     Hairline()
-                    DailyQuestionCard(onOpenSheet: { quizPost = $0 })
-                    if prefs.showDailyQuestion, quiz.todaysQuestion(from: store.posts) != nil { Hairline() }
                     NotifyBanner()
                     PersonalizeBanner()
                     FilterBar()
@@ -52,9 +48,6 @@ struct FeedView: View {
         .fullScreenCover(item: $webLink) { link in
             SafariView(url: link.url).ignoresSafeArea()
         }
-        .sheet(item: $quizPost) { post in
-            QuizSheet(post: post, onOpenPost: { p in path.append(p) })
-        }
         .sheet(item: $ask) { prompt in
             AskView(question: prompt.question,
                     onOpenPost: { p in ask = nil; path.append(p) },
@@ -63,8 +56,7 @@ struct FeedView: View {
                 .presentationDragIndicator(.visible)
         }
         .onChange(of: router.pendingPostID) { _, _ in openPending() }
-        .onChange(of: store.posts.count) { _, _ in openPending(); openQuizIfAsked() }
-        .onChange(of: router.openQuiz) { _, _ in openQuizIfAsked() }
+        .onChange(of: store.posts.count) { _, _ in openPending() }
     }
 
     private func openPending() {
@@ -72,12 +64,6 @@ struct FeedView: View {
         router.pendingPostID = nil
         path = NavigationPath()
         path.append(post)
-    }
-
-    private func openQuizIfAsked() {
-        guard router.openQuiz, let post = quiz.todaysQuestion(from: store.posts) else { return }
-        router.openQuiz = false
-        quizPost = post
     }
 
     // MARK: Sections
