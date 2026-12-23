@@ -57,10 +57,12 @@ private struct EmergencyTile: View {
             Image(systemName: tool.symbol)
                 .font(.system(size: large ? 30 : 18, weight: .semibold))
                 .foregroundStyle(PS.coral)
-            Text(tool.title)
-                .font(.system(size: large ? 17 : 13.5, weight: .semibold))
+            // The full name does not fit a quarter of the widget; a cut name is no use in an emergency.
+            Text(large ? tool.title : tool.short)
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(.white)
-                .lineLimit(2).minimumScaleFactor(0.8)
+                .lineLimit(large ? 2 : 1).minimumScaleFactor(0.8)
+                .accessibilityLabel(tool.title)
         }
         .padding(large ? 0 : 9)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

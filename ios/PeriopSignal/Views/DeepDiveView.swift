@@ -317,7 +317,7 @@ struct PaperNoteField: View {
     @State private var text = ""
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 9) {
+        HStack(alignment: .center, spacing: 9) {
             Image(systemName: "pencil.line").font(PS.sys(size: 13, weight: .semibold)).foregroundStyle(PS.fg3).accessibilityHidden(true)
             TextField("Add a note to yourself", text: $text, axis: .vertical)
                 .font(PS.sys(size: 14.5)).foregroundStyle(PS.fg)
