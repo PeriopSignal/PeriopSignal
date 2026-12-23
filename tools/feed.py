@@ -252,7 +252,7 @@ def prepare(args, run, d):
             raise SystemExit("Not published, fix these in the run file:\n" + "\n".join(problems[:40]))
         write("posts.json", open(f.name, encoding="utf-8").read())
         os.unlink(f.name)
-        b = subprocess.run([sys.executable, "-I", path("tools/build_site.py"), "--base-url", SITE], capture_output=True, text=True)
+        b = subprocess.run([sys.executable, "-I", path("tools/build_site.py"), "--base-url", SITE, "--latest"], capture_output=True, text=True)
         if b.returncode:
             raise SystemExit("The site build failed:\n" + (b.stderr or b.stdout)[-1500:])
     update_lines(run)

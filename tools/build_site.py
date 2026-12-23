@@ -187,6 +187,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default=os.environ.get("PERIOP_BASE_URL", ""))
     ap.add_argument("--artifact-out", default="", help="also write the inlined page fragment here, for the artifact mirror")
+    # Asked for by tools/feed.py, which also commits it; a run that builds without it must not find a changed file left over.
+    ap.add_argument("--latest", action="store_true", help="also write latest.json, the last 8 days' posts")
     a = ap.parse_args()
     title = build_index(a.base_url)
     if a.artifact_out:
@@ -194,7 +196,8 @@ def main():
             fh.write(inline_includes(read("src/page.html")))
     build_manifest()
     n = build_rss(a.base_url)
-    build_latest()
+    if a.latest:
+        build_latest()
     print(f"built index.html ({title}), manifest.webmanifest, feed.xml ({n} items); base_url={a.base_url or '(none)'}")
 
 

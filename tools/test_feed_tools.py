@@ -224,6 +224,12 @@ class Publish(unittest.TestCase):
         self.assertIn("Anesthesiology: Attitudes of residents", self.tool("start", "--type", "weekly").stdout)
         self.assertNotIn("Attitudes of residents", self.tool("start", "--type", "daily").stdout)
 
+    def test_a_build_without_the_tool_leaves_nothing_uncommitted(self):
+        self.put("latest.json", "{}")
+        self.sh(sys.executable, "-I", "tools/build_site.py", "--base-url", feed.SITE)
+        with open(os.path.join(self.clone, "latest.json")) as f:
+            self.assertEqual(f.read(), "{}", "the older task prompts do not commit it, and could not rebase")
+
     def test_a_bad_post_is_refused_and_changes_nothing(self):
         before = self.sh("git", "rev-parse", "HEAD").stdout
         for bad in ({"posts": [self.post(kind="Blog")]}, {"posts": [self.post(url=self.post_url())]}, {"edits": [{"id": "nope", "set": {}}]},
