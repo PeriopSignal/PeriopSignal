@@ -525,6 +525,7 @@ struct CaseTimersView: View {
                         footer(d)
                     }
                     .padding(.horizontal, 20)
+                    .readableWidth()
                     .padding(.top, 8)
                     .padding(.bottom, 30)
                 } else {

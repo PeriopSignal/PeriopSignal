@@ -265,6 +265,7 @@ extension PatientStore {
         updateBook(immediately: true) { b in
             let target = id ?? b.current.id
             guard let c = b.cases.first(where: { $0.id == target }) else { return }
+            self.log.add(c.record, now: now)
             if keepSummary && !c.record.isEmpty { entry = PatientArchiveWriter.entry(for: c, now: now) }
             if nextInRoom { b.next(after: target, now: now) } else { b.remove(target, now: now) }
         }

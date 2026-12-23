@@ -12,6 +12,7 @@ struct PeriopSignalApp: App {
     @State private var read = ReadStore()
     @State private var router = Router()
     @State private var refs: ReferenceStore
+    @State private var paperNotes = PaperNotes()
     @State private var favorites = FavoritesStore()
     @State private var patient: PatientStore
     @State private var inbox = PatientInbox()
@@ -65,6 +66,8 @@ struct PeriopSignalApp: App {
                 .environment(refs)
                 .environment(favorites)
                 .environment(patient)
+                .environment(patient.log)
+                .environment(paperNotes)
                 .environment(inbox)
                 .preferredColorScheme(launchAppearance.colorScheme)
                 .tint(PS.accent)

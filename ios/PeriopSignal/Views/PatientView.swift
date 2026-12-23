@@ -136,6 +136,7 @@ struct PatientView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 4)
                     .padding(.bottom, 32)
+                    .readableWidth()
                     // Where the tab's content ends, for the current chip at the end of the tab.
                     .background {
                         GeometryReader { g in
@@ -290,6 +291,10 @@ struct PatientView: View {
                     .onAppear { ShotTrace.note("page appear \(e)"); ShotReady.pageShown() }
                     .onDisappear { ShotTrace.note("page disappear \(e)") }
                     #endif
+            }
+            // Papers for this case.
+            .navigationDestination(for: Post.self) { post in
+                DeepDiveView(post: post, onOpenPaper: { webLink = WebLink(url: $0) })
             }
             .navigationDestination(for: RefRoute.self) { route in
                 RefDestination(route: route, push: { path.append($0) }, openURL: { webLink = WebLink(url: $0) }, path: nil, handoff: handoff, caseBound: true)
@@ -612,6 +617,7 @@ struct PatientView: View {
                     .foregroundStyle(PS.fg3)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 4)
+                CaseStarterChips().padding(.top, 4)
             }
         }
         inlineJumpBar(proxy, Self.preopJumps)
@@ -626,6 +632,7 @@ struct PatientView: View {
         medicationsSection
         riskSection
         summarySection
+        CasePapersCard()
     }
 
     /// The tab's own jump bar, which reads where it is (the pinned copy shows once it has gone under the top) and hides

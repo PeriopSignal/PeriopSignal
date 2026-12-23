@@ -140,6 +140,7 @@ struct PatientEditorView: View {
                     DoneFooter().padding(.top, 4).id("done")
                 }
                 .padding(.horizontal, 20)
+                .readableWidth()
                 .padding(.top, 6)
                 .padding(.bottom, 40)
             }

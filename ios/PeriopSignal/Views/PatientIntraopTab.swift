@@ -623,6 +623,7 @@ struct IntraopOtherDetails: View {
             link("events", "Intraoperative events & interventions", "exclamationmark.triangle")
             // Safety content, kept as the last link and shown in full (red) once filled: the top of the handoff reads it.
             link("considerations", "Major considerations", "exclamationmark.bubble")
+            UsualTimersButton()
             if DraftGate.shows("caseTimers") { caseTimerLink }
         }
     }

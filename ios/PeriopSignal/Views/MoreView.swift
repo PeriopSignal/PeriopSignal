@@ -5,11 +5,12 @@ import UIKit
 /// Settings and about: saved posts first, then topics, alerts, reading
 /// preferences and the feed. Built as cards on the feed's background rather than a system list.
 /// Pages pushed from More.
-enum MoreRoute: Hashable { case saved, terms }
+enum MoreRoute: Hashable { case saved, terms, caseLog }
 
 struct MoreView: View {
     @Environment(PostStore.self) private var store
     @Environment(SavedStore.self) private var saved
+    @Environment(CaseLog.self) private var log
     @Environment(Preferences.self) private var prefs
     @Environment(SpeechPlayer.self) private var speech
     @Environment(Router.self) private var router
@@ -29,6 +30,7 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         brand
                         savedRow
+                        caseLogRow
                         topicsCard(p: $p)
                         alertsCard(p: $p)
                         readingCard
@@ -38,6 +40,7 @@ struct MoreView: View {
                         about
                     }
                     .padding(.horizontal, 20)
+                    .readableWidth()
                     .padding(.bottom, 32)
                     .task {
                         #if DEBUG
@@ -62,6 +65,7 @@ struct MoreView: View {
                 switch route {
                 case .saved: SavedView(onOpenPost: { path.append($0) }, onOpenPaper: { webLink = WebLink(url: $0) })
                 case .terms: TermsView()
+                case .caseLog: CaseLogView()
                 }
             }
             .onAppear { openSavedIfAsked() }
@@ -89,16 +93,26 @@ struct MoreView: View {
 
     private var savedRow: some View {
         let count = store.posts.filter { saved.contains($0.id) }.count
-        return Button { path.append(MoreRoute.saved) } label: {
+        return pageRow("Saved posts", count == 0 ? "Bookmark a post to keep it here" : "\(count) saved · synced with iCloud", icon: "bookmark.fill", to: .saved)
+            .accessibilityLabel(count == 0 ? "Saved posts" : "Saved posts, \(count)")
+    }
+
+    private var caseLogRow: some View {
+        let n = log.entries.count
+        return pageRow("Case log", log.enabled || n > 0 ? "\(n) case\(n == 1 ? "" : "s") · on this phone" : "Count your cases by operation", icon: "chart.bar.fill", to: .caseLog)
+    }
+
+    private func pageRow(_ title: String, _ sub: String, icon: String, to route: MoreRoute) -> some View {
+        Button { path.append(route) } label: {
             HStack(spacing: 12) {
-                Image(systemName: "bookmark.fill")
+                Image(systemName: icon)
                     .font(PS.sys(size: 15, weight: .semibold))
                     .foregroundStyle(PS.accent)
                     .frame(width: 36, height: 36)
                     .background(PS.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Saved posts").font(PS.sys(size: 16, weight: .semibold)).foregroundStyle(PS.fg)
-                    Text(count == 0 ? "Bookmark a post to keep it here" : "\(count) saved · synced with iCloud")
+                    Text(title).font(PS.sys(size: 16, weight: .semibold)).foregroundStyle(PS.fg)
+                    Text(sub)
                         .font(PS.sys(size: 12.5)).foregroundStyle(PS.fg3)
                 }
                 Spacer(minLength: 8)
@@ -109,7 +123,6 @@ struct MoreView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(count == 0 ? "Saved posts" : "Saved posts, \(count)")
     }
 
     private var brand: some View {
@@ -265,6 +278,13 @@ struct MoreView: View {
             .tint(PS.action)
         }
         .id("mypatient")
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(value).font(PS.sys(size: 18, weight: .bold, design: .rounded)).foregroundStyle(PS.fg).lineLimit(1)
+            Text(label).font(PS.sys(size: 11.5)).foregroundStyle(PS.fg3)
+        }
     }
 
     private var feedCard: some View {

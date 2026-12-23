@@ -442,6 +442,7 @@ struct ToolScroll<Content: View>: View {
                     .padding(.horizontal, 20)
                     .padding(.bottom, 28)
             }
+            .readableWidth()
         }
     }
 }

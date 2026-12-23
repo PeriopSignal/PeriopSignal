@@ -88,6 +88,8 @@ struct RootView: View {
     /// three tabs, on the Feed, once both are closed (a first open from a link to another tab waits for the Feed; My
     /// Patient's own tips show on My Patient).
     private func offerTour() {
+        // The tour points at the phone's tab bar.
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
         guard !tipCenter.tourSeen || Tips.launch(for: .tour) != .normal else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
             guard !needsTerms, !welcomeAfterTerms, !router.showWelcome, router.selectedTab == .feed else { return }

@@ -4,7 +4,7 @@
 Usage: python3 -I tools/validate_reference.py reference.json
 Exit code 1 and a list of problems when something is off; "OK: ..." otherwise.
 """
-import json, re, sys
+import json, pathlib, re, sys
 
 SECTION_KINDS = {"table", "list", "steps", "text", "facts"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -564,6 +564,27 @@ def main(path):
 
     # Case timers (1.9; 1.10 adds "hidden" purposes, "actDevice" and the coagulation check). The app decodes these
     # fields as required, so a missing one hides the whole tool.
+    # 1.14: case starters name an operation of the app's list, a heparin purpose and lab checks of Case Timers.
+    cs = data.get("caseStarters")
+    if cs:
+        timers = data.get("caseTimers") or {}
+        purposes_ = {x.get("id") for x in timers.get("heparinPurposes") or []}
+        checks_ = {x.get("id"): x for x in timers.get("checks") or []}
+        catalog = (pathlib.Path(__file__).resolve().parent.parent / "ios/Shared/ProcedureCatalog.swift").read_text(encoding="utf-8")
+        seen_ = set()
+        for st in cs.get("starters") or []:
+            sid = st.get("id")
+            need(isinstance(sid, str) and sid and sid not in seen_, f"caseStarters: id {sid!r} must be a unique string")
+            seen_.add(sid)
+            need(isinstance(st.get("name"), str) and st["name"], f"caseStarters {sid}: name")
+            need(f'("{st.get("procedure")}",' in catalog, f"caseStarters {sid}: procedure {st.get('procedure')} is not in the app's list")
+            need(st.get("heparin") is None or st["heparin"] in purposes_, f"caseStarters {sid}: heparin purpose {st.get('heparin')}")
+            for c_ in st.get("checks") or []:
+                every = (checks_.get(c_.get("id")) or {}).get("every") or []
+                need(c_.get("minutes") in every, f"caseStarters {sid}: {c_.get('id')} every {c_.get('minutes')} is not an interval Case Timers offers")
+    email = (data.get("contact") or {}).get("email")
+    need(email is None or re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", str(email)) is not None, "contact: email must be an address or null")
+
     ct = data.get("caseTimers")
     if ct is not None:
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)

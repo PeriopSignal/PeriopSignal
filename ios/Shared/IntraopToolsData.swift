@@ -345,6 +345,7 @@ enum DraftGate {
         if b?.mtp?.reviewed?.isEmpty == false { s.insert("mtp") }
         if b?.mcs?.reviewed?.isEmpty == false { s.insert("mcs") }
         if b?.tee?.reviewed?.isEmpty == false { s.insert("tee") }
+        if b?.caseStarters?.reviewed?.isEmpty == false { s.insert("caseStarters") }
         released = s
     }
 }

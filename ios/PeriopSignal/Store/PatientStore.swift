@@ -25,6 +25,7 @@ final class PatientStore {
     }
     /// Ended cases' summaries, and the saved rooms (hospital data), in their own protected files beside this one.
     let archive: PatientArchive
+    let log: CaseLog
     let rooms: PatientRoomDirectory
     /// The record just cleared, for Undo.
     private(set) var cleared: PatientRecord?
@@ -70,6 +71,7 @@ final class PatientStore {
         if let seed {
             self.url = nil
             archive = PatientArchive(url: nil, entries: seed.archived)
+            log = CaseLog(url: nil)
             rooms = PatientRoomDirectory(url: nil, rooms: seed.rooms)
             book = seed.book
             loaded = true
@@ -77,6 +79,7 @@ final class PatientStore {
         }
         self.url = url
         archive = PatientArchive(url: PatientStore.fileURL("archive.json", near: url))
+        log = CaseLog(url: PatientStore.fileURL("caselog.json", near: url))
         rooms = PatientRoomDirectory(url: PatientStore.fileURL("rooms.json", near: url))
         reload()
     }

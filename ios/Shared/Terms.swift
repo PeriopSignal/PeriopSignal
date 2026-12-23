@@ -53,10 +53,12 @@ enum Terms {
     static let privacy: [(title: String, body: String)] = [
         ("No account, ads or tracking", "There is no sign-in, no advertising and no analytics."),
         ("Feed & audio", "Posts, the reference content and recordings are downloaded from the Periop Signal website and its GitHub repository."),
-        ("Saved posts & read status", "Saved posts and read status sync through your own iCloud account (Apple's key-value storage); the author cannot see them."),
+        ("Saved posts, notes & read status", "Saved posts, your notes on papers and read status sync through your own iCloud account (Apple's key-value storage); the author cannot see them."),
         ("Alerts", "If you turn alerts on, Google's Firebase Cloud Messaging holds a device token and the topics you follow, used only to send the morning alert."),
         ("Ask", "When a question is answered by Claude, the question and the reference material shown with it are sent through the Periop Signal proxy to Anthropic; nothing else."),
         ("My Patient", "Nothing entered in My Patient leaves the phone unless you share a handoff or send the patient to a colleague, which goes by AirDrop or Messages directly between the phones. Fill from a note reads the note on the phone and doesn't keep it; dictating it uses iOS keyboard dictation, under Apple's privacy terms."),
         ("Case archive & rooms", "Archived summaries and saved rooms stay on this phone, out of iCloud and computer backups, and are never sent to Periop Signal; a summary leaves only if you copy or share it. Calling or texting a room uses the Phone and Messages apps, under Apple's and your carrier's terms."),
+        ("Case log", "Off unless you turn it on. Each ended case then adds its operation, the month and what was done (TEE, blocks, lines), with no name, age, day or room, to a protected file on this phone, out of iCloud and backups. You can delete it at any time; it leaves only if you export it."),
+        ("Report a problem", "Opens an email in your own mail app with the name of the post or tool; you see all of it before you send it."),
     ]
 }
