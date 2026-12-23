@@ -11,12 +11,13 @@ enum CasePapers {
     /// come first; `wide` ones only fill the places the specific leave.
     private struct Group {
         var label: String
-        var caseRx: NSRegularExpression
+        /// nil for a group picked by something other than the case's words (an empty pattern is an error to NSRegularExpression).
+        var caseRx: NSRegularExpression?
         var paperRx: NSRegularExpression
         var wide = false
-        init(_ label: String, case c: String, paper p: String, wide: Bool = false) {
+        init(_ label: String, case c: String?, paper p: String, wide: Bool = false) {
             self.label = label; self.wide = wide
-            caseRx = try! NSRegularExpression(pattern: c, options: .caseInsensitive)
+            caseRx = c.map { try! NSRegularExpression(pattern: $0, options: .caseInsensitive) }
             paperRx = try! NSRegularExpression(pattern: p, options: .caseInsensitive)
         }
     }
@@ -47,7 +48,7 @@ enum CasePapers {
         Group("Major abdominal surgery", case: #"colectomy|whipple|hepatectomy|anterior resection|exploratory laparotomy|pancreatectomy|gastrectomy"#, paper: #"abdominal surgery|colorectal|laparotom|pancreat(?:ic|ectomy)|hepatectomy|liver resection"#),
         Group("Congenital heart disease", case: #"congenital|fontan|norwood|tetralogy|glenn"#, paper: #"congenital heart|fontan|norwood|tetralogy|infant heart"#),
     ]
-    private static let cardiac = Group("Cardiac surgery", case: "", paper: #"(?<!non)(?<!non-)cardiac surgery|cardiopulmonary bypass"#, wide: true)
+    private static let cardiac = Group("Cardiac surgery", case: nil, paper: #"(?<!non)(?<!non-)cardiac surgery|cardiopulmonary bypass"#, wide: true)
 
     private static func found(_ rx: NSRegularExpression, _ s: String) -> Bool {
         rx.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
@@ -70,7 +71,7 @@ enum CasePapers {
     static func matches(_ r: PatientRecord, posts: [Post], limit: Int = 3) -> [Match] {
         let text = words(r)
         guard !text.isEmpty else { return [] }
-        var mine = groups.filter { found($0.caseRx, text) }
+        var mine = groups.filter { g in g.caseRx.map { found($0, text) } ?? false }
         if r.recognizedProcedures.contains(where: \.cardiac) { mine.append(cardiac) }
         guard !mine.isEmpty else { return [] }
         var out: [(m: Match, rank: Int)] = []
