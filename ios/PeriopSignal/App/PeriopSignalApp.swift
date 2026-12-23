@@ -83,6 +83,11 @@ struct PeriopSignalApp: App {
                     if phase == .active {
                         patient.refresh()
                         CaseTimerNotifier.shared.sync(book: patient.book, data: refs.caseTimers)
+                        Task { await store.refreshIfStale() }
+                        Task { await refs.refreshIfStale() }
+                    } else {
+                        // The last edit is written now, not after its short wait: the phone may lock, and the file with it.
+                        patient.flush()
                     }
                 }
                 // Case timers of every open case, as notifications and the lock-screen countdown.

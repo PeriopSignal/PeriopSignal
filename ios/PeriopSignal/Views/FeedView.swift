@@ -189,7 +189,7 @@ struct FeedView: View {
         VStack(spacing: 6) {
             ECGLine().stroke(PS.line2, lineWidth: 1.2).frame(width: 118, height: 20)
             Text("That’s everything since October 2025").font(PS.serif(size: 15)).foregroundStyle(PS.fg)
-            Text("New posts land each morning.").font(PS.sys(size: 13)).foregroundStyle(PS.fg3)
+            Text("New papers show up here as they are added.").font(PS.sys(size: 13)).foregroundStyle(PS.fg3)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 28)

@@ -242,6 +242,13 @@ final class PatientStore {
         }
     }
 
+    /// Writes a pending edit at once (the app is leaving the screen).
+    func flush() {
+        guard dirty else { return }
+        saveTask?.cancel()
+        write()
+    }
+
     private func write() {
         guard let url else { dirty = false; return }
         if book.isEmpty {

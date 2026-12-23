@@ -703,10 +703,12 @@ struct ReferenceSearchResults: View {
         refs.quickrefs.filter { !(ProphylaxisGate.available && $0.id == IntraopAntibiotic.referenceID) && $0.searchText.contains(q) }
     }
     private var papers: [Post] {
-        store.posts.filter { $0.searchText.contains(q) }
+        store.matching(q)
     }
 
     var body: some View {
+        // Each list once per redraw: they are read many times below, some in every row.
+        let tools = self.tools, quickrefs = self.quickrefs, papers = self.papers
         let nothing = tools.isEmpty && quickrefs.isEmpty && papers.isEmpty
         if nothing {
             VStack(spacing: 10) {

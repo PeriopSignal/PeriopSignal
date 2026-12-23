@@ -10,7 +10,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    MARKETING_VERSION: "1.12.0"
+    MARKETING_VERSION: "1.13.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
@@ -48,7 +48,9 @@ targets:
     platform: iOS
     sources:
       - path: PeriopSignalWidget
+      # Only what the widget draws with; the calculators, catalogs and patient code stay out of it.
       - path: Shared
+        includes: [CaseTimerActivity.swift, FeedLoader.swift, LogoMark.swift, PatientDates.swift, Post.swift, Theme.swift, WidgetViews.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.periopsignal.app.widget

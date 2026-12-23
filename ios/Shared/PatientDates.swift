@@ -7,7 +7,26 @@ import Foundation
 // PatientMonthYear) has no day to show and stays "06/2025". Times alone ("09:41") stay as they are.
 
 enum PatientDates {
+    private struct Key: Hashable {
+        var format: String
+        var calendar: Calendar
+    }
+    /// One formatter per format and calendar: making one costs far more than using it, and the timers and the handoff write
+    /// many times in one redraw. The calendar carries its time zone, so a change of zone makes a new one.
+    nonisolated(unsafe) private static var formatters: [Key: DateFormatter] = [:]
+    private static let lock = NSLock()
+
     private static func formatter(_ format: String, calendar: Calendar) -> DateFormatter {
+        lock.lock()
+        defer { lock.unlock() }
+        let key = Key(format: format, calendar: calendar)
+        if let f = formatters[key] { return f }
+        let f = make(format, calendar: calendar)
+        formatters[key] = f
+        return f
+    }
+
+    private static func make(_ format: String, calendar: Calendar) -> DateFormatter {
         let f = DateFormatter()
         f.calendar = calendar
         f.timeZone = calendar.timeZone

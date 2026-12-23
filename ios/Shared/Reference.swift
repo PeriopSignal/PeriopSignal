@@ -1095,37 +1095,60 @@ struct BloodVolumeRow: Codable, Identifiable, Hashable {
 
 enum ReferenceLoader {
     static let url = URL(string: "https://periopsignal.github.io/PeriopSignal/reference.json")!
-    static let decoder = JSONDecoder()
 
-    static func decode(_ data: Data) throws -> ReferenceBundle { try decoder.decode(ReferenceBundle.self, from: data) }
+    /// Application Support/reference.json.
+    static var saved: SavedDownload { .inApplicationSupport("reference.json", remote: url) }
 
-    static func fetch() async throws -> (ReferenceBundle, Data) {
-        var comps = URLComponents(url: url, resolvingAgainstBaseURL: false)!
-        comps.queryItems = [URLQueryItem(name: "v", value: String(Int(Date().timeIntervalSince1970 / 3600)))]
-        var req = URLRequest(url: comps.url!)
-        req.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
-        req.timeoutInterval = 25
-        let (data, response) = try await URLSession.shared.data(for: req)
-        if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) { throw URLError(.badServerResponse) }
-        return (try decode(data), data)
+    static func decode(_ data: Data) throws -> ReferenceBundle { try JSONDecoder().decode(ReferenceBundle.self, from: data) }
+
+    /// The server's copy when it differs from the saved one, nil when it does not. The caller decides whether to keep
+    /// it (`saved.save`). Pass `holdsCopy` only when the saved copy has been read. Runs off the main thread.
+    static func update(holdsCopy: Bool) async throws -> (bundle: ReferenceBundle, data: Data, tag: String?)? {
+        switch try await saved.check(holdsCopy: holdsCopy) {
+        case .unchanged: return nil
+        case .changed(let data, let tag): return (try decode(data), data, tag)
+        }
     }
 
-    static var cacheURL: URL {
-        let dir = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
-            ?? FileManager.default.temporaryDirectory
-        return dir.appendingPathComponent("reference.json")
+    /// The copies on the phone, read and decoded off the main thread, side by side. When the saved download is the file
+    /// the app shipped with, it is decoded once.
+    static func loadLocal() async -> LocalReference {
+        let shipped = bundledData()
+        let download = saved.data
+        if let shipped, shipped == download, let b = try? decode(shipped) {
+            return LocalReference(bundled: b, cached: b, identical: true)
+        }
+        async let b = shipped.flatMap { try? decode($0) }
+        async let c = download.flatMap { try? decode($0) }
+        return await LocalReference(bundled: b, cached: c, identical: false)
     }
-
-    static func loadCached() -> ReferenceBundle? {
-        guard let data = try? Data(contentsOf: cacheURL) else { return nil }
-        return try? decode(data)
-    }
-
-    static func saveCache(_ data: Data) { try? data.write(to: cacheURL, options: .atomic) }
 
     /// The copy shipped inside the app (the repository's reference.json at build time).
-    static func loadBundled(bundle: Bundle = .main) -> ReferenceBundle? {
-        guard let url = bundle.url(forResource: "reference", withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
-        return try? decode(data)
+    static func loadBundled(bundle: Bundle = .main) -> ReferenceBundle? { bundledData(bundle).flatMap { try? decode($0) } }
+
+    private static func bundledData(_ bundle: Bundle = .main) -> Data? {
+        bundle.url(forResource: "reference", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
+    }
+}
+
+/// The reference data on the phone at launch, and which of the two copies to show until the server has answered.
+struct LocalReference {
+    var bundled: ReferenceBundle?
+    var cached: ReferenceBundle?
+    /// The two are the same file.
+    var identical = false
+
+    /// A saved download only wins when it is strictly newer than what shipped with the app: the bundled copy wins ties
+    /// (it matched the build). Either way, a section only one of them has is kept.
+    var cachedWins: Bool {
+        guard let c = cached else { return false }
+        guard let b = bundled else { return true }
+        return c.isAtLeastAsNew(as: b) && !b.isAtLeastAsNew(as: c)
+    }
+
+    var shown: ReferenceBundle? {
+        guard let c = cached, let b = bundled else { return cached ?? bundled }
+        if identical { return b }
+        return cachedWins ? c.filling(from: b) : b.filling(from: c)
     }
 }

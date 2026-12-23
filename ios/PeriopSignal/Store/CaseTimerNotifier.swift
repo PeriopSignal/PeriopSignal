@@ -29,9 +29,11 @@ final class CaseTimerNotifier {
     }
 
     func sync(book: PatientCaseBook, data: CaseTimerData?, now: Date = Date()) {
-        guard PatientTips.launch == .normal else { return }
+        // No data yet (it is still loading at launch): the reminders already set stand until it is there.
+        guard PatientTips.launch == .normal, let data else { return }
         var items: [CaseTimerItem] = []
-        if let data, DraftGate.shows("caseTimers") {
+        // Most edits are made with no timer running in any case, and then there is nothing to work out.
+        if DraftGate.shows("caseTimers"), book.cases.contains(where: { !$0.record.timers.isEmpty }) {
             items = CaseTimerSchedule.items(book.cases.map { (id: $0.id, label: $0.label, record: $0.record) }, data: data)
         }
         let sig = items.map { "\($0.id)|\($0.reminder.title)|\($0.reminder.due?.timeIntervalSince1970 ?? 0)" }.joined(separator: ";")

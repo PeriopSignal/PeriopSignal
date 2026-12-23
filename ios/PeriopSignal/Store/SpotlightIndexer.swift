@@ -13,7 +13,7 @@ enum SpotlightIndexer {
         return   // the simulator's index daemon can stall; devices only
         #else
         guard CSSearchableIndex.isIndexingAvailable(), !posts.isEmpty else { return }
-        let stamp = "\(posts.count)|\(posts.map(\.addedAt).max() ?? "")|\(posts.map(\.id).joined().hashValue)"
+        let stamp = Self.stamp(posts)
         guard UserDefaults.standard.string(forKey: stampKey) != stamp else { return }
         let items = posts.map { p -> CSSearchableItem in
             let a = CSSearchableItemAttributeSet(contentType: .text)
@@ -35,6 +35,20 @@ enum SpotlightIndexer {
             // Indexing is a convenience; try again on the next refresh.
         }
         #endif
+    }
+
+    /// The same for the same posts in every launch. (Swift's `hashValue` is seeded anew each time the app starts, so a stamp
+    /// made with it never matched, and all posts were indexed again at every launch.) It covers what a result shows, so a
+    /// corrected headline or summary is indexed again too.
+    static func stamp(_ posts: [Post]) -> String {
+        var h: UInt64 = 0xcbf2_9ce4_8422_2325   // FNV-1a
+        for p in posts {
+            for s in [p.id, p.headline, p.summary] {
+                for b in s.utf8 { h = (h ^ UInt64(b)) &* 0x0000_0100_0000_01b3 }
+                h = (h ^ 0xff) &* 0x0000_0100_0000_01b3
+            }
+        }
+        return "2|\(posts.count)|\(String(h, radix: 16))"
     }
 
     /// The post id inside a Spotlight continuation activity, if it is one of ours.
