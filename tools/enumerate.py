@@ -227,6 +227,8 @@ def crossref_items(issn, start, cap=6000):
     """All journal articles created since start, with cursor paging. Returns (items or None, status)."""
     items, cursor = [], "*"
     while True:
+        if BUDGET.over():   # Crossref down or very slow: the rest keeps the previous file's articles
+            return (items, f"partial (out of time after {len(items)})") if items else (None, "out of time")
         params = {
             "filter": f"from-created-date:{start},type:journal-article",
             "rows": "1000",

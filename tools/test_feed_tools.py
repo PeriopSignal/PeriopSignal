@@ -105,14 +105,28 @@ class Enumeration(unittest.TestCase):
                 en.JOURNALS, en.SOCIETY_PAGES, en.post_json = journals, pages, post
 
     def test_a_run_out_of_time_still_publishes(self):
+        today = en.dt.date.today().isoformat()
+
         def answer(url, **k):
-            if "crossref" in url:
-                return 200, json.dumps({"message": {"items": [{"DOI": "10.1/A", "title": ["Ketamine: a randomized trial"]}], "total-results": 1}}).encode()
+            self.assertNotIn("crossref", url, "asked after the budget")
             return 200, b"<p>A new practice guideline is out today</p>"
-        d = self.run_main({"generatedAt": NOW, "societyPages": {"asa": {"text": "An older line of the page"}}}, answer, "0")
+        previous = {"generatedAt": NOW, "items": [item(created=today)], "societyPages": {"asa": {"text": "An older line of the page"}}}
+        d = self.run_main(previous, answer, "0")
         self.assertEqual([(i["doi"], i["keep"]) for i in d["items"]], [("10.1/a", True)])
         self.assertEqual([x["line"] for x in d["societyPages"]["asa"]["recent"]], ["A new practice guideline is out today"])
-        self.assertTrue(any("out of time" in n for n in d["notes"]))
+
+    def test_a_new_article_is_judged_and_stamped(self):
+        today = en.dt.date.today()
+
+        def answer(url, **k):
+            if "crossref" in url:
+                created = {"date-parts": [[today.year, today.month, today.day]]}
+                return 200, json.dumps({"message": {"items": [{"DOI": "10.1/A", "title": ["Ketamine: a randomized trial"], "created": created}],
+                                                    "total-results": 1}}).encode()
+            return 503, b""
+        it = self.run_main({}, answer)["items"][0]
+        self.assertEqual((it["doi"], it["keep"], it["why"], it["abstractSeen"]), ("10.1/a", True, "trial", ""))
+        self.assertTrue(it["firstSeen"].startswith(str(today.year)))
 
     def test_a_journal_that_fails_keeps_yesterdays_articles_and_page_lines_last(self):
         today = en.dt.date.today().isoformat()
