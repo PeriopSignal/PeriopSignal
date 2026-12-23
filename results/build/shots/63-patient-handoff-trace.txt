@@ -1,6 +1,0 @@
-Timestamp               Ty Process[PID:TID]
-2026-12-23 19:14:09.868 Df PeriopSignal[51356:208dd] [org.periopsignal.app:shots] root appear tab=preop
-2026-12-23 19:14:10.175 Df PeriopSignal[51356:208dd] [org.periopsignal.app:shots] PatientView appear
-2026-12-23 19:14:14.693 Df PeriopSignal[51356:208dd] [org.periopsignal.app:shots] open begin summary
-2026-12-23 19:14:16.895 Df PeriopSignal[51356:208dd] [org.periopsignal.app:shots] tabOverride nil -> summary
-2026-12-23 19:14:18.407 Df PeriopSignal[51356:208dd] [org.periopsignal.app:shots] ready
