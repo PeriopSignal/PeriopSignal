@@ -6,7 +6,9 @@ import WidgetKit
 @MainActor
 @Observable
 final class PostStore {
-    private(set) var posts: [Post] = []
+    private(set) var posts: [Post] = [] {
+        didSet { derived = Derived() }
+    }
     private(set) var generatedAt: String = ""
     private(set) var lastRefresh: Date?
     private(set) var isRefreshing = false
@@ -31,6 +33,30 @@ final class PostStore {
     /// Posts added since the previous launch ("New" pill), like the site's last-visit marker.
     private(set) var newIDs: Set<String> = []
     private let lastSeenKey = "ps.lastSeenAddedAt"
+    /// When the server last answered, changed or not, and whether the launch's own load is done.
+    @ObservationIgnored private var lastCheck: Date?
+    @ObservationIgnored private var launched = false
+    /// The date of the saved copy the posts on screen came from. The background check (NotificationManager) can save a
+    /// newer one while the app is asleep, and the server would then answer "not changed" for posts not shown yet.
+    @ObservationIgnored private var shownCopy: Date?
+    /// Worked out from `posts` once, when first asked for, and dropped when the posts change.
+    @ObservationIgnored private var derived = Derived()
+
+    private struct Derived {
+        var searchTexts: [String]?
+        var filtered: (key: FilterKey, posts: [Post])?
+    }
+
+    /// Everything the visible list depends on besides the posts.
+    private struct FilterKey: Equatable {
+        var query: String
+        var cutoff: String
+        var mine: Set<String>
+        var selected: Set<String>
+        var hidden: Set<String>
+        var landmarkOnly: Bool
+        var recentOnly: Bool
+    }
 
     var forYouActive: Bool { (preferences?.forYou ?? false) && !(preferences?.myTopics.isEmpty ?? true) }
     /// Something narrows the feed to a choice (topics, This week, Landmark, a search, For you).
@@ -63,13 +89,30 @@ final class PostStore {
     // MARK: Loading
 
     func loadInitial() async {
-        if posts.isEmpty, let cached = FeedLoader.loadCached() {
-            apply(cached)
+        if posts.isEmpty, await showSavedCopy() {
             loadedFromCache = true
-            lastRefresh = FeedLoader.cacheDate
+            lastRefresh = shownCopy
         }
         await refresh()
         markSeen()
+        launched = true
+    }
+
+    /// Back in the app after a while: iOS can keep it in memory for days, and new papers used to wait for the next
+    /// launch or a pull. Asks at most once an hour; most answers are "not changed".
+    func refreshIfStale(now: Date = Date()) async {
+        guard launched, now.timeIntervalSince(lastCheck ?? .distantPast) > 3600 else { return }
+        await refresh()
+        markSeen()
+    }
+
+    /// Shows the saved copy, unless it is the one on screen already.
+    @discardableResult private func showSavedCopy() async -> Bool {
+        let date = FeedLoader.cacheDate
+        guard date != nil, date != shownCopy, let feed = await FeedLoader.loadCached() else { return false }
+        shownCopy = date
+        apply(feed)
+        return true
     }
 
     func refresh() async {
@@ -77,13 +120,19 @@ final class PostStore {
         isRefreshing = true
         defer { isRefreshing = false }
         do {
-            let (feed, data) = try await FeedLoader.fetch()
-            apply(feed)
-            FeedLoader.saveCache(data)
+            await showSavedCopy()
+            let changed = try await FeedLoader.update(holdsCopy: shownCopy != nil)
             lastRefresh = Date()
+            lastCheck = lastRefresh
             loadedFromCache = false
             errorMessage = nil
-            WidgetCenter.shared.reloadAllTimelines()
+            if let changed {
+                shownCopy = FeedLoader.cacheDate
+                apply(changed)
+                WidgetCenter.shared.reloadAllTimelines()
+            } else {
+                markNew()
+            }
             // Off the refresh path: Spotlight can be slow to answer and must never hold up the feed.
             let snapshot = posts
             Task.detached(priority: .utility) { await SpotlightIndexer.indexIfNeeded(snapshot) }
@@ -98,12 +147,13 @@ final class PostStore {
         // Same order as the website: newest arrival first, then publication date, then impact.
         posts = feed.posts.sorted { ($0.addedAt, $0.date, $0.impact) > ($1.addedAt, $1.date, $1.impact) }
         generatedAt = feed.generatedAt
+        markNew()
+    }
+
+    private func markNew() {
         let lastSeen = UserDefaults.standard.string(forKey: lastSeenKey) ?? ""
-        if lastSeen.isEmpty {
-            newIDs = []
-        } else {
-            newIDs = Set(posts.filter { $0.addedAt > lastSeen }.map(\.id))
-        }
+        let new = lastSeen.isEmpty ? [] : Set(posts.filter { $0.addedAt > lastSeen }.map(\.id))
+        if new != newIDs { newIDs = new }
     }
 
     #if DEBUG
@@ -148,18 +198,39 @@ final class PostStore {
     var forYouCount: Int { forYouPosts.count }
 
     var filtered: [Post] {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let cutoff = weekAgo
-        let mine = forYouActive ? (preferences?.myTopics ?? []) : []
-        return posts.filter { p in
-            if landmarkOnly && !p.isLandmark { return false }
-            if recentOnly && p.date < cutoff { return false }
-            if !mine.isEmpty && mine.isDisjoint(with: p.topics) { return false }
-            if !selectedTopics.isEmpty && selectedTopics.isDisjoint(with: p.topics) { return false }
-            if !hiddenTopics.isEmpty && !hiddenTopics.isDisjoint(with: p.topics) { return false }
-            if !q.isEmpty && !p.searchText.contains(q) { return false }
-            return true
+        // The feed asks for this several times in one redraw: the last answer stands while nothing it depends on changed.
+        // (Reading the key and `posts` here is also what makes a view that asks redraw when one of them changes.)
+        let all = posts
+        let key = FilterKey(query: query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), cutoff: weekAgo,
+                            mine: forYouActive ? (preferences?.myTopics ?? []) : [], selected: selectedTopics, hidden: hiddenTopics,
+                            landmarkOnly: landmarkOnly, recentOnly: recentOnly)
+        if let last = derived.filtered, last.key == key { return last.posts }
+        let texts = key.query.isEmpty ? [] : searchTexts
+        var out: [Post] = []
+        for (i, p) in all.enumerated() {
+            if key.landmarkOnly && !p.isLandmark { continue }
+            if key.recentOnly && p.date < key.cutoff { continue }
+            if !key.mine.isEmpty && key.mine.isDisjoint(with: p.topics) { continue }
+            if !key.selected.isEmpty && key.selected.isDisjoint(with: p.topics) { continue }
+            if !key.hidden.isEmpty && !key.hidden.isDisjoint(with: p.topics) { continue }
+            if !key.query.isEmpty && !texts[i].contains(key.query) { continue }
+            out.append(p)
         }
+        derived.filtered = (key, out)
+        return out
+    }
+
+    /// Each post's searchable text, in the order of `posts`.
+    private var searchTexts: [String] {
+        if let t = derived.searchTexts { return t }
+        let t = posts.map(\.searchText)
+        derived.searchTexts = t
+        return t
+    }
+
+    /// The posts whose text holds `q` (lowercase), whatever the feed's filters are: the Reference tab's search.
+    func matching(_ q: String) -> [Post] {
+        zip(posts, searchTexts).filter { $0.1.contains(q) }.map(\.0)
     }
 
     func post(id: String) -> Post? { posts.first { $0.id == id } }
@@ -179,8 +250,6 @@ final class PostStore {
         guard !d.isEmpty else { return [] }
         return posts.filter { $0.addedAt == d }.sorted { ($0.impact, $0.date) > ($1.impact, $1.date) }
     }
-
-    var latestBatchIsToday: Bool { latestBatchDate == PSDate.today }
 
     /// Counts for the Sunday / Monday "this week" line.
     var weekSummary: (posts: Int, landmark: Int, topTopics: [(String, Int)]) {
@@ -216,6 +285,8 @@ final class PostStore {
     func related(to post: Post, limit: Int = 3) -> [Post] {
         let topics = Set(post.topics)
         let trial = post.trialName.trimmingCharacters(in: .whitespaces).lowercased()
+        let words = Set(Self.keywords(post.headline))
+        let halfYearAgo = PSDate.daysAgo(180)
         let scored: [(Post, Double)] = posts.compactMap { other in
             guard other.id != post.id else { return nil }
             var score = 0.0
@@ -225,10 +296,9 @@ final class PostStore {
             if other.kind == post.kind { score += 0.5 }
             if other.isLandmark { score += 0.5 }
             // Shared distinctive words in the headline (drug names, procedures).
-            let a = Set(Self.keywords(post.headline)), b = Set(Self.keywords(other.headline))
-            score += Double(a.intersection(b).count) * 1.5
+            score += Double(words.intersection(Self.keywords(other.headline)).count) * 1.5
             // Mild recency preference.
-            if other.date >= PSDate.daysAgo(180) { score += 0.5 }
+            if other.date >= halfYearAgo { score += 0.5 }
             return score >= 2 ? (other, score) : nil
         }
         return scored.sorted { ($0.1, $0.0.date) > ($1.1, $1.0.date) }.prefix(limit).map(\.0)

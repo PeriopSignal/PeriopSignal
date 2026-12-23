@@ -63,13 +63,7 @@ enum PatientSummary {
 
     /// "09:41" for today; with another day, "11/03/26 09:41" (1.10, PatientDates).
     static func time(_ d: Date, now: Date = Date()) -> String {
-        if Calendar.current.isDate(d, inSameDayAs: now) {
-            let fmt = DateFormatter()
-            fmt.locale = Locale(identifier: "en_US_POSIX")
-            fmt.dateFormat = "HH:mm"
-            return fmt.string(from: d)
-        }
-        return PatientDates.dayTime(d)
+        Calendar.current.isDate(d, inSameDayAs: now) ? PatientDates.clock(d) : PatientDates.dayTime(d)
     }
 
     /// The procedure card: what, how urgent, the planned anesthetic and the risk-score inputs it sets.

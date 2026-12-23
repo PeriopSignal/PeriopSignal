@@ -86,11 +86,11 @@ final class NotificationManager: NSObject, ObservableObject {
     private func handleRefresh(task: BGAppRefreshTask) async {
         scheduleRefresh()
         let work = Task { () -> Bool in
-            let previous = FeedLoader.loadCached()
-            guard let result = try? await FeedLoader.fetch() else { return false }
-            let (feed, data) = result
-            FeedLoader.saveCache(data)
-            WidgetCenter.shared.reloadAllTimelines()
+            let previous = await FeedLoader.loadCached()
+            let changed: Feed?
+            do { changed = try await FeedLoader.update(holdsCopy: previous != nil) } catch { return false }
+            guard let feed = changed ?? previous else { return false }
+            if changed != nil { WidgetCenter.shared.reloadAllTimelines() }
             let known = Set(previous?.posts.map(\.id) ?? [])
             let fresh = feed.posts.filter { !known.contains($0.id) }
             if !fresh.isEmpty, !known.isEmpty { await self.notifyLocally(about: fresh) }

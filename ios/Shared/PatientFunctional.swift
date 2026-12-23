@@ -216,10 +216,12 @@ enum PatientFunctional {
         "caduet", "statin",
     ]
 
+    private static let statinPattern = "\\b(?:" + statinNames.joined(separator: "|") + ")\\b"
+
     static func takesStatin(_ r: PatientRecord) -> Bool {
         if r.medFlags.contains("statin") { return true }
-        let text = r.medications.lowercased()
-        return statinNames.contains { text.range(of: "\\b" + $0 + "\\b", options: .regularExpression) != nil }
+        guard !r.medications.isEmpty else { return false }
+        return r.medications.lowercased().range(of: statinPattern, options: .regularExpression) != nil
     }
 
     /// The risk factors that are the age itself (from riskFactors).

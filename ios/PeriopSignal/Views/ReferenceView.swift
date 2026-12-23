@@ -426,6 +426,7 @@ struct ReferenceView: View {
 /// the top, as the other wrapping rows (`QuickRefRow`, `GuidelineRow`) do, so the wrapped text keeps the row's full width and the
 /// chevron never sits in the middle of a three-line summary.
 struct RefFolderRow: View {
+    @Environment(ReferenceStore.self) private var refs
     var folder: RefFolder
 
     private var count: some View {
@@ -452,6 +453,8 @@ struct RefFolderRow: View {
     }
 
     var body: some View {
+        // Which tools a folder holds depends on the reference file, which is read just after launch.
+        let _ = refs.bundle != nil
         Group {
             if folder.summaryLineLimit == nil {
                 HStack(alignment: .top, spacing: 14) {
@@ -492,6 +495,7 @@ struct FolderView: View {
     @Binding var path: NavigationPath
 
     var body: some View {
+        let _ = refs.bundle != nil   // as in RefFolderRow
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 TileGrid(items: folder.items) { item in
@@ -703,10 +707,12 @@ struct ReferenceSearchResults: View {
         refs.quickrefs.filter { !(ProphylaxisGate.available && $0.id == IntraopAntibiotic.referenceID) && $0.searchText.contains(q) }
     }
     private var papers: [Post] {
-        store.posts.filter { $0.searchText.contains(q) }
+        store.matching(q)
     }
 
     var body: some View {
+        // Each list once per redraw: they are read many times below, some in every row.
+        let tools = self.tools, quickrefs = self.quickrefs, papers = self.papers
         let nothing = tools.isEmpty && quickrefs.isEmpty && papers.isEmpty
         if nothing {
             VStack(spacing: 10) {

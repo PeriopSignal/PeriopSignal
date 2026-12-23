@@ -724,8 +724,9 @@ struct CaseTimersView: View {
     // MARK: Running timers
 
     @ViewBuilder private func runningCard(_ d: CaseTimerData) -> some View {
-        TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            let items = CaseTimerEngine.reminders(t, record: r, data: d)
+        // Worked out when the case changes; each second only the countdowns are drawn again.
+        let items = CaseTimerEngine.reminders(t, record: r, data: d)
+        TimelineView(.periodic(from: .now, by: items.isEmpty ? 3600 : 1)) { ctx in
             let tint: Color? = items.isEmpty ? nil : (items.contains { $0.state(at: ctx.date) != .waiting } ? PS.accent : PS.accent2)
             ToolCard(tint: tint) {
                 Eyebrow(text: "Running timers")
@@ -1348,7 +1349,11 @@ struct CaseTimersView: View {
                 ? [DoseIssue(level: .confirm, text: "Outside \(CaseTimerEngine.fmt(d.weightFlag?[0] ?? 35))–\(CaseTimerEngine.fmt(d.weightFlag?[1] ?? 200)) kg: check it.")] : []
             Text("Weight first, for the dose").font(PS.sys(size: 14, weight: .semibold)).foregroundStyle(PS.fg)
             HStack(spacing: 12) {
-                UnitField(prompt: "Weight", unit: "kg", value: $weightEntry)
+                UnitField(prompt: "Weight", unit: "kg", value: Binding(get: { weightEntry }, set: { new in
+                    // Another weight asks for its own confirmation.
+                    if new != weightEntry { weightArmed = false }
+                    weightEntry = new
+                }))
                 CheckedLogButton(title: "Use", issues: weightEntry == nil ? [DoseIssue(level: .block, text: "")] : issues, armed: $weightArmed) {
                     if let w = weightEntry {
                         withAnimation(.snappy) { patient.update(discrete: true) { $0.weightKg = w } }

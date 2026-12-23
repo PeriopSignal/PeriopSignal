@@ -14,8 +14,9 @@ final class SavedStore {
 
     init() {
         load()
-        observer = NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: kv, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.load() }
+        observer = NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: kv, queue: .main) { [weak self] note in
+            let changed = note.userInfo?[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int == NSUbiquitousKeyValueStoreServerChange
+            Task { @MainActor in if changed { self?.adoptCloud() } else { self?.load() } }
         }
         kv.synchronize()
     }
@@ -33,6 +34,14 @@ final class SavedStore {
         // Union keeps a bookmark made offline on this device until iCloud catches up.
         ids = Set((cloud ?? []) + (local ?? []))
         if cloud == nil, let local, !local.isEmpty { kv.set(local, forKey: key) }
+    }
+
+    /// Another device changed the list: take it as it is, removals included. Adding the two lists together here brought
+    /// a bookmark removed there back, on both devices.
+    private func adoptCloud() {
+        guard let cloud = kv.array(forKey: key) as? [String] else { return }
+        ids = Set(cloud)
+        defaults.set(cloud, forKey: key)
     }
 
     private func persist() {

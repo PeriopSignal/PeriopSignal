@@ -17,6 +17,8 @@ final class SpeechPlayer: NSObject, AVSpeechSynthesizerDelegate {
     private(set) var index = 0
     private(set) var segmentIndex = 0
     private(set) var isPlaying = false
+    /// It was playing when a call or another app interrupted it.
+    @ObservationIgnored private var interrupted = false
     /// True while the mini player should be shown.
     private(set) var isActive = false
     private(set) var finished = false
@@ -283,13 +285,16 @@ final class SpeechPlayer: NSObject, AVSpeechSynthesizerDelegate {
               let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
         switch type {
         case .began:
+            interrupted = isPlaying
             if isPlaying {
                 if mode == .recording { player?.pause() } else { synth.pauseSpeaking(at: .word) }
                 isPlaying = false
             }
         case .ended:
             let opts = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
-            if opts.contains(.shouldResume), isActive, !finished { toggle() }
+            // Only what the call interrupted goes on: an article paused before it stays paused.
+            if opts.contains(.shouldResume), interrupted, !isPlaying, isActive, !finished { toggle() }
+            interrupted = false
         @unknown default: break
         }
     }
@@ -421,6 +426,18 @@ final class SpeechPlayer: NSObject, AVSpeechSynthesizerDelegate {
         }
         return out.filter { !$0.isEmpty }
     }
+
+    /// How long a post takes to listen to: its recording's length, or about 165 words a minute read aloud. Preparing the
+    /// text to be spoken is slow (some 27 replacements for every paragraph), so the answer is kept for the session.
+    static func seconds(for post: Post) -> Double {
+        if let a = post.audio { return Double(a.seconds) }
+        if let known = spokenSeconds[post.id], known.text == post.deepDive { return known.seconds }
+        let words = segments(for: post).reduce(0) { $0 + $1.split(separator: " ").count }
+        let seconds = Double(words) / 165 * 60
+        spokenSeconds[post.id] = (post.deepDive, seconds)
+        return seconds
+    }
+    private static var spokenSeconds: [String: (text: String, seconds: Double)] = [:]
 
     /// Strips markdown and expands a few abbreviations the voice would otherwise spell out oddly.
     nonisolated static func spoken(_ s: String) -> String {

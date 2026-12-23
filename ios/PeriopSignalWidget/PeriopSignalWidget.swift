@@ -10,28 +10,38 @@ struct FeedProvider: TimelineProvider {
         if context.isPreview {
             completion(placeholder(in: context)); return
         }
-        completion(entry(from: FeedLoader.loadCached()))
+        completion(entry(from: Self.savedDigest()))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<FeedEntry>) -> Void) {
         Task {
-            var feed = FeedLoader.loadCached()
-            if let result = try? await FeedLoader.fetch() {
-                feed = result.0
-                FeedLoader.saveCache(result.1)
-            }
+            let digest = await Self.latestDigest()
             let next = Calendar.current.date(byAdding: .hour, value: 3, to: Date()) ?? Date().addingTimeInterval(3 * 3600)
-            completion(Timeline(entries: [entry(from: feed)], policy: .after(next)))
+            completion(Timeline(entries: [entry(from: digest)], policy: .after(next)))
         }
     }
 
-    private func entry(from feed: Feed?) -> FeedEntry {
-        let posts = (feed?.posts ?? []).sorted { ($0.date, $0.addedAt) > ($1.date, $1.addedAt) }
-        let weekAgo = PSDate.formatter.string(from: Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date())
-        let recent = posts.filter { $0.date >= weekAgo }.count
-        // Newest landmark paper; fall back to the newest post of any kind.
-        let pick = posts.first(where: \.isLandmark) ?? posts.first
-        return FeedEntry(date: Date(), post: pick, newThisWeek: recent, isPlaceholder: false)
+    /// The digest's own file, tagged with the posts.json it was made from. The feed itself is not kept here.
+    private static var saved: SavedDownload { .inApplicationSupport("widget-digest.json", remote: FeedLoader.feedURL) }
+
+    private static func savedDigest() -> WidgetDigest? {
+        saved.data.flatMap { try? JSONDecoder().decode(WidgetDigest.self, from: $0) }
+    }
+
+    /// The saved digest while posts.json has not changed (nothing is downloaded or decoded then), else a new one.
+    private static func latestDigest() async -> WidgetDigest? {
+        let old = savedDigest()
+        guard case .changed(let data, let tag)? = try? await saved.check(holdsCopy: old != nil),
+              let feed = try? FeedLoader.decode(data) else { return old }
+        let new = WidgetDigest(feed: feed)
+        if let d = try? JSONEncoder().encode(new) { saved.save(d, tag: tag) }
+        // The feed the widget kept before 1.13.
+        try? FileManager.default.removeItem(at: FeedLoader.saved.file)
+        return new
+    }
+
+    private func entry(from digest: WidgetDigest?) -> FeedEntry {
+        FeedEntry(date: Date(), post: digest?.post, newThisWeek: digest?.newThisWeek() ?? 0, isPlaceholder: false)
     }
 }
 

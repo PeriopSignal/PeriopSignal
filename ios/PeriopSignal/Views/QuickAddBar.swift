@@ -61,15 +61,15 @@ struct QuickAddBar: View {
 
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var chips: [QuickAddChip] { reading.map { QuickAdd.chips($0, record: patient.record, dropped: dropped) } ?? [] }
-    private var addable: [QuickAddChip] { chips.filter { $0.canAdd && !dropped.contains($0.id) } }
 
     var body: some View {
+        let chips = self.chips
         VStack(alignment: .leading, spacing: 8) {
-            field
+            field(adds: chips.filter { $0.canAdd && !dropped.contains($0.id) }.count)
             if let added {
                 snackbar(added)
             } else if let reading, !reading.isEmpty, !trimmed.isEmpty {
-                preview(reading)
+                preview(reading, chips)
             }
         }
         .task(id: ReadKey(text: text, choices: choices, tab: tab)) {
@@ -105,7 +105,7 @@ struct QuickAddBar: View {
 
     // MARK: The field
 
-    private var field: some View {
+    private func field(adds: Int) -> some View {
         HStack(alignment: .center, spacing: compact ? 8 : 10) {
             Image(systemName: "text.badge.plus")
                 .font(PS.sys(size: compact ? 13.5 : 15, weight: .semibold))
@@ -123,10 +123,10 @@ struct QuickAddBar: View {
                 .onSubmit { add() }
                 .accessibilityLabel("Quick add")
                 .accessibilityHint("Type the patient in one line. Check the chips below, then press Return to add them.")
-            if !addable.isEmpty {
-                Button { add() } label: { Text("Add \(addable.count)") }
+            if adds > 0 {
+                Button { add() } label: { Text("Add \(adds)") }
                     .buttonStyle(CapsuleButtonStyle(color: Self.addButtonColor))
-                    .accessibilityLabel("Add \(addable.count) item\(addable.count == 1 ? "" : "s")")
+                    .accessibilityLabel("Add \(adds) item\(adds == 1 ? "" : "s")")
             } else if !text.isEmpty {
                 Button { withAnimation(.snappy) { clear() } } label: {
                     Image(systemName: "xmark.circle.fill").font(PS.sys(size: 17)).foregroundStyle(PS.fg3)
@@ -157,8 +157,7 @@ struct QuickAddBar: View {
 
     // MARK: The preview
 
-    @ViewBuilder private func preview(_ q: QuickAddReading) -> some View {
-        let shown = chips
+    @ViewBuilder private func preview(_ q: QuickAddReading, _ shown: [QuickAddChip]) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             ChipFlow(spacing: 6) {
                 ForEach(q.identifiers, id: \.self) { kind in identifierChip(kind) }

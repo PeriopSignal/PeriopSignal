@@ -1,0 +1,146 @@
+{
+ "newestAddedAt": "2026-12-18",
+ "posts": [
+  {
+   "id": "lancet-2026-remap-cap-oseltamivir-critically-ill-influenza",
+   "addedAt": "2026-12-18",
+   "date": "2026-12-16",
+   "headline": "REMAP-CAP: oseltamivir in critically ill influenza was ineffective, with a signal of higher 90-day mortality",
+   "journal": "Lancet",
+   "kind": "RCT",
+   "impact": 2,
+   "trialName": "REMAP-CAP",
+   "firstAuthor": "Murthy",
+   "title": "Oseltamivir for critically ill patients with influenza (REMAP-CAP): an open-label, randomised, controlled, adaptive platform trial",
+   "url": "https://doi.org/10.1016/S0140-6736(26)02249-X",
+   "takeHome": [
+    "In critically ill patients with influenza, oseltamivir for 5 or 10 days was ineffective versus no antiviral, and recruitment stopped early for inferiority.",
+    "90-day mortality was 14% with no antiviral, 20% with 5 days and 19% with 10 days; median adjusted ORs 2.13 and 2.17 favoured no antiviral.",
+    "Posterior probability of harm was about 98% for both durations; authors call the signal unexpected. Attributable adverse events did not differ notably."
+   ],
+   "glance": {
+    "design": "Multicentre open-label Bayesian adaptive platform RCT, 139 sites, 18 countries",
+    "n": "442 critically ill patients aged 12+ with confirmed influenza",
+    "outcome": "90-day mortality",
+    "result": "14% (no antiviral) vs 20% (5 days) and 19% (10 days); adjusted OR 2.13 and 2.17"
+   }
+  },
+  {
+   "id": "lancet-2026-peitho3-reduced-dose-alteplase-intermediate-risk-pe",
+   "addedAt": "2026-12-17",
+   "date": "2026-12-14",
+   "headline": "PEITHO-3: reduced-dose alteplase did not beat placebo in intermediate-risk PE (14 vs 20 events in 798 patients)",
+   "journal": "Lancet",
+   "kind": "RCT",
+   "impact": 2,
+   "trialName": "PEITHO-3",
+   "firstAuthor": "Sanchez",
+   "title": "Reduced-dose intravenous thrombolysis for acute intermediate-risk pulmonary embolism (PEITHO-3): an international, randomised, double-blind, placebo-controlled trial",
+   "url": "https://doi.org/10.1016/S0140-6736(26)02412-8",
+   "takeHome": [
+    "The 30-day composite of death, haemodynamic decompensation or recurrent PE occurred in 14 (4%) vs 20 (5%); OR 0.69 (95.1% CI 0.34-1.38), p=0.29.",
+    "Fatal or severe bleeding occurred in 6 (2%) of 395 alteplase patients and none of 400 on placebo (OR 13.39, 95% CI 0.82-217.59).",
+    "The authors conclude reduced-dose alteplase was not superior to placebo; event numbers were lower than expected and major bleeding was numerically higher."
+   ],
+   "authorLimitations": [
+    "The number of events in both treatment groups was lower than expected."
+   ],
+   "glance": {
+    "design": "Double-blind placebo-controlled adaptive RCT, 58 hospitals, 10 countries",
+    "n": "798 adults with intermediate-risk pulmonary embolism (ITT)",
+    "outcome": "Death, haemodynamic decompensation or recurrent PE within 30 days",
+    "result": "14 (4%) vs 20 (5%), OR 0.69 (95.1% CI 0.34-1.38), p=0.29; no difference"
+   }
+  },
+  {
+   "id": "anaesthesia-2026-icaros-neuraxial-vs-general-hip-fracture",
+   "addedAt": "2026-12-17",
+   "date": "2026-12-15",
+   "headline": "ICAROS consensus: neuraxial anaesthesia preferred for hip fracture surgery when feasible, after review of 133 studies",
+   "journal": "Anaesthesia",
+   "kind": "Consensus",
+   "impact": 2,
+   "trialName": "ICAROS",
+   "firstAuthor": "Memtsoudis",
+   "title": "Neuraxial vs. general anaesthesia for patients undergoing hip fracture surgery: recommendations from the International Consensus on Anaesthesia‐Related Outcomes after Surgery ( ICAROS ) Group, based on a systematic review and meta‐analysis",
+   "url": "https://doi.org/10.1111/anae.70465",
+   "takeHome": [
+    "Pooled RCTs (n=9,749) favoured neuraxial for acute kidney injury (OR 0.54), pneumonia (OR 0.56), DVT (OR 0.26) and blood loss (-109 ml).",
+    "Observational data (n=1,422,735): lower in-hospital mortality (OR 0.78) and 30-day mortality (OR 0.93); general anaesthesia was not consistently favoured for any outcome.",
+    "Panel recommendation: neuraxial is preferred when there are no contraindications and adequate resources exist; decisions should reflect patient preferences and clinician judgement."
+   ],
+   "authorLimitations": [
+    "Residual confounding in observational studies cannot be excluded, and overall certainty remained low for several outcomes.",
+    "Patients unable to consent, including those with significant cognitive impairment, were largely excluded from the randomised trials, limiting representativeness in hip fracture populations.",
+    "Outcome definitions varied considerably, particularly for delirium, and sedation with neuraxial anaesthesia was reported inconsistently so could not be evaluated separately.",
+    "Findings should not be read as evaluating peripheral nerve blocks, since the review compared primary anaesthetic technique rather than combined strategies."
+   ]
+  },
+  {
+   "id": "ajrccm-2026-pet-eit-guided-peep-ards",
+   "addedAt": "2026-12-13",
+   "date": "2026-12-10",
+   "headline": "PET trial: EIT-guided PEEP did not lower 28-day ARDS mortality versus the low PEEP/FiO2 table (30.4% vs 30.0%)",
+   "journal": "Am J Respir Crit Care Med",
+   "kind": "RCT",
+   "impact": 2,
+   "trialName": "PET",
+   "firstAuthor": "He",
+   "title": "Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial",
+   "url": "https://doi.org/10.1093/ajrccm/aamag668",
+   "takeHome": [
+    "28-day mortality was 30.4% (100/329) with EIT-guided PEEP and 30.0% (104/347) with the table; adjusted HR 1.01 (95% CI 0.77-1.33).",
+    "ICU stay, 28-day ventilator-free days and 48-hour SOFA change did not differ between groups.",
+    "The EIT group had higher plateau and driving pressures and lower compliance at 1 hour; group-level PEEP was broadly similar through day 7."
+   ],
+   "authorLimitations": [
+    "The authors state the result applies to the specific EIT-guided strategy tested and should not be generalized to all uses of EIT-guided ventilation."
+   ],
+   "glance": {
+    "design": "Multicentre RCT, 17 ICUs in China",
+    "n": "676 ventilated adults with mild-to-severe ARDS",
+    "outcome": "28-day mortality",
+    "result": "30.4% vs 30.0%, adjusted HR 1.01 (95% CI 0.77-1.33); no difference"
+   }
+  },
+  {
+   "id": "bja-2026-snapp-sugammadex-neostigmine-ponv",
+   "addedAt": "2026-12-13",
+   "date": "2026-12-10",
+   "headline": "SNaPP: sugammadex did not reduce PONV versus neostigmine in 3,473 patients (39.5% vs 39.1%)",
+   "journal": "Br J Anaesth",
+   "kind": "RCT",
+   "impact": 2,
+   "trialName": "SNaPP",
+   "firstAuthor": "Leslie",
+   "title": "Sugammadex, neostigmine, and postoperative nausea and vomiting: a pre-planned secondary analysis of the SNaPP international randomised clinical trial",
+   "url": "https://doi.org/10.1016/j.bja.2026.10.028",
+   "takeHome": [
+    "PONV from PACU to postoperative day 1: 684/1730 (39.5%) with sugammadex vs 682/1743 (39.1%) with neostigmine; RR 1.01 (95% CI 0.93-1.10).",
+    "No dose effect of either drug and no subgroup, including Apfel score or PONV history, in which sugammadex helped or harmed.",
+    "The authors conclude that recommendations to use sugammadex to prevent PONV should be reconsidered."
+   ],
+   "glance": {
+    "design": "Pre-planned secondary analysis of an international multicentre RCT",
+    "n": "3,473 adults after major abdominal or thoracic surgery",
+    "outcome": "PONV from PACU arrival to postoperative day 1",
+    "result": "39.5% vs 39.1%, RR 1.01 (95% CI 0.93-1.10); no difference"
+   }
+  },
+  {
+   "id": "fda-2026-cardiosave-iabp-autofill-correction",
+   "addedAt": "2026-12-13",
+   "date": "2026-12-07",
+   "headline": "FDA flags Cardiosave IABP software D.03: autofill failure alarms can stop or block counterpulsation",
+   "journal": "FDA",
+   "kind": "Safety alert",
+   "impact": 1,
+   "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/balloon-pump-correction-datascopegetinge-updates-use-instructions-cardiosave-hybrid-and-cardiosave",
+   "takeHome": [
+    "Software D.03 reduces compressor speed during autofill, which can lower vacuum, trigger an Autofill Failure Alarm and prevent therapy starting or resuming.",
+    "Weigh the risk of interruption before using a D.03 Cardiosave, especially for transport; if therapy cannot resume, switch to another IABP or other support.",
+    "No injuries or deaths were reported as of October 14, 2026."
+   ]
+  }
+ ]
+}

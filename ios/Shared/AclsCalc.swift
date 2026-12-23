@@ -242,9 +242,11 @@ enum AclsCalc {
         return true
     }
 
+    /// Made once: the prompts are filled twice a second while a code runs.
+    private static let pattern = try! NSRegularExpression(pattern: "\\{(dose|energy|count|next):([a-z0-9-]+)\\}")
+
     /// Fills {dose:id}, {energy:id}, {count:id} and {next:id} in a prompt's text.
     static func fill(_ text: String, _ s: AclsState, _ d: AclsData) -> String {
-        let pattern = try! NSRegularExpression(pattern: "\\{(dose|energy|count|next):([a-z0-9-]+)\\}")
         let ns = text as NSString
         var out = ""
         var cursor = 0

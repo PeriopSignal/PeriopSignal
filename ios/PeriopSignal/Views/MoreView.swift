@@ -141,6 +141,7 @@ struct MoreView: View {
                 }
                 .font(PS.sys(size: 12.5)).foregroundStyle(PS.fg2).lineLimit(1)
                 QuizView(post: post, showPostLink: true, onOpenPost: { path.append($0) })
+                    .id(post.id)   // the next day's question starts unanswered
                     .padding(.top, 2)
             } else {
                 Text("Today’s question appears here once the feed has loaded.")

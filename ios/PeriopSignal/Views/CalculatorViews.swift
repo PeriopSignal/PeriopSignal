@@ -533,7 +533,7 @@ struct PedsCalculatorView: View {
         let w = weight ?? 0
         let maint = PedsCalc.maintenanceMLPerHour(weightKg: w)
         let ebv = weight.flatMap { PedsCalc.bloodVolume(weightKg: $0, ageMonths: ageMonths, rows: peds.bloodVolume) }
-        let hs = Double(hctStart), hm = Double(hctMin)
+        let hs = Double(hctStart.replacingOccurrences(of: ",", with: ".")), hm = Double(hctMin.replacingOccurrences(of: ",", with: "."))
         let mabl: (Double, Double)? = {
             guard let e = ebv, let a = hs, let b = hm, let lo = PedsCalc.mabl(ebv: e.low, hctStart: a, hctMin: b), let hi = PedsCalc.mabl(ebv: e.high, hctStart: a, hctMin: b) else { return nil }
             return (lo, hi)

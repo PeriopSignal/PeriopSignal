@@ -28,17 +28,28 @@ final class CaseTimerNotifier {
         }
     }
 
+    private var scheduling: Task<Void, Never>?
+
     func sync(book: PatientCaseBook, data: CaseTimerData?, now: Date = Date()) {
-        guard PatientTips.launch == .normal else { return }
+        // No data yet (it is still loading at launch): the reminders already set stand until it is there.
+        guard PatientTips.launch == .normal, let data else { return }
         var items: [CaseTimerItem] = []
-        if let data, DraftGate.shows("caseTimers") {
+        // Most edits are made with no timer running in any case, and then there is nothing to work out.
+        if DraftGate.shows("caseTimers"), book.cases.contains(where: { !$0.record.timers.isEmpty }) {
             items = CaseTimerSchedule.items(book.cases.map { (id: $0.id, label: $0.label, record: $0.record) }, data: data)
         }
         let sig = items.map { "\($0.id)|\($0.reminder.title)|\($0.reminder.due?.timeIntervalSince1970 ?? 0)" }.joined(separator: ";")
         guard sig != signature else { return }
         signature = sig
         let timed = items.filter { $0.reminder.due != nil }
-        Task { await schedule(timed, now: now) }
+        // One at a time, the newest last: two at once could each put back a reminder the other had just removed.
+        let previous = scheduling
+        previous?.cancel()
+        scheduling = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
+            await schedule(timed, now: now)
+        }
         updateActivity(timed)
     }
 
@@ -47,6 +58,7 @@ final class CaseTimerNotifier {
         let old = await c.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefix) }
         c.removePendingNotificationRequests(withIdentifiers: old)
         for item in items {
+            if Task.isCancelled { return }   // a newer list replaces this one
             guard let due = item.reminder.due, due.timeIntervalSince(now) > 5 else { continue }
             let content = UNMutableNotificationContent()
             content.title = item.caseLabel + " · " + item.reminder.title + " due"

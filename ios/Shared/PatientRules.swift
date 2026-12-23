@@ -417,6 +417,7 @@ extension PatientRules {
     }
 
     private static func matches(_ text: String, _ words: [String]) -> Bool {
+        guard !text.isEmpty else { return false }
         let p = " " + text.lowercased() + " "
         return words.contains { w in p.range(of: "\\b" + NSRegularExpression.escapedPattern(for: w) + "\\b", options: .regularExpression) != nil }
     }

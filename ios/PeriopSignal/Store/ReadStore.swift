@@ -24,8 +24,9 @@ final class ReadStore {
             defaults.set(PSDate.daysAgo(3), forKey: Self.baselineKey)
         }
         load()
-        observer = NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: kv, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.load() }
+        observer = NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: kv, queue: .main) { [weak self] note in
+            let changed = note.userInfo?[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int == NSUbiquitousKeyValueStoreServerChange
+            Task { @MainActor in if changed { self?.adoptCloud() } else { self?.load() } }
         }
         kv.synchronize()
     }
@@ -39,11 +40,14 @@ final class ReadStore {
         Self.isUnread(post, read: ids, baseline: baseline)
     }
 
-    nonisolated static func isUnread(_ post: Post, read: Set<String>, baseline: String) -> Bool {
-        !read.contains(post.id) && post.addedAt > baseline && post.addedAt >= PSDate.daysAgo(unreadWindowDays)
+    nonisolated static func isUnread(_ post: Post, read: Set<String>, baseline: String, since: String = PSDate.daysAgo(unreadWindowDays)) -> Bool {
+        !read.contains(post.id) && post.addedAt > baseline && post.addedAt >= since
     }
 
-    func unread(in posts: [Post]) -> [Post] { posts.filter { isUnread($0) } }
+    func unread(in posts: [Post]) -> [Post] {
+        let read = ids, baseline = self.baseline, since = PSDate.daysAgo(Self.unreadWindowDays)
+        return posts.filter { Self.isUnread($0, read: read, baseline: baseline, since: since) }
+    }
 
     func markRead(_ id: String) {
         guard !ids.contains(id) else { return }
@@ -76,6 +80,14 @@ final class ReadStore {
         if cloud == nil, let local, !local.isEmpty { kv.set(local, forKey: Self.key) }
     }
 
+    /// Another device changed the list: take it as it is, removals included. Adding the two lists together here brought
+    /// a post marked as unread there back, on both devices.
+    private func adoptCloud() {
+        guard let cloud = kv.array(forKey: Self.key) as? [String] else { return }
+        ids = Set(cloud)
+        defaults.set(cloud, forKey: Self.key)
+    }
+
     private func persist() {
         let list = Array(ids).sorted()
         defaults.set(list, forKey: Self.key)
@@ -89,7 +101,8 @@ final class ReadStore {
     nonisolated static func unreadCount(in posts: [Post]) -> Int {
         let read = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
         let baseline = UserDefaults.standard.string(forKey: baselineKey) ?? ""
-        return posts.filter { isUnread($0, read: read, baseline: baseline) }.count
+        let since = PSDate.daysAgo(unreadWindowDays)
+        return posts.filter { isUnread($0, read: read, baseline: baseline, since: since) }.count
     }
 
     /// Sets the app icon badge to the unread count (no-op when badges are not authorized).

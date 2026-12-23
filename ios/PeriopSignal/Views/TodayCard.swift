@@ -9,11 +9,14 @@ struct TodayHero: View {
     var onOpen: (Post) -> Void
     @State private var drawn: CGFloat = 0
 
-    private var unread: [Post] { read.unread(in: store.forYouPosts) }
-    /// Posts that arrived since the previous visit (the site's "New" marker).
-    private var newSinceLastVisit: [Post] { store.forYouPosts.filter { store.newIDs.contains($0.id) } }
-
     var body: some View {
+        // Worked out once: this redraws with every letter typed in the feed's search.
+        let mine = store.forYouPosts
+        let unread = read.unread(in: mine)
+        // Posts that arrived since the previous visit (the site's "New" marker).
+        let fresh = mine.filter { store.newIDs.contains($0.id) }
+        // What Listen plays: new since the last visit, else the unread backlog.
+        let listenable = fresh.isEmpty ? unread : fresh
         VStack(alignment: .leading, spacing: 0) {
             ECGLine(progress: drawn)
                 .stroke(PS.accent.opacity(0.85), style: StrokeStyle(lineWidth: 1.3, lineCap: .round, lineJoin: .round))
@@ -22,7 +25,7 @@ struct TodayHero: View {
                 .onAppear { withAnimation(.easeInOut(duration: 1.4)) { drawn = 1 } }
             HStack(alignment: .center, spacing: 8) {
                 if !listenable.isEmpty { Circle().fill(PS.accent).frame(width: 7, height: 7) }
-                Text(line)
+                Text(line(fresh: fresh.count, unread: unread.count))
                     .font(PS.sys(size: 14, weight: listenable.isEmpty ? .regular : .semibold))
                     .foregroundStyle(listenable.isEmpty ? PS.fg3 : PS.fg)
                     .lineLimit(1)
@@ -32,7 +35,7 @@ struct TodayHero: View {
                     Button {
                         Haptics.light()
                         speech.play(listenable)
-                    } label: { Text("Listen · \(listenMinutes) min") }
+                    } label: { Text("Listen · \(Self.minutes(listenable)) min") }
                     .buttonStyle(TextButtonStyle(color: PS.accent, size: 13))
                 }
             }
@@ -49,28 +52,15 @@ struct TodayHero: View {
         .animation(.snappy, value: unread.count)
     }
 
-    /// What Listen plays: new since the last visit, else the unread backlog.
-    private var listenable: [Post] {
-        if !newSinceLastVisit.isEmpty { return newSinceLastVisit }
-        return unread
-    }
-
-    private var line: String {
+    private func line(fresh n: Int, unread u: Int) -> String {
         if store.posts.isEmpty { return "Loading the feed…" }
-        let n = newSinceLastVisit.count
         if n > 0 { return "\(n) new publication\(n == 1 ? "" : "s") since your last visit" }
-        let u = unread.count
         if u > 0 { return "\(u) unread publication\(u == 1 ? "" : "s") at the top" }
-        return "Nothing new since your last visit · next edition " + (store.latestBatchIsToday ? "tomorrow morning" : "in the morning")
+        return "Nothing new since your last visit"
     }
 
     /// Listening time: the recordings' real length where they exist, ~165 words a minute otherwise.
-    private var listenMinutes: Int {
-        let seconds = listenable.reduce(0.0) { total, post in
-            if let a = post.audio { return total + Double(a.seconds) }
-            let words = SpeechPlayer.segments(for: post).reduce(0) { $0 + $1.split(separator: " ").count }
-            return total + Double(words) / 165 * 60
-        }
-        return max(1, Int((seconds / 60).rounded()))
+    @MainActor private static func minutes(_ posts: [Post]) -> Int {
+        max(1, Int((posts.reduce(0) { $0 + SpeechPlayer.seconds(for: $1) } / 60).rounded()))
     }
 }

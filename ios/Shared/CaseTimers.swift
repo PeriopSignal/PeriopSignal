@@ -482,10 +482,18 @@ enum HeparinTimeline {
     }
 
     /// An edited entry's time: unchanged until a time is picked; a picked one keeps the day the control showed (the entry's
-    /// own), to the minute. nil: in the future.
+    /// own), to the minute, unless the change crosses midnight: 23:50 changed to 00:05 just after midnight is today's 00:05,
+    /// and 00:05 changed to 23:55 is last evening's. The control shows hours and minutes only, so a day taken from it alone
+    /// would be a day off. nil: in the future.
     static func resolvedEdit(picked: Date?, original: Date, now: Date, calendar: Calendar = .current) -> Date? {
         guard let picked else { return original }
         let t = floorMinute(picked, calendar)
+        let half: TimeInterval = 12 * 3600
+        let gap = t.timeIntervalSince(original)
+        if abs(gap) > half, let other = calendar.date(byAdding: .day, value: gap > 0 ? -1 : 1, to: t), other <= now {
+            // Set back past midnight: only from a time still to come, and only to the last hours. Set forward past it: always.
+            if gap < 0 || (t > now && now.timeIntervalSince(other) <= half) { return other }
+        }
         return t <= now ? t : nil
     }
 
@@ -1172,12 +1180,16 @@ enum CaseTimerEngine {
         v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v)
     }
 
-    static func grouped(_ v: Double) -> String {
+    nonisolated(unsafe) private static let groupedFormatter: NumberFormatter = {
         let f = NumberFormatter()
         f.numberStyle = .decimal
         f.locale = Locale(identifier: "en_US")
         f.maximumFractionDigits = 0
-        return f.string(from: NSNumber(value: v.rounded())) ?? fmt(v)
+        return f
+    }()
+
+    static func grouped(_ v: Double) -> String {
+        groupedFormatter.string(from: NSNumber(value: v.rounded())) ?? fmt(v)
     }
 
     static func round10(_ v: Double) -> Double { (v / 10).rounded() * 10 }

@@ -16,8 +16,14 @@ struct PatientUndoHistory {
     /// Changes less than this many seconds apart (a burst of typing) make one step.
     static let burst: TimeInterval = 1
 
+    /// The record before a change. `otherPatient`: the change put another patient in its place (Clear, a received patient).
+    private struct Step {
+        var record: PatientRecord
+        var otherPatient: Bool
+    }
+
     /// The records before each step, by case, newest last.
-    private var steps: [UUID: [PatientRecord]] = [:]
+    private var steps: [UUID: [Step]] = [:]
     /// The last change while a burst can still join its step: its case and time.
     private var open: (caseID: UUID, at: Date)?
 
@@ -29,11 +35,14 @@ struct PatientUndoHistory {
     func depth(_ id: UUID) -> Int { steps[id]?.count ?? 0 }
 
     /// The record the next Undo of case `id` brings back.
-    func top(_ id: UUID) -> PatientRecord? { steps[id]?.last }
+    func top(_ id: UUID) -> PatientRecord? { steps[id]?.last?.record }
+
+    /// The next Undo of case `id` brings back another patient, not an earlier state of this one.
+    func topIsOtherPatient(_ id: UUID) -> Bool { steps[id]?.last?.otherPatient ?? false }
 
     /// Called before case `id` changes from `before`: keeps it as a new step, unless the change continues the burst of
     /// the change before it (same case, not discrete, less than `burst` seconds later).
-    mutating func willChange(_ before: PatientRecord, case id: UUID, discrete: Bool, now: Date = Date()) {
+    mutating func willChange(_ before: PatientRecord, case id: UUID, discrete: Bool, otherPatient: Bool = false, now: Date = Date()) {
         var joins = false
         if !discrete, let o = open, o.caseID == id {
             let gap = now.timeIntervalSince(o.at)
@@ -41,7 +50,7 @@ struct PatientUndoHistory {
         }
         if !joins || !canUndo(id) {
             var list = steps[id] ?? []
-            list.append(before)
+            list.append(Step(record: before, otherPatient: otherPatient))
             if list.count > Self.limit { list.removeFirst(list.count - Self.limit) }
             steps[id] = list
         }
@@ -54,7 +63,7 @@ struct PatientUndoHistory {
         open = nil
         guard var list = steps[id], let last = list.popLast() else { return nil }
         steps[id] = list.isEmpty ? nil : list
-        return last
+        return last.record
     }
 
     /// Drops case `id`'s steps.

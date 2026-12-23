@@ -183,11 +183,13 @@ enum CaseAntibiotics {
         }
     }
 
-    /// reference.json as it shipped with the app: the summaries have no store to ask, so they read this; a view that has the
-    /// refreshed copy passes it. Tests set `override`.
+    /// The case-timer data the summaries read, as they have no store to ask: the copy Case Timers itself shows
+    /// (ReferenceStore keeps `refreshed` in step), so a next-due time is worked out from the same intervals everywhere. Before it
+    /// is loaded, and in tests, reference.json as it shipped with the app. Tests set `override`.
     nonisolated(unsafe) static var override: CaseTimerData?
+    nonisolated(unsafe) static var refreshed: CaseTimerData?
     static let bundled: CaseTimerData? = ReferenceLoader.loadBundled()?.caseTimers
-    static var current: CaseTimerData? { override ?? bundled }
+    static var current: CaseTimerData? { override ?? refreshed ?? bundled }
 
     /// Five minutes past its time, as CaseReminder.state counts it.
     static let overdueAfter: TimeInterval = 300
