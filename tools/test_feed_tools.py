@@ -73,6 +73,15 @@ class Enumeration(unittest.TestCase):
         self.assertEqual(en.openalex_enrich([item()]), 0)
         self.assertEqual(en.bioc_limitations("PMC1")[0], "error: skipped")
 
+    def test_a_slow_crossref_leaves_time_for_the_lookups(self):
+        en.BUDGET = en.Budget(0)
+        en.BUDGET.reserve(8)
+        self.assertTrue(en.BUDGET.allows("OpenAlex"))
+        left = en.Budget(22)
+        end = left.end
+        left.reserve(8)
+        self.assertEqual(left.end, end, "never shortened")
+
     def test_what_was_known_is_kept_and_not_asked_for_again(self):
         old = item(abstract="Known.", pmcid="PMC1", limitations="Small.", fullText=True, firstSeen="2026-12-20T07:00:00Z", abstractSeen="2026-12-21T07:00:00Z")
         items = [item(), item(doi="10.1/new"), item(doi="10.1/bare")]
@@ -96,7 +105,7 @@ class Enumeration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             prev, out = os.path.join(t, "p.json"), os.path.join(t, "o.json")
             json.dump(previous, open(prev, "w"))
-            argv, sys.argv = sys.argv, ["enumerate.py", "--out", out, "--previous", prev, "--budget", budget]
+            argv, sys.argv = sys.argv, ["enumerate.py", "--out", out, "--previous", prev, "--budget", budget, "--lookups", budget]
             try:
                 en.main()
                 return json.load(open(out))

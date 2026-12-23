@@ -10,7 +10,7 @@ Writes one JSON file with:
   societyPages  text snapshots of the society and FDA pages the runs check, with the lines that are new
                 since the previous snapshot
 
-It keeps to a time budget (--budget minutes) and always writes what it has: in December 2026 the job was stopped at
+It keeps to a time budget (--budget and --lookups, in minutes) and always writes what it has: in December 2026 the job was stopped at
 its 40-minute limit on 12 of 22 runs and published nothing, because one journal had registered 4,800 meeting abstracts
 at once, or because a service answered "too many requests" to every call. Now a day's bulk registration is not looked
 up one by one, a service that keeps refusing is left alone for the rest of the run, and what the previous data.json
@@ -131,6 +131,10 @@ class Budget:
     def __init__(self, minutes=1e9):
         self.end = time.monotonic() + minutes * 60
         self.refused, self.skipped = {}, {}
+
+    def reserve(self, minutes):
+        """At least this long from now, however long the steps before took."""
+        self.end = max(self.end, time.monotonic() + minutes * 60)
 
     def over(self):
         return time.monotonic() > self.end
@@ -580,7 +584,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--previous", help="previous data.json, for the new-lines diff of society pages")
     ap.add_argument("--pending", help="log/pmc-pending.txt")
-    ap.add_argument("--budget", type=float, default=22, help="minutes after which no further lookups are started")
+    ap.add_argument("--budget", type=float, default=22, help="minutes for the journal lists; what is left of it goes to the lookups")
+    ap.add_argument("--lookups", type=float, default=8, help="minutes the lookups get at least")
     args = ap.parse_args()
 
     global BUDGET
@@ -648,7 +653,9 @@ def main():
     if bulk:
         out["notes"].append(f"{bulk} items registered in bulk (meeting abstracts) were not looked up")
     recent = (now - dt.timedelta(days=8)).date().isoformat()
-    need = wanted(out["items"], recent)
+    # Crossref alone took from 4 to 22 minutes in December: the lookups get their own time, the likeliest articles first.
+    BUDGET.reserve(args.lookups)
+    need = sorted(wanted(out["items"], recent), key=lambda i: -judge(i)[2])
     matched = openalex_enrich(need)
     out["notes"].append(f"OpenAlex matched {matched} of {len(need)} DOIs looked up")
     epmc = europepmc_enrich(need)
