@@ -22,8 +22,6 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>UIRequiresFullScreen</key>
-	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSFaceIDUsageDescription</key>
@@ -37,8 +35,50 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>org.periopsignal.emergency.acls</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>ACLS</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>waveform.path.ecg</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>org.periopsignal.emergency.mtp</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Massive Transfusion</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>drop.fill</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>org.periopsignal.emergency.last</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Local Anesthetic Toxicity</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>cross.vial</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>org.periopsignal.emergency.mh</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Malignant Hyperthermia</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>thermometer.high</string>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

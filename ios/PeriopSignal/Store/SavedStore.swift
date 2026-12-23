@@ -28,6 +28,9 @@ final class SavedStore {
         persist()
     }
 
+    /// The list as another of the reader's devices has it (AccountStore).
+    func replace(_ new: Set<String>) { if new != ids { ids = new; persist() } }
+
     private func load() {
         let cloud = kv.array(forKey: key) as? [String]
         let local = defaults.array(forKey: key) as? [String]

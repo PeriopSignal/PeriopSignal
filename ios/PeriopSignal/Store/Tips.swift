@@ -54,7 +54,7 @@ struct TipSet: Equatable, Identifiable {
 
     /// The first open after the welcome: the three tabs, in order.
     static let tour = TipSet(id: "tour", seenKey: "ps.tips.tour.v1", steps: [
-        TipStep(target: TipTarget.feedTab, text: "New practice-changing papers land here every morning."),
+        TipStep(target: TipTarget.feedTab, text: "New practice-changing papers land here."),
         TipStep(target: TipTarget.patientTab, text: "Enter your patient once; the calculators and handoff fill in from it."),
         TipStep(target: TipTarget.referenceTab, text: "Calculators, emergency checklists and echo grading live here."),
     ])

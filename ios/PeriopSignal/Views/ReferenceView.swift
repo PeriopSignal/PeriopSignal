@@ -211,13 +211,15 @@ enum RefFolder: String, CaseIterable, Identifiable, Hashable {
 enum RefHomeSection: Hashable {
     /// The Emergency folder's row, alone in its own card.
     case emergency
+    /// The last tools opened, as one line of chips; listed once there are any.
+    case recents
     /// The starred tools; listed only while something is starred.
     case favorites
     /// The remaining folders, in `RefHomeSection.otherFolders` order.
     case folders
 
-    static func order(hasFavorites: Bool) -> [RefHomeSection] {
-        hasFavorites ? [.emergency, .favorites, .folders] : [.emergency, .folders]
+    static func order(hasFavorites: Bool, hasRecents: Bool = false) -> [RefHomeSection] {
+        [.emergency] + (hasRecents ? [.recents] : []) + (hasFavorites ? [.favorites] : []) + [.folders]
     }
 
     /// The folders under the favorites: every folder but Emergency, in the order the folders are declared.
@@ -226,6 +228,7 @@ enum RefHomeSection: Hashable {
 
 /// A star in the toolbar of every tool, to add it to the favorites at the top of the tab.
 struct FavoriteToolbar: ViewModifier {
+    @Environment(ReferenceStore.self) private var refs
     @Environment(FavoritesStore.self) private var favorites
     var route: RefRoute
     func body(content: Content) -> some View {
@@ -243,6 +246,10 @@ struct FavoriteToolbar: ViewModifier {
                         withAnimation(.snappy) { favorites.toggle(key) }
                     } label: { Image(systemName: on ? "star.fill" : "star") }
                     .accessibilityLabel(on ? "Remove from favorites" : "Add to favorites")
+                }
+                // The ⋯ menu; nothing (no menu) until there is an address to write to.
+                if let item = RefItem.item(for: route), refs.bundle?.contact?.email != nil {
+                    ToolbarItem(placement: .secondaryAction) { ReportProblemButton(item: item.title, id: item.route.key) }
                 }
             }
         }
@@ -285,46 +292,79 @@ struct ReferenceView: View {
     /// Passes a child's weight and age from the pediatric calculator to the local anesthetic one, once.
     @State private var handoff = PatientHandoff()
     @Environment(TipCenter.self) private var tips
+    @State private var recents = RecentTools()
+    /// The tool last shown and how deep in the path it was: the same one asked for again is brought back, not started over.
+    @State private var shown: (route: RefRoute, depth: Int)?
     /// The footer's ⓘ: how the tools work and when the content was reviewed (open in screenshots with -ps.evidence.open 1).
     @State private var footerInfo = LaunchSeed.bool("ps.evidence.open")
 
     private var trimmed: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var searching: Bool { !trimmed.isEmpty }
 
-    var body: some View {
-        NavigationStack(path: $path) {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 26) {
-                    if searching {
-                        ReferenceSearchResults(query: trimmed, path: $path) { ask = AskPrompt(question: trimmed) }
-                    } else {
-                        ForEach(RefHomeSection.order(hasFavorites: !favorites.keys.isEmpty), id: \.self) { homeSection($0) }
-                        footer
-                    }
+    private var home: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 26) {
+                if searching {
+                    ReferenceSearchResults(query: trimmed, path: listPath) { ask = AskPrompt(question: trimmed) }
+                } else {
+                    ForEach(RefHomeSection.order(hasFavorites: !favorites.keys.isEmpty, hasRecents: !recentItems.isEmpty), id: \.self) { homeSection($0) }
+                    footer
                 }
-                .tipFrame(TipTarget.referenceTop, in: tips)
-                .padding(.horizontal, 20)
-                .padding(.top, 4)
-                .padding(.bottom, 28)
-                // Screenshot runs: -ps.patient.width 375 lays the home out as on that width (the CI simulator is wider).
-                .modifier(DebugContentWidth())
             }
-            .readTipFrames(tips.isShowing, into: tips)
-            .background(FeedBackground())
-            .scrollContentBackground(.hidden)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Drug, score, society, procedure")
-            .navigationTitle("Reference")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbarBackground(.hidden, for: .navigationBar)
+            .tipFrame(TipTarget.referenceTop, in: tips)
+            .padding(.horizontal, 20)
+            .padding(.top, 4)
+            .padding(.bottom, 28)
+            // Screenshot runs: -ps.patient.width 375 lays the home out as on that width (the CI simulator is wider).
+            .modifier(DebugContentWidth())
+        }
+        .readTipFrames(tips.isShowing, into: tips)
+        .background(FeedBackground())
+        .scrollContentBackground(.hidden)
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Drug, score, society, procedure")
+        .navigationTitle("Reference")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbarBackground(.hidden, for: .navigationBar)
+    }
+
+    private func destinations<V: View>(_ root: V) -> some View {
+        root
             .navigationDestination(for: RefRoute.self) { route in
                 destination(route).modifier(FavoriteToolbar(route: route))
                     // No tip ever shows on an emergency tool (a first open may be a real emergency).
                     .blocksTips(!TipSet.allowed(onRouteKey: route.key), id: "reference:" + route.key, in: tips)
+                    .onAppear {
+                        shown = (route, path.count)
+                        recents.opened(route)
+                    }
             }
             .navigationDestination(for: Post.self) { post in
                 DeepDiveView(post: post, onOpenPaper: { webLink = WebLink(url: $0) })
             }
             .listenBar()
+    }
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var wide: Bool { WideLayout.on(sizeClass) }
+    private var listPath: Binding<NavigationPath> { WideLayout.listPath($path, wide: wide) }
+
+    /// Opened from the list: on an iPad it takes the place of what is on the right.
+    private func openFromList<V: Hashable>(_ v: V) {
+        if wide { path = NavigationPath() }
+        path.append(v)
+    }
+
+    var body: some View {
+        Group {
+            if wide {
+                HStack(spacing: 0) {
+                    NavigationStack { home }.frame(width: WideLayout.listWidth)
+                    Rectangle().fill(PS.line2).frame(width: 1).ignoresSafeArea()
+                    NavigationStack(path: $path) { destinations(WideEmptyDetail(text: "Choose a tool", icon: "books.vertical")) }
+                }
+            } else {
+                NavigationStack(path: $path) { destinations(home) }
+            }
         }
         .environment(handoff)
         .fullScreenCover(item: $webLink) { link in
@@ -377,8 +417,37 @@ struct ReferenceView: View {
         guard let route = router.pendingRefRoute else { return }
         if case .quickref(let id) = route, refs.quickref(id) == nil { return }   // wait for the bundle
         router.pendingRefRoute = nil
+        // Asked for while it is open (a code is running, the checklist has ticks): it stays as it is.
+        if let s = shown, s.route == route, s.depth == path.count { return }
         path = NavigationPath()
         path.append(route)
+    }
+
+    // MARK: Recently used
+
+    /// Not the starred tools: they are just below.
+    private var recentItems: [RefItem] { recents.items(starred: favorites.keys) }
+
+    private var recentsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Eyebrow(text: "Recently used").padding(.leading, 2)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(recentItems) { item in
+                        Button { openFromList(item.route) } label: {
+                            Label(item.title, systemImage: item.icon)
+                                .font(PS.sys(size: 14, weight: .medium)).foregroundStyle(PS.fg)
+                                .lineLimit(1)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: 44)
+                                .background(PS.surface, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .scrollClipDisabled()
+        }
     }
 
     // MARK: Favorites
@@ -388,7 +457,7 @@ struct ReferenceView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Eyebrow(text: "Favorites").padding(.leading, 2)
             TileGrid(items: items) { item in
-                CalculatorTile(icon: item.icon, title: item.title, blurb: item.blurb, starred: true) { path.append(item.route) }
+                CalculatorTile(icon: item.icon, title: item.title, blurb: item.blurb, starred: true) { openFromList(item.route) }
                     .contextMenu { Button(role: .destructive) { favorites.toggle(item.route.key) } label: { Label("Remove from favorites", systemImage: "star.slash") } }
             }
         }
@@ -400,6 +469,7 @@ struct ReferenceView: View {
     @ViewBuilder private func homeSection(_ section: RefHomeSection) -> some View {
         switch section {
         case .emergency: folderList([.emergency])
+        case .recents: recentsSection
         case .favorites: favoritesSection
         case .folders: folderList(RefHomeSection.otherFolders)
         }
@@ -410,7 +480,7 @@ struct ReferenceView: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(spacing: 0) {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, f in
-                    Button { path.append(f.route) } label: { RefFolderRow(folder: f) }
+                    Button { openFromList(f.route) } label: { RefFolderRow(folder: f) }
                         .buttonStyle(.plain)
                         .tipFrame(f == .emergency ? TipTarget.referenceFirstFolder : "reference.folder.\(f.rawValue)", in: tips)
                     if i < list.count - 1 { Hairline().padding(.leading, 70) }

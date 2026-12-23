@@ -29,12 +29,11 @@ final class FeedDecodingTests: XCTestCase {
         XCTAssertTrue(p.isResearch)
         XCTAssertFalse(p.isLandmark)
         XCTAssertNil(p.glance)
-        XCTAssertNil(p.quiz)
         XCTAssertNil(p.citation)
         XCTAssertEqual(p.doi, "10.1/x")
     }
 
-    func testDecodesGlanceQuizCitation() throws {
+    func testDecodesGlanceAndCitationBesideAnOldQuiz() throws {
         let json = """
         {"name":"x","generatedAt":"2026-10-20T00:00:00+00:00","posts":[{"id":"a","date":"2026-10-01","journal":"JAMA","jshort":"JAMA","kind":"RCT","topics":["criticalCare"],"headline":"H","summary":"S","takeHome":["t"],"deepDive":"d","url":"https://doi.org/10.1001/jama.1","impact":3,
           "glance":{"design":"RCT","n":"100 adults","outcome":"Mortality","result":"No difference"},
@@ -43,7 +42,6 @@ final class FeedDecodingTests: XCTestCase {
         """
         let p = try FeedLoader.decode(Data(json.utf8)).posts[0]
         XCTAssertEqual(p.glance?.rows.count, 4)
-        XCTAssertEqual(p.quiz?.answer, 2)
         XCTAssertEqual(p.citation?.authors.count, 2)
         XCTAssertEqual(p.amaCitation, "Smith AB, Jones C. Paper title. JAMA. 2026;1(2):3-4. doi:10.1001/jama.1")
         XCTAssertTrue(p.risRecord.contains("AU  - Smith, AB"))
@@ -65,16 +63,6 @@ final class FeedDecodingTests: XCTestCase {
         XCTAssertEqual(posts[0].audio?.seconds, 171)
         XCTAssertNil(posts[1].audio, "a recording with no length or a bad link is ignored")
         XCTAssertEqual(SpeechPlayer.kindSpoken["RCT"], "a randomized trial")
-    }
-
-    func testBrokenQuizIsDropped() throws {
-        let json = """
-        {"name":"x","generatedAt":"2026-10-20T00:00:00+00:00","posts":[{"id":"a","date":"2026-10-01","journal":"JAMA","jshort":"JAMA","kind":"RCT","topics":["criticalCare"],"headline":"H","summary":"S","takeHome":["t"],"deepDive":"d","url":"https://doi.org/10.1001/jama.1","impact":3,
-          "quiz":{"question":"Q","options":["Up","Down"],"answer":5,"explanation":"E"},"glance":{}}]}
-        """
-        let p = try FeedLoader.decode(Data(json.utf8)).posts[0]
-        XCTAssertNil(p.quiz, "a quiz without four options is ignored rather than crashing the view")
-        XCTAssertNil(p.glance, "an empty glance is treated as absent")
     }
 
     func testAMACitationTruncatesLongAuthorLists() {
@@ -141,23 +129,6 @@ final class FeedDecodingTests: XCTestCase {
         XCTAssertFalse(related.contains { $0.id == posts[0].id })
         XCTAssertLessThanOrEqual(related.count, 3)
         XCTAssertEqual(related.first?.id, "twin")
-    }
-
-    @MainActor
-    func testTodaysQuestionIsStableForTheDay() throws {
-        let feed = try FeedLoader.decode(try fixture())
-        var posts = feed.posts
-        for i in posts.indices {
-            posts[i].quiz = Quiz(question: "Question number \(i) about the post?", options: ["a", "b", "c", "d"], answer: i % 4, explanation: "Because the post says so, in detail.")
-        }
-        UserDefaults.standard.removeObject(forKey: "ps.quiz.today")
-        // The test host shares the app's container on the simulator; leave no pick behind for the screenshot run.
-        addTeardownBlock { UserDefaults.standard.removeObject(forKey: "ps.quiz.today") }
-        let store = QuizStore()
-        let first = store.todaysQuestion(from: posts)
-        let second = store.todaysQuestion(from: posts)
-        XCTAssertNotNil(first)
-        XCTAssertEqual(first?.id, second?.id)
     }
 }
 

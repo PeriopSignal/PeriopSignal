@@ -815,18 +815,20 @@ enum QuickAdd {
     /// deficit, read as a negative base excess.
     private static let labAliases: [(key: String, rx: NoteRx)] = labAliasList.map { (key: $0.0, rx: NoteRx(#"(?<![A-Za-z0-9])(?:"# + $0.1 + #")(?![A-Za-z0-9])"# + labValue)) }
 
+    /// The short names in capitals always; in small letters (1.14: the bar does not capitalize, so "k 4.1" is how it is typed) only
+    /// before a number written as that test's results are ("k 4.1", "na 138", "act 480"), never "k 10" or "be 5".
     private static let labAliasList: [(String, String)] = [
         ("ntprobnp", #"nt[- ]?pro[- ]?bnp"#), ("bnp", #"bnp"#), ("a1c", #"hba1c|hgba1c|a1c|h(?:a)?emoglobin a1c"#),
         ("hb", #"hgb|hbg|hb|h(?:a)?emoglobin"#), ("hct", #"hct|h(?:a)?ematocrit"#), ("wbc", #"wbc|wcc|white (?:blood )?(?:cell )?count"#),
         ("plt", #"platelet count|platelets?|plts?"#), ("inr", #"inr"#), ("fibrinogen", #"fibrinogen|fib|fbg"#),
-        ("na", #"(?-i:Na)\+?|sodium"#), ("k", #"(?-i:K)\+?|potassium"#), ("cl", #"(?-i:Cl|CL)-?|chloride"#),
+        ("na", #"(?-i:Na)\+?|na(?=\s*[:=]?\s*1\d\d(?!\d))|sodium"#), ("k", #"(?-i:K)\+?|k(?=\s*[:=]?\s*[1-9]\.\d(?!\d))|potassium"#), ("cl", #"(?-i:Cl|CL)-?|cl(?=\s*[:=]?\s*(?:[789]\d|1[0-4]\d)(?!\d))|chloride"#),
         ("hco3", #"hco3-?|hco₃|bicarbonate|bicarb|tco2"#), ("bun", #"bun"#), ("cr", #"creatinine|creat|scr|cr"#), ("gfr", #"e?gfr"#),
         ("glucose", #"glucose|gluc|glu|fsbg|fsbs|bgl|bg|cbg|(?-i:BS)|poc glucose|blood (?:sugar|glucose)|sugar"#),
         ("albumin", #"albumin|alb"#), ("tbili", #"total bilirubin|bilirubin|t\.? ?bili|tbili|bili"#),
         ("ast", #"(?-i:AST)|sgot"#), ("alt", #"(?-i:ALT)|sgpt"#), ("alp", #"alkaline phosphatase|alk ?phos|alp"#), ("tsh", #"tsh"#),
-        ("lactate", #"lactate|lactic acid|lac"#), ("ica", #"ionized ca(?:lcium)?|ionised ca(?:lcium)?|i-ca|ica"#), ("ph", #"(?-i:pH)"#),
-        ("paco2", #"paco2|pco2|paco₂|pco₂"#), ("pao2", #"pao2|po2|pao₂|po₂"#), ("be", #"(?-i:BE)|base excess"#), ("bd", #"(?-i:BD)|base deficit"#),
-        ("ptt", #"aptt|ptt"#), ("act", #"(?-i:ACT)|activated clotting time"#), ("co2", #"co2|co₂"#),
+        ("lactate", #"lactate|lactic acid|lac"#), ("ica", #"ionized ca(?:lcium)?|ionised ca(?:lcium)?|i-ca|ica"#), ("ph", #"(?-i:pH)|ph(?=\s*[:=]?\s*[67]\.\d)"#),
+        ("paco2", #"paco2|pco2|paco₂|pco₂"#), ("pao2", #"pao2|po2|pao₂|po₂"#), ("be", #"(?-i:BE)|be(?=\s*[:=]?\s*[-−]\d)|base excess"#), ("bd", #"(?-i:BD)|base deficit"#),
+        ("ptt", #"aptt|ptt"#), ("act", #"(?-i:ACT)|act(?=\s*[:=]?\s*[1-9]\d\d(?!\d))|activated clotting time"#), ("co2", #"co2|co₂"#),
     ]
 
     /// After the name: "of", ":" or "=", an inequality (left unread), the number, "k" written onto it (platelets) or

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-11-19",
-  "revision": 1795305600,
+  "updated": "2026-12-23",
+  "revision": 1798051970,
   "disclaimer": "Condensed by Periop Signal for quick reference; confirm against the source document before acting on it.",
   "ask": {
     "endpoint": null
@@ -27100,5 +27100,181 @@
         "note": "Ophthalmic: the need to continue topical antimicrobials after the procedure has not been established."
       }
     ]
+  },
+  "caseStarters": {
+    "reviewed": "2026-12-23",
+    "starters": [
+      {
+        "id": "cabg",
+        "name": "CABG on pump",
+        "procedure": "cabg",
+        "heparin": "bypass",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 30
+          },
+          {
+            "id": "glucose",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "opcab",
+        "name": "Off-pump CABG",
+        "procedure": "opcab",
+        "heparin": "offpump",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 60
+          },
+          {
+            "id": "glucose",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "avr",
+        "name": "AVR",
+        "procedure": "avr",
+        "heparin": "bypass",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 30
+          },
+          {
+            "id": "glucose",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "mvr",
+        "name": "MVR",
+        "procedure": "mvr",
+        "heparin": "bypass",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 30
+          },
+          {
+            "id": "glucose",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "lvad",
+        "name": "LVAD",
+        "procedure": "lvad",
+        "heparin": "bypass",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 30
+          },
+          {
+            "id": "glucose",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "heart-transplant",
+        "name": "Heart transplant",
+        "procedure": "heart-transplant",
+        "heparin": "bypass",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 30
+          },
+          {
+            "id": "glucose",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "tavr",
+        "name": "TAVR",
+        "procedure": "tavr",
+        "heparin": "tavr",
+        "checks": []
+      },
+      {
+        "id": "lung-transplant",
+        "name": "Lung transplant",
+        "procedure": "bilateral-lung-transplant",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 60
+          },
+          {
+            "id": "glucose",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "liver-transplant",
+        "name": "Liver transplant",
+        "procedure": "liver-transplant",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 60
+          },
+          {
+            "id": "glucose",
+            "minutes": 60
+          },
+          {
+            "id": "coag",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "aaa",
+        "name": "Open AAA",
+        "procedure": "open-aaa",
+        "heparin": "vascular",
+        "checks": [
+          {
+            "id": "abg",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "cea",
+        "name": "Carotid",
+        "procedure": "cea",
+        "heparin": "vascular",
+        "checks": []
+      },
+      {
+        "id": "vats",
+        "name": "VATS lobectomy",
+        "procedure": "vats-lobectomy",
+        "checks": []
+      },
+      {
+        "id": "cesarean",
+        "name": "Cesarean",
+        "procedure": "cesarean",
+        "checks": []
+      }
+    ]
+  },
+  "contact": {
+    "email": null
   }
 }

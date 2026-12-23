@@ -13,11 +13,12 @@ A curated research feed for cardiothoracic, critical care and trauma anesthesiol
 | `feed.xml` | RSS feed, newest 50 posts. Generated. |
 | `manifest.webmanifest`, `icons/` | App icon and "Add to Home Screen" support. Generated. |
 | `src/page.html` | Page source, shared with the Claude artifact copy of the feed. It pulls in the Reference tab with include tags. |
-| `src/reference-logic.js`, `src/reference-echo.js`, `src/reference-ui.js`, `src/reference.css` | The website's Reference tab: the app's calculators and guided tools in JavaScript (`reference-logic.js` mirrors `ios/Shared/*.swift`), the echo tools, the views and their styles. Inlined into `index.html` by the builder. |
+| `src/reference-logic.js`, `src/reference-echo.js`, `src/reference-cardiac.js`, `src/reference-prophylaxis.js`, `src/reference-mtp.js`, `src/reference-ui.js`, `src/reference.css` | The website's Reference tab: the app's calculators and guided tools in JavaScript (`reference-logic.js` mirrors `ios/Shared/*.swift`), the echo, mechanical support, TEE, antibiotic prophylaxis and massive transfusion tools, the views and their styles. Inlined into `index.html` by the builder. |
+| `src/account.js`, `docs/ACCOUNTS.md`, `docs/firestore.rules` | Optional sign-in with Apple or Google and the sync with the app (off until `reference.json` has an `account` section): the website's code, how to turn it on, and the database rules. `tools/account-sync-cases.json` holds the cases both `node tools/test_account_sync.js` and the app's tests check. |
 | `reference.json` | The Reference content (quick references, pediatric doses, infusions, ASRA timing, PONV agents, echo reference values). Read by the app and the website; check it with `tools/validate_reference.py`. |
 | `tools/test_reference_logic.js` | Unit tests for the website's calculators, mirroring `ios/Tests/ReferenceTests.swift`: `node tools/test_reference_logic.js`. |
 | `tools/build_site.py` | Builds `index.html` (inlining the include tags), `manifest.webmanifest` and `feed.xml`; `--artifact-out PATH` also writes the inlined page for the artifact mirror. |
-| `tools/validate_posts.py` | Checks `posts.json` (required fields, allowed values, duplicates, and the optional `glance`, `quiz`, `title` and `citation` objects). The runs and the citation workflow run it before committing. |
+| `tools/validate_posts.py` | Checks `posts.json` (required fields, allowed values, duplicates, and the optional `glance`, `title` and `citation` objects). The runs and the citation workflow run it before committing. |
 | `tools/backfill_citations.py` | Fills `title` and `citation` from Crossref for DOI posts; run daily by `.github/workflows/citations.yml`. |
 | `ios/` | The iPhone app (SwiftUI, built and shipped to TestFlight by GitHub Actions). See `ios/README.md` and `ios/OWNER_RUNBOOK.md`. |
 | `tools/make_icons.js` | Regenerates the icons and social preview image (needs the `sharp` npm package). |
@@ -47,12 +48,11 @@ python3 -I tools/build_site.py --base-url https://<user>.github.io/periop-signal
   "url": "https://doi.org/...", "impact": 2, "trialName": "ACRONYM", "firstAuthor": "Surname",
   "title": "The paper's title as published",
   "glance": {"design": "Multicentre RCT, 13 US hospitals", "n": "3,959 adults with septic shock", "outcome": "28-day mortality", "result": "31.8% vs 33.0%, adjusted OR 0.98; no difference"},
-  "quiz": {"question": "…?", "options": ["…", "…", "…", "…"], "answer": 2, "explanation": "…"},
   "citation": {"title": "…", "authors": ["Family IN"], "journal": "JAMA", "year": 2026, "volume": "336", "issue": "15", "pages": "1234-1245", "doi": "10.1001/…"}
 }
 ```
 
-The last four are optional and used by the iPhone app: `glance` (research kinds only; four strings of at most 90 characters, written only from what the paper states), `quiz` (impact 2 and 3; one single-best-answer question with four options, answerable from the post alone), `title` and `citation` (from Crossref, filled by the citation workflow). The website ignores them for now.
+The last three are optional and shown by the app and the website: `glance` (research kinds only; four strings of at most 90 characters, written only from what the paper states), `title` and `citation` (from Crossref, filled by the citation workflow). Posts from before December 2026 may also carry a `quiz`, which only app versions up to 1.13 show; new posts have none. The website ignores `quiz`.
 
 Topics: `cardiac`, `cardiacSurgery`, `mcs`, `echo`, `thoracic`, `regional`, `ob`, `trauma`, `pediatric`, `pedsCardiac`, `liver`, `criticalCare`, `general`. Impact: 3 landmark, 2 important, 1 notable.
 

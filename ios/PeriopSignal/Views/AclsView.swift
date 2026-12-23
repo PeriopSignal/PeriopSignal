@@ -35,6 +35,12 @@ import AudioToolbox
         now = Date()
     }
 
+    /// Opened from outside the app (EmergencyWatch): a new code's clock runs at once, not the last one's "Code ended" card.
+    /// A running code is left alone.
+    func startIfEnded() {
+        if ended != nil { start() }
+    }
+
     // Changes go through a copy of the state, with the code time read first: reading `t` (which reads `state`)
     // inside `state?.add(...)` is a simultaneous access to `state`, which stops the app (build 15's crash).
 

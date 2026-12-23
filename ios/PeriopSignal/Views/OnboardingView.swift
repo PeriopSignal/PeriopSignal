@@ -43,7 +43,7 @@ struct OnboardingView: View {
             }
             // The three tabs, with the same icons as the tab bar (1.8.1: the rows described only the feed).
             VStack(alignment: .leading, spacing: 12) {
-                point("waveform.path.ecg", "Feed", "Practice-changing papers every morning.")
+                point("waveform.path.ecg", "Feed", "Practice-changing papers, summarized.")
                 point("person.text.rectangle", "My Patient", "Enter a patient once; scores and the handoff fill in.")
                 point("books.vertical", "Reference", "Calculators, emergency checklists, echo grading.")
             }

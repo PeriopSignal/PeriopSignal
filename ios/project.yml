@@ -10,11 +10,11 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    MARKETING_VERSION: "1.13.0"
+    MARKETING_VERSION: "1.14.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
-    TARGETED_DEVICE_FAMILY: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
     SUPPORTS_MACCATALYST: NO
     SWIFT_STRICT_CONCURRENCY: minimal
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -50,7 +50,7 @@ targets:
       - path: PeriopSignalWidget
       # Only what the widget draws with; the calculators, catalogs and patient code stay out of it.
       - path: Shared
-        includes: [CaseTimerActivity.swift, FeedLoader.swift, LogoMark.swift, PatientDates.swift, Post.swift, Theme.swift, WidgetViews.swift]
+        includes: [CaseTimerActivity.swift, EmergencyIntents.swift, EmergencyWidgetViews.swift, FeedLoader.swift, LogoMark.swift, PatientDates.swift, Post.swift, Theme.swift, WidgetViews.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.periopsignal.app.widget
@@ -70,6 +70,8 @@ targets:
       - path: Tests/Fixtures/posts-sample.json
         buildPhase: resources
       - path: ../reference.json
+        buildPhase: resources
+      - path: ../tools/account-sync-cases.json
         buildPhase: resources
     dependencies:
       - target: PeriopSignal

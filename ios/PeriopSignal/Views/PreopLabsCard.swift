@@ -58,6 +58,7 @@ struct PreopLabsCard: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .simultaneousGesture(TapGesture().onEnded { LabSlotFocusRequest.pending = "main.na" })
                 .accessibilityLabel("Add labs")
             } else {
                 let sum = PatientLabs.summary(r)

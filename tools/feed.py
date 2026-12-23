@@ -36,7 +36,7 @@ ROOT = os.path.dirname(HERE)
 SITE = "https://periopsignal.github.io/PeriopSignal/"
 STATE = "log/last-run.json"
 STALE_HOURS = 30
-EDITABLE = {"headline", "summary", "takeHome", "authorLimitations", "authorBasis", "glance", "deepDive", "quiz", "url"}
+EDITABLE = {"headline", "summary", "takeHome", "authorLimitations", "authorBasis", "glance", "deepDive", "url"}
 
 
 def git(*args, check=True):

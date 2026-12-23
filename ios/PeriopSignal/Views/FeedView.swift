@@ -2,58 +2,74 @@ import SwiftUI
 
 struct FeedView: View {
     @Environment(PostStore.self) private var store
-    @Environment(QuizStore.self) private var quiz
     @Environment(Preferences.self) private var prefs
     @Environment(Router.self) private var router
     @Environment(ReferenceStore.self) private var refs
     @State private var path = NavigationPath()
     @State private var webLink: WebLink?
-    @State private var quizPost: Post?
     @State private var ask: AskPrompt?
     @State private var searching = false
     @FocusState private var searchFocused: Bool
 
-    var body: some View {
-        @Bindable var store = store
-        NavigationStack(path: $path) {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: []) {
-                    FeedHeader(searching: $searching) {
-                        withAnimation(.snappy) { searching.toggle() }
-                        if searching { searchFocused = true } else { store.query = "" }
-                    }
-                    if searching {
-                        searchField
-                    }
-                    TodayHero(onOpen: { path.append($0) })
-                    Hairline()
-                    DailyQuestionCard(onOpenSheet: { quizPost = $0 })
-                    if prefs.showDailyQuestion, quiz.todaysQuestion(from: store.posts) != nil { Hairline() }
-                    NotifyBanner()
-                    PersonalizeBanner()
-                    FilterBar()
-                        .padding(.top, 12)
-                    statusLine
-                        .padding(.top, 14)
-                    postList
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var wide: Bool { WideLayout.on(sizeClass) }
+
+    /// Opened from the list: on an iPad it takes the place of what is on the right.
+    private func openFromList(_ post: Post) {
+        if wide { path = NavigationPath() }
+        path.append(post)
+    }
+
+    private var home: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0, pinnedViews: []) {
+                FeedHeader(searching: $searching) {
+                    withAnimation(.snappy) { searching.toggle() }
+                    if searching { searchFocused = true } else { store.query = "" }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+                if searching {
+                    searchField
+                }
+                TodayHero(onOpen: { openFromList($0) })
+                Hairline()
+                NotifyBanner()
+                PersonalizeBanner()
+                FilterBar()
+                    .padding(.top, 12)
+                statusLine
+                    .padding(.top, 14)
+                postList
             }
-            .background(FeedBackground())
-            .scrollContentBackground(.hidden)
-            .refreshable { await store.refresh() }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
+        }
+        .background(FeedBackground())
+        .scrollContentBackground(.hidden)
+        .refreshable { await store.refresh() }
+    }
+
+    private func destinations<V: View>(_ root: V) -> some View {
+        root
             .navigationDestination(for: Post.self) { post in
                 DeepDiveView(post: post, onOpenPaper: { webLink = WebLink(url: $0) })
             }
-            .toolbar(.hidden, for: .navigationBar)
             .listenBar()
+    }
+
+    var body: some View {
+        Group {
+            if wide {
+                HStack(spacing: 0) {
+                    NavigationStack { home.toolbar(.hidden, for: .navigationBar) }.frame(width: WideLayout.listWidth)
+                    Rectangle().fill(PS.line2).frame(width: 1).ignoresSafeArea()
+                    NavigationStack(path: $path) { destinations(WideEmptyDetail(text: "Choose a paper", icon: "doc.text")) }
+                }
+            } else {
+                NavigationStack(path: $path) { destinations(home.toolbar(.hidden, for: .navigationBar)) }
+            }
         }
         .fullScreenCover(item: $webLink) { link in
             SafariView(url: link.url).ignoresSafeArea()
-        }
-        .sheet(item: $quizPost) { post in
-            QuizSheet(post: post, onOpenPost: { p in path.append(p) })
         }
         .sheet(item: $ask) { prompt in
             AskView(question: prompt.question,
@@ -63,8 +79,7 @@ struct FeedView: View {
                 .presentationDragIndicator(.visible)
         }
         .onChange(of: router.pendingPostID) { _, _ in openPending() }
-        .onChange(of: store.posts.count) { _, _ in openPending(); openQuizIfAsked() }
-        .onChange(of: router.openQuiz) { _, _ in openQuizIfAsked() }
+        .onChange(of: store.posts.count) { _, _ in openPending() }
     }
 
     private func openPending() {
@@ -72,12 +87,6 @@ struct FeedView: View {
         router.pendingPostID = nil
         path = NavigationPath()
         path.append(post)
-    }
-
-    private func openQuizIfAsked() {
-        guard router.openQuiz, let post = quiz.todaysQuestion(from: store.posts) else { return }
-        router.openQuiz = false
-        quizPost = post
     }
 
     // MARK: Sections
@@ -156,7 +165,7 @@ struct FeedView: View {
                         .padding(.top, 18)
                         .padding(.bottom, 10)
                 }
-                PostCard(post: post, isNew: nowNew, onOpen: { path.append(post) }, onOpenPaper: { webLink = WebLink(url: $0) })
+                PostCard(post: post, isNew: nowNew, onOpen: { openFromList(post) }, onOpenPaper: { webLink = WebLink(url: $0) })
                     .padding(.bottom, 12)
             }
             if !list.isEmpty {

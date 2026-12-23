@@ -370,7 +370,6 @@ final class I112Tests: XCTestCase {
         XCTAssertNotNil(inbox.pending)
         XCTAssertNil(router.pendingPostID)
         XCTAssertNil(router.pendingRefRoute)
-        XCTAssertFalse(router.openQuiz)
         XCTAssertFalse(router.showWelcome)
         XCTAssertFalse(router.openSaved)
 

@@ -38,6 +38,7 @@ img { max-width: 100%; }
 <style>
 /* Layout concept: "Night shift". One 620px timeline column over a deep blue-black ground with a soft glow at the top; serif headlines, glowing cards, coral for landmark signals, soft blue for actions. Dark by default, light on request. */
 :root {
+  --page: 660px;
   --bg: #0A0E14;
   --bg-glow-1: rgba(122, 170, 255, .16);
   --bg-glow-2: rgba(242, 99, 79, .10);
@@ -146,7 +147,7 @@ a { color: var(--accent-2); }
 /* ---------- masthead ---------- */
 .intro { background-image: linear-gradient(90deg, var(--accent), var(--accent-2)); background-size: 100% 2px; background-repeat: no-repeat; }
 .intro-inner {
-  max-width: 660px; margin: 0 auto;
+  max-width: var(--page); margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 16px 4px;
 }
@@ -156,7 +157,7 @@ a { color: var(--accent-2); }
   border-bottom: 1px solid var(--line);
 }
 .masthead-inner {
-  max-width: 660px; margin: 0 auto;
+  max-width: var(--page); margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0;
 }
@@ -366,48 +367,13 @@ a { color: var(--accent-2); }
   .headline { font-size: 20px; }
   .post { padding: 18px 18px 16px; }
 }
-/* ---------- question of the day and quiz ---------- */
-.qotd-wrap { max-width: 660px; margin: 0 auto; padding-top: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* ---------- the strip above the feed ---------- */
+.today-wrap { max-width: 660px; margin: 0 auto; padding-top: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .today-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13.5px; color: var(--fg-2); min-width: 0; }
 .today-row .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
 .today-row .tdot.on { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .today-row .tline { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .today-row .pill-btn { flex: none; height: 26px; padding: 0 10px; font-size: 12px; }
-.qotd { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 13px 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s; }
-.qotd:hover { border-color: var(--line-2); }
-.qotd .qi { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--qc); background: color-mix(in srgb, var(--qc) 14%, transparent); }
-.qotd .qi svg { width: 17px; height: 17px; }
-.qotd .qt { flex: 1; min-width: 0; display: grid; gap: 3px; }
-.qotd .qe { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--qc); }
-.qotd .qq { font-size: 14.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.qotd > svg { flex: none; width: 13px; height: 13px; color: var(--fg-3); margin-top: 11px; }
-.quiz { display: grid; gap: 12px; }
-.quiz-q { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
-.quiz-opts { display: grid; gap: 8px; }
-.quiz-opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 11px 12px; text-align: left; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14.5px; line-height: 1.45; }
-.quiz-opt:hover:not(:disabled) { border-color: var(--fg-3); }
-.quiz-opt:disabled { cursor: default; color: inherit; }
-.quiz-opt .ql { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--fg-2); font-family: var(--font-mono); font-size: 11.5px; }
-.quiz-opt .qx { flex: 1; min-width: 0; }
-.quiz-opt .qm { flex: none; width: 18px; height: 18px; display: grid; }
-.quiz-opt .qm svg { width: 18px; height: 18px; }
-.quiz-opt.right { background: var(--new-soft); border-color: color-mix(in srgb, var(--new) 70%, transparent); font-weight: 600; }
-.quiz-opt.right .ql { background: var(--new); color: var(--bg); }
-.quiz-opt.right .qm { color: var(--new); }
-.quiz-opt.wrong { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
-.quiz-opt.wrong .ql { background: var(--accent); color: var(--accent-fg); }
-.quiz-opt.wrong .qm { color: var(--accent); }
-.quiz-ex { display: grid; gap: 8px; justify-items: start; padding: 12px; border-radius: 12px; background: var(--surface-2); }
-.quiz-ex strong { font-size: 14px; }
-.quiz-ex p { margin: 0; font-size: 14.5px; line-height: 1.55; }
-.quiz-stats { display: flex; gap: 22px; }
-.quiz-stats div { display: grid; gap: 1px; }
-.quiz-stats b { font-size: 19px; font-variant-numeric: tabular-nums; }
-.quiz-stats span { font-size: 11.5px; color: var(--fg-3); }
-.quiz-from { display: flex; gap: 10px; align-items: flex-start; }
-.quiz-from .avatar { width: 36px; height: 36px; border-radius: 11px; font-size: 10px; }
-.quiz-from p { margin: 0; display: grid; gap: 2px; font-size: 12.5px; color: var(--fg-2); }
-.quiz-from p span { color: var(--fg-3); }
 /* ---------- cite ---------- */
 .cite-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
 .cite-row .cl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); margin-right: 2px; }
@@ -418,7 +384,7 @@ a { color: var(--accent-2); }
 .pill-btn.listen:hover { border-color: var(--accent); }
 .pill-btn.listen svg { width: 11px; height: 11px; }
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--mast-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
-.player-inner { max-width: 660px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.player-inner { max-width: var(--page); margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
 .pl-play { grid-row: span 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); }
 .pl-play svg { width: 18px; height: 18px; }
 .pl-text { min-width: 0; display: grid; gap: 1px; }
@@ -434,6 +400,62 @@ a { color: var(--accent-2); }
 body.has-player .fab { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 body.has-player .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
+
+.toggle[hidden], .sheet[hidden] { display: none; }
+.view-ref .today-wrap { display: none; }
+/* ---------- what each paper shows ---------- */
+.glance-line { margin: 0; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: var(--fg-3); }
+.glance-line b { font-weight: 500; color: var(--fg-2); }
+.glance { margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); border-block: 1px solid var(--line); }
+.glance dt, .glance dd { margin: 0; padding: 8px 0; }
+.glance dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); padding-top: 11px; }
+.glance dd { font-size: 14px; overflow-wrap: anywhere; }
+.glance .last { font-weight: 600; }
+.glance dt + dd + dt, .glance dt + dd + dt + dd { border-top: 1px solid var(--line); }
+.basis { font-size: 12.5px; color: var(--fg-3); }
+.paper-title { margin: 6px 0 0; font-style: italic; font-size: 13.5px; color: var(--fg-3); }
+.dot-unread { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); display: inline-block; flex: none; }
+.my-note { width: 100%; min-height: 42px; resize: none; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); padding: 10px 13px; font: inherit; font-size: 14.5px; line-height: 1.4; field-sizing: content; }
+.my-note::placeholder { color: var(--fg-3); }
+.note-line { margin: 0; font-size: 13px; color: var(--fg-2); padding-left: 10px; border-left: 2px solid var(--accent-2); overflow-wrap: anywhere; }
+.rel { display: grid; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.rel button { text-align: left; padding: 11px 13px; display: grid; gap: 3px; }
+.rel button + button { border-top: 1px solid var(--line); }
+.rel button:hover { background: var(--surface-2); }
+.rel .rt { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.rel .rs { font-size: 12px; color: var(--fg-3); }
+.acc-btns { display: grid; gap: 10px; max-width: 320px; margin: 14px 0; }
+.btn.acc { height: 46px; font-size: 15px; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; border-color: #747775; }
+.btn.acc.apple { background: #000; color: #fff; border-color: #000; }
+:root:not([data-theme="light"]) .btn.acc.apple { background: #fff; color: #000; border-color: #fff; }
+.btn.acc svg { width: 19px; height: 19px; }
+
+/* ---------- desktop: the list on the left, the paper beside it ---------- */
+.dock-empty { display: none; }
+@media (min-width: 1100px) {
+  :root { --page: 1240px; --side: max(0px, calc(50% - 620px)); --list: 540px; }
+  .masthead-inner { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 24px; align-items: center; }
+  .masthead .rail, .masthead .sub-row { grid-column: 1 / -1; }
+  .search-row, .search-row.open { display: block; padding-block: 10px 8px; }
+  #btn-search { display: none; }
+  .today-wrap, .feed { margin-left: var(--side); margin-right: 0; max-width: calc(var(--list) + 16px); padding-right: 0; }
+  body:not(.view-ref) .sheet, .dock-empty {
+    position: fixed; left: calc(var(--side) + var(--list) + 40px); right: calc(var(--side) + 16px); width: auto; bottom: 0; top: calc(var(--dock-top, 190px) + 14px);
+  }
+  body:not(.view-ref) .sheet { z-index: 15; max-height: none; transform: none; transition: none; border-radius: 18px 18px 0 0; box-shadow: var(--card-shadow); }
+  body:not(.view-ref) .sheet .handle { display: none; }
+  body:not(.view-ref) .sheet-bar { padding-top: 12px; }
+  body:not(.view-ref) .scrim { display: none; }
+  body:not(.view-ref) .dock-empty { display: grid; place-items: center; color: var(--fg-3); font-size: 15px; border: 1px dashed var(--line-2); border-bottom: 0; border-radius: 18px 18px 0 0; }
+  body.has-player .sheet, body.has-player .dock-empty { bottom: 74px !important; }
+  .tagline-row { max-width: none; }
+  .post.is-current { border-color: var(--accent-2); }
+  .view-ref .ref { max-width: 960px; }
+  .view-ref .r-folders { display: grid; grid-template-columns: 1fr 1fr; }
+  .view-ref .r-folder:nth-child(2)::before { display: none; }
+  .view-ref .r-tiles { grid-template-columns: repeat(3, 1fr); }
+  .fab { right: auto; left: calc(var(--side) + var(--list) - 34px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sheet, .scrim, .toast, .fab, .chip, .post, .btn { transition: none; }
@@ -1053,6 +1075,171 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 .ob-manual { display: grid; gap: 6px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
 .rg-li { display: block; }
 .rg-li + .rg-li { margin-top: 7px; }
+
+/* ---------- tools from reviewed sections: shared pieces ---------- */
+.r-choices .r-pill { min-height: 34px; padding: 6px 13px; font-size: 13.5px; background: var(--surface); border-color: var(--line-2); color: var(--fg); }
+.r-choices .r-pill[aria-pressed="true"], .r-sec > .r-choices .r-pill[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: transparent; }
+.r-info { flex: none; width: 32px; height: 32px; margin: -6px 0; border-radius: 50%; display: inline-grid; place-items: center; vertical-align: middle; color: var(--fg-3); }
+.r-info svg { width: 16px; height: 16px; }
+.r-info:hover, .r-info[aria-expanded="true"] { color: var(--accent-2); }
+.r-infobox { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; line-height: 1.55; color: var(--fg-2); overflow-wrap: anywhere; }
+.r-infobox p { margin: 0; }
+.r-infobox strong { color: var(--fg); font-size: 13px; }
+.r-evtag { flex: none; display: inline-block; padding: 1px 6px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c); font-family: var(--font-mono); font-size: 10px; font-weight: 600; line-height: 1.6; text-decoration: none; }
+.r-flagrows .fr { display: grid; gap: 4px; padding: 10px 16px; position: relative; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
+.r-flagrows .fr + .fr { border-top: 1px solid var(--line); }
+.r-flagrows .fr p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; color: var(--fg); }
+.r-srcs { display: grid; gap: 6px; }
+.r-srcchip { padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--fg-2); font-size: 11.5px; font-weight: 500; text-decoration: none; }
+.r-srcchip:hover { color: var(--fg); background: var(--surface-3); }
+.r-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--bg); min-width: 0; scroll-margin-top: 150px; }
+.r-meas .ml { grid-column: 1 / -1; margin: 0 0 2px; font-size: 11.5px; font-weight: 600; color: var(--fg-3); }
+.r-meas .mt small.mc { color: var(--fg-2); font-weight: 500; }
+.r-meas.calc .r-in::placeholder { opacity: 1; }
+
+/* Mechanical Support, TEE Companion */
+.r-cautions { display: grid; gap: 6px; }
+.r-qa { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 12px 16px; text-align: left; }
+.r-qa + .r-qa { border-top: 1px solid var(--line); }
+.r-qa .qn { flex: none; min-width: 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; }
+.r-qa .qt { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5; color: var(--fg-2); }
+.r-qa .qt strong { font-size: 15px; font-weight: 600; color: var(--fg); }
+.r-qa .qt small { font-size: 12px; color: var(--fg-3); }
+.r-qa .ans { color: var(--new); }
+.r-qa .qc { flex: none; color: var(--fg-3); padding-top: 4px; }
+.r-qa .qc svg { width: 13px; height: 13px; display: block; }
+.r-qa[aria-expanded="true"] .qc svg { transform: rotate(180deg); }
+.r-call { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--accent); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+.r-call svg { width: 15px; height: 15px; flex: none; margin-top: 3px; }
+.r-tick { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 16px; text-align: left; font-size: 14.5px; line-height: 1.5; }
+.r-tick + .r-tick { border-top: 1px solid var(--line); }
+.r-tick > i { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 1.6px solid var(--fg-3); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 13px; color: var(--accent-fg); }
+.r-tick > i svg { width: 12px; height: 12px; }
+.r-tick > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.r-tick strong { font-weight: 600; }
+.r-tick small { font-size: 12.5px; color: var(--fg-2); }
+.r-tick .r-evtag { margin-top: 3px; }
+.r-tick[aria-checked="true"] { color: var(--fg-2); }
+.r-tick[aria-checked="true"] > i { background: var(--new); border-color: var(--new); }
+.r-tick.flag > i { border-style: dashed; }
+.r-tick.flag[aria-checked="true"] > i { background: var(--accent); border: 1.6px solid var(--accent); }
+.r-tick.flag[aria-checked="true"] strong { color: var(--accent); }
+.r-tell { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--accent); }
+.r-basic { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--accent-2); }
+.r-views .vr { display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; }
+.r-views .vr + .vr { border-top: 1px solid var(--line); }
+.r-views .vn { flex: none; width: 20px; text-align: right; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg-3); }
+.r-views .vt { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 14.5px; }
+.r-views .vt small { font-size: 12px; color: var(--fg-3); }
+.r-views .va { max-width: 45%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; font-size: 13px; color: var(--fg-2); text-align: right; }
+
+/* Surgical Antibiotic Prophylaxis */
+.px-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 14px; }
+.px-block + .px-block { border-top: 1px solid var(--line); }
+.px-t { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.px-yn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.px-yn .r-seg { flex: 0 1 118px; }
+.px-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); text-align: left; font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.px-summary em { flex: none; font-style: normal; font-size: 13px; color: var(--accent-2); }
+.px-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.px-group { margin: 0; padding: 4px 0 8px; font-size: 13px; font-weight: 600; color: var(--fg-2); }
+.px-list .r-infobox { margin-bottom: 8px; }
+.px-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--line); text-align: left; font-size: 14.5px; line-height: 1.45; }
+.px-row:hover { color: var(--accent-2); }
+.px-row[aria-pressed="true"] { font-weight: 600; }
+.px-row svg { flex: none; width: 14px; height: 14px; color: var(--accent-2); }
+.px-res { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.px-flag .r-caution { color: var(--fg); font-weight: 600; }
+.px-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.px-head h3 { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.px-head .pe { display: inline-flex; align-items: center; gap: 4px; }
+.px-head em { font-family: var(--font-mono); font-style: normal; font-size: 11px; font-weight: 600; color: var(--fg-3); }
+.px-body { margin: 0; font-size: 15px; line-height: 1.55; }
+.px-lead, .px-timing { margin: 0; display: flex; gap: 7px; align-items: flex-start; font-size: 13px; line-height: 1.5; }
+.px-lead { font-weight: 600; }
+.px-lead svg, .px-timing svg { flex: none; width: 13px; height: 13px; margin-top: 3px; }
+.px-lead svg { color: var(--accent); }
+.px-timing { color: var(--fg-3); font-size: 12.5px; }
+.px-hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-2); }
+.px-regs, .px-opt, .px-any { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.px-opt { padding: 12px; border: 1px solid var(--line-2); border-radius: 12px; }
+.px-any { padding-left: 12px; border-left: 2px solid var(--line-2); }
+.px-join { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.px-join::before, .px-join::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.px-why { margin: 0; font-size: 12px; line-height: 1.5; color: var(--fg-2); }
+.px-agent { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; }
+.px-agent .pa { flex: 1 1 160px; min-width: 0; display: grid; align-content: start; gap: 2px; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); }
+.px-agent strong { font-size: 15.5px; font-weight: 600; color: var(--fg); }
+.px-agent small { font-size: 12px; color: var(--fg-3); }
+.px-agent .pd { flex: 0 1 auto; max-width: 100%; margin-left: auto; display: grid; align-content: start; justify-items: end; gap: 3px; text-align: right; font-size: 12px; font-weight: 500; color: var(--fg-2); }
+.px-agent .pd b { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--fg); }
+.px-mrsa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.px-about { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--fg-3); }
+
+/* Massive Transfusion */
+.mt .r-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mt .r-card.flush { gap: 0; }
+.mt button { touch-action: manipulation; }
+.mt-start { height: 52px; font-size: 16px; }
+.mt-sum, .mt-ca { border-top: 3px solid var(--accent); }
+.mt-ca.due { background: var(--accent-soft); }
+.mt-due { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.mt-top { display: inline-flex; align-items: center; gap: 12px; }
+.mt-top b { font-family: var(--font-mono); font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.mt-ratio { margin: 0; font-family: var(--font-display); font-size: 31px; font-weight: 600; line-height: 1.15; }
+.mt .r-warnbox { gap: 10px; }
+.mt-taps { min-height: 20px; }
+.mt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.mt-tile { position: relative; min-width: 0; }
+.mt-add { position: relative; display: grid; gap: 3px; width: 100%; height: 100%; padding: 10px 40px 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-2); text-align: left; user-select: none; -webkit-user-select: none; }
+.mt-tile.big .mt-add { padding: 14px 44px 14px 14px; }
+.mt-add:hover { border-color: var(--fg-3); }
+.mt-add:active { background: var(--surface-2); }
+.mt-add .mn { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.mt-tile.big .mn { font-size: 15px; }
+.mt-add .mv { font-size: 12px; color: var(--fg-3); }
+.mt-add .mv b { font-size: 18px; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.mt-tile.big .mv b { font-family: var(--font-display); font-size: 30px; line-height: 1.15; }
+.mt-add > svg { position: absolute; top: 13px; right: 13px; width: 16px; height: 16px; color: var(--accent); }
+.mt-back { position: absolute; right: 4px; bottom: 4px; width: 36px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--fg-2); background: var(--surface-2); }
+.mt-back svg { width: 14px; height: 14px; }
+.mt-back:hover { color: var(--fg); background: var(--surface-3); }
+.mt-dose { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.35; }
+.mt-act { min-height: 38px; }
+.mt-act.red { background: var(--accent); color: var(--accent-fg); }
+.mt-say { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+.mt-say.act, .mt-say.red, .mt-row strong.act { color: var(--accent); }
+.mt-say.red { font-weight: 700; }
+.mt-say > svg { width: 13px; height: 13px; vertical-align: -1px; }
+.mt-line { margin: 0; display: flex; align-items: center; gap: 8px; padding: 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
+.mt-line > span { flex: 1; min-width: 0; }
+.mt-line > svg { flex: none; width: 15px; height: 15px; color: var(--fg-3); }
+.mt-line .r-link { padding: 8px; color: var(--accent-2); }
+.mt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mt-row > span:first-child { min-width: 0; display: grid; gap: 2px; font-size: 14.5px; line-height: 1.45; }
+.mt-row small { font-size: 12.5px; color: var(--fg-3); }
+.mt-field { display: grid; grid-template-columns: minmax(0, 1fr) 84px 48px; align-items: center; gap: 8px; font-size: 14px; }
+.mt-field .mu { font-size: 12px; color: var(--fg-3); }
+.mt-field.when { grid-template-columns: auto minmax(0, 1fr); }
+.mt-field.when .r-in { width: 100%; max-width: 240px; justify-self: end; padding-left: 10px; padding-right: 8px; font-family: inherit; font-size: 14px; text-align: left; }
+.mt-pcc { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+.mt-step { flex: none; display: inline-flex; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+.mt-step button { width: 42px; height: 34px; display: grid; place-items: center; }
+.mt-step button + button { border-left: 1px solid var(--line-2); }
+.mt-step button:disabled { opacity: .35; cursor: default; }
+.mt-step svg { width: 14px; height: 14px; }
+.mt-log > div { display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-2); }
+.mt-log > div + div { border-top: 1px solid var(--line); }
+.mt-log span:nth-child(2) { flex: 1; min-width: 0; }
+.mt-log button { width: 36px; height: 34px; display: grid; place-items: center; color: var(--fg-3); }
+.mt-log button svg { width: 13px; height: 13px; }
+
+/* recently used tools */
+#ref-home-body .r-tiles { margin-bottom: 18px; }
+.r-chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.r-recent { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; }
+.r-recent:hover { background: var(--surface-2); }
+.r-recent svg { width: 17px; height: 17px; color: var(--accent-2); }
 </style>
 
 <section class="intro">
@@ -1061,11 +1248,11 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <div class="brand">
         <h1><span class="w1">Periop</span> <span class="w2">Signal</span></h1>
         <p class="byline"><span class="label">Creator:</span> Benjamin Mori, MD</p>
-        <p id="tagline">Cardiothoracic, critical care and trauma anesthesia research, curated daily</p>
+        <p id="tagline">Cardiothoracic, critical care and trauma anesthesia research</p>
       </div>
       <div class="logo" aria-hidden="true"><svg viewBox="0 0 72 60"><path d="M6.00 16.50h3.50c0.80 -1.7 2.20 -1.7 3.00 0h2.50l1.00 1.3 l1.50 -9.8 l1.50 11.6 l1.00 -3.1h2.50c1.20 -3.4 3.40 -3.4 4.60 0h9.00M36.00 16.50h3.50c0.80 -1.7 2.20 -1.7 3.00 0h2.50l1.00 1.3 l1.50 -9.8 l1.50 11.6 l1.00 -3.1h2.50c1.20 -3.4 3.40 -3.4 4.60 0h9.00" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.00 36.00c1.20 0 2.60 -9.5 4.60 -9.5c1.40 0 2.20 4.8 3.80 5.6c0.50 -0.9 1.30 -0.9 1.90 -0.2c3.50 2.4 11.00 4.1 19.70 4.1M36.00 36.00c1.20 0 2.60 -9.5 4.60 -9.5c1.40 0 2.20 4.8 3.80 5.6c0.50 -0.9 1.30 -0.9 1.90 -0.2c3.50 2.4 11.00 4.1 19.70 4.1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.00 51.00c1.80 -4.4 4.20 -4.4 6.00 0c1.20 -1.8 2.40 -1.8 3.60 0h2.40c2.00 -3.2 4.40 -3.2 6.40 0h11.60M36.00 51.00c1.80 -4.4 4.20 -4.4 6.00 0c1.20 -1.8 2.40 -1.8 3.60 0h2.40c2.00 -3.2 4.40 -3.2 6.40 0h11.60" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
-    <p class="tagline-row"><strong>The practice-changing papers</strong> in anesthesiology and critical care, from 60 journals every morning.</p>
+    <p class="tagline-row"><strong>The practice-changing papers</strong> in anesthesiology and critical care, chosen from 60 journals.</p>
     <div class="hint" id="hint" hidden><span>New here? Tap a topic to filter (tap it again to hide it), a headline for the deep dive, and the bookmark to save a post for later.</span><button id="hint-close">Got it</button></div>
   </div>
 </section>
@@ -1088,6 +1275,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <button class="toggle sq" id="btn-saved" aria-label="Show saved posts" aria-pressed="false" title="Saved posts">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
         </button>
+        <button class="toggle sq" id="btn-account" aria-label="Your account" aria-pressed="false" title="Account" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
+        </button>
         <button class="toggle sq" id="btn-about" aria-label="About this feed" title="About">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
         </button>
@@ -1105,7 +1295,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   </div>
 </header>
 
-<div class="qotd-wrap" id="qotd" hidden></div>
+<div class="today-wrap" id="today" hidden></div>
 <main class="feed" id="feed" aria-live="polite">
   <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
 </main>
@@ -1116,6 +1306,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
+<div class="dock-empty" id="dock-empty" aria-hidden="true">Choose a paper</div>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
   <div class="handle"></div>
@@ -1144,6 +1335,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+window.PSConfig = {"contact":{"email":null}};
 (function () {
   'use strict';
   const TOPICS = [
@@ -1165,6 +1357,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     hidden: new Set(LS.get('ps.hiddenTopics', [])),
     landmark: false, savedOnly: false, recent: false, q: '',
     saved: new Set(LS.get('ps.saved', [])),
+    read: new Set(LS.get('ps.read', [])), notes: Object.assign({}, LS.get('ps.paperNotes', {})),
     lastVisit: LS.get('ps.lastVisit', null), newIds: new Set(), current: null
   };
 
@@ -1211,12 +1404,34 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>',
     quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-3.5a2 2 0 0 0-2 2v3h5v5h-5"/></svg>',
-    question: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1.1-1.4 2.1v.5M12 18h.01"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
     chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
   };
   const topicStyle = (t) => `style="--t-fg:var(--t-${t}-fg);--t-bg:var(--t-${t}-bg)"`;
   const signal = (n) => `<span class="signal" data-level="${n}" title="${n === 3 ? 'Landmark' : n === 2 ? 'Important' : 'Notable'}" aria-label="Signal ${n} of 3"><i></i><i></i><i></i></span>`;
+
+  // ---------- read marks and notes (the app's rules: ReadStore.swift, PaperNotes.swift) ----------
+  const dayString = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return dayString(d); };
+  if (!LS.get('ps.readBaseline', null)) LS.set('ps.readBaseline', daysAgo(3));
+  const readBaseline = LS.get('ps.readBaseline', daysAgo(3)), unreadSince = daysAgo(14);
+  const isUnread = (p) => !state.read.has(p.id) && p.addedAt > readBaseline && p.addedAt >= unreadSince;
+  const changeWatchers = [];
+  const changed = () => changeWatchers.forEach((cb) => cb());
+  const cardOf = (id) => feed.querySelector(`.post[data-id="${CSS.escape(id)}"]`);
+  const redrawCard = (id) => { const el = cardOf(id), p = state.posts.find((x) => x.id === id); if (el && p) { const cur = el.classList.contains('is-current'); el.outerHTML = card(p); if (cur) cardOf(id).classList.add('is-current'); } };
+  function markRead(p) {
+    if (state.read.has(p.id)) return;
+    const dot = isUnread(p);
+    state.read.add(p.id); LS.set('ps.read', [...state.read]); changed();
+    if (dot) redrawCard(p.id);
+  }
+  function setNote(id, text) {
+    const t = text.replace(/\s*\n\s*/g, ' ').trim().slice(0, 280);
+    if (t === (state.notes[id] || '')) return;
+    if (t) state.notes[id] = t; else delete state.notes[id];
+    LS.set('ps.paperNotes', state.notes); changed(); redrawCard(id);
+  }
 
   // ---------- filters ----------
   function applyFilters() {
@@ -1225,10 +1440,10 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       if (state.topics.size && !p.topics.some(t => state.topics.has(t))) return false;
       if (state.hidden.size && p.topics.some(t => state.hidden.has(t))) return false;
       if (state.landmark && p.impact < 3) return false;
-      if (state.savedOnly && !state.saved.has(p.id)) return false;
+      if (state.savedOnly && !state.saved.has(p.id) && !state.notes[p.id]) return false;
       if (state.recent && p.date < state.weekAgo) return false;
       if (q) {
-        const hay = (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ') + ' ' + p.topics.map(t => TOPIC_NAME[t]).join(' ')).toLowerCase();
+        const hay = (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ') + ' ' + (p.title || '') + ' ' + (state.notes[p.id] || '') + ' ' + p.topics.map(t => TOPIC_NAME[t]).join(' ')).toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
@@ -1294,6 +1509,8 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   });
 
   // ---------- cards ----------
+  const glanceRows = (p) => { const g = p.glance || {}; return [['Design', g.design], ['Population', g.n], ['Outcome', g.outcome], ['Result', g.result]].filter((x) => x[1]); };
+  const glanceLine = (p) => { const g = glanceRows(p); return g.length ? `<p class="glance-line">${g.map(([l, v]) => (l === 'Design' || l === 'Result' ? '<b>' + esc(v) + '</b>' : esc(v))).join(' &nbsp;·&nbsp; ')}</p>` : ''; };
   function card(p) {
     const primary = p.topics[0] || 'general';
     const isNew = state.newIds.has(p.id), saved = state.saved.has(p.id);
@@ -1301,7 +1518,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <div class="post-head">
         <div class="avatar" ${topicStyle(primary)} aria-hidden="true">${esc(p.jshort)}</div>
         <div class="who">
-          <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}" title="${esc(fmtDate(p.date, true))}${p.dateApprox ? ' (approximate)' : ''}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date))}</time>${isNew ? '<span class="pill new">New</span>' : ''}</div>
+          <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}" title="${esc(fmtDate(p.date, true))}${p.dateApprox ? ' (approximate)' : ''}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date))}</time>${isNew ? '<span class="pill new">New</span>' : ''}${isUnread(p) ? '<span class="dot-unread" role="img" aria-label="Not read" title="Not read"></span>' : ''}</div>
           <div class="who-sub">${signal(p.impact)}${p.impact === 3 ? '<span class="pill landmark">Landmark</span>' : ''}${p.trialName ? `<span class="trial">${esc(p.trialName)}</span>` : ''}</div>
         </div>
         <button class="save" data-act="save" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save post'}">${saved ? icon.bookmarkFill : icon.bookmark}</button>
@@ -1309,6 +1526,8 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <h2 class="headline"><button data-act="open">${esc(p.headline)}</button></h2>
       <p class="summary">${esc(p.summary)}</p>
       <ul class="takehome"${p.takeHomeBy === 'authors' ? ' title="The authors\u2019 key points"' : ''}>${p.takeHome.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+      ${glanceLine(p)}
+      ${state.notes[p.id] ? `<p class="note-line">${esc(state.notes[p.id])}</p>` : ''}
       <div class="post-foot">
         <div class="topics">${p.topics.map(t => `<span class="tag" ${topicStyle(t)}>${esc(TOPIC_NAME[t] || t)}</span>`).join('')}</div>
         <div class="actions">
@@ -1337,7 +1556,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     feed.insertAdjacentHTML('beforeend', html);
     state.shown = end;
     if (state.shown >= list.length && list.length) {
-      feed.insertAdjacentHTML('beforeend', `<div class="end"><strong>That's everything since October 2025</strong>New posts land each morning.</div>`);
+      feed.insertAdjacentHTML('beforeend', `<div class="end"><strong>That's everything since October 2025</strong></div>`);
     }
     sentinelEl.hidden = state.shown >= list.length;
   }
@@ -1351,7 +1570,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   function toggleSave(p, btn) {
     const now = !state.saved.has(p.id);
     if (now) state.saved.add(p.id); else state.saved.delete(p.id);
-    LS.set('ps.saved', [...state.saved]);
+    LS.set('ps.saved', [...state.saved]); changed();
     document.querySelectorAll(`.post[data-id="${CSS.escape(p.id)}"] .save`).forEach(b => { b.setAttribute('aria-pressed', String(now)); b.innerHTML = now ? icon.bookmarkFill : icon.bookmark; b.setAttribute('aria-label', now ? 'Remove from saved' : 'Save post'); });
     if (btn && btn.closest('.sheet')) { btn.setAttribute('aria-pressed', String(now)); btn.innerHTML = (now ? icon.bookmarkFill : icon.bookmark) + (now ? ' Saved' : ' Save'); }
     toast(now ? 'Saved to your list' : 'Removed from saved');
@@ -1364,8 +1583,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     const items = p.authorLimitations || [];
     const basis = p.authorBasis || '';
     if (items.length) {
-      const src = basis ? `<p class="authors-basis">Taken from the ${esc(basis)}.</p>` : '';
-      return `<div><p class="section-label">Limitations · stated by the authors</p><ul class="authors limits">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul>${src}</div>`;
+      return `<div><p class="section-label">Limitations · stated by the authors</p><ul class="authors limits">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`;
     }
     if (RESEARCH_KINDS.has(p.kind)) {
       const why = basis === 'abstract' ? 'the full text was not accessible; the abstract does not state them' : 'the source text was not accessible when this post was written';
@@ -1373,7 +1591,30 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     }
     return '';
   }
+  // What the post was written from, and the footer that is true for each (PostBasis in the app).
+  const BASIS = { 'full text': 'Written from the full text', 'abstract': 'Written from the abstract', 'summary page': 'Written from the publisher\u2019s summary page' };
+  const STOP = new Set('the and for with after before during versus from that this than into over under does not did are was were has have patients surgery trial study years year adults new first more less risk rate use per cardiac anesthesia anaesthesia care high low'.split(' '));
+  const keywords = (s) => new Set(String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w)));
+  /** Up to three papers that belong with this one: the app's scoring (PostStore.related). */
+  function related(p) {
+    const words = keywords(p.headline), trial = (p.trialName || '').trim().toLowerCase(), half = daysAgo(180);
+    return state.posts.filter((o) => o.id !== p.id).map((o) => {
+      let s = trial && (o.trialName || '').toLowerCase() === trial ? 10 : 0;
+      s += o.topics.filter((t) => p.topics.includes(t)).length * 2;
+      if (o.journal === p.journal) s += 1;
+      if (o.kind === p.kind) s += 0.5;
+      if (o.impact >= 3) s += 0.5;
+      for (const w of keywords(o.headline)) if (words.has(w)) s += 1.5;
+      if (o.date >= half) s += 0.5;
+      return [o, s];
+    }).filter((x) => x[1] >= 2).sort((a, b) => b[1] - a[1] || b[0].date.localeCompare(a[0].date)).slice(0, 3).map((x) => x[0]);
+  }
+  function reportURL(item, id) {
+    const to = (window.PSConfig.contact || {}).email; if (!to) return '';
+    return 'mailto:' + to + '?subject=' + encodeURIComponent('Periop Signal: ' + item) + '&body=' + encodeURIComponent('What is wrong:\n\n\nWhat it should say, and the source:\n\n\n(No patient details, please.)\n\n' + item + '\n' + id + '\nWebsite');
+  }
   function openSheet(p) {
+    flushNote();
     state.current = p;
     const saved = state.saved.has(p.id);
     $('#sheet-kicker').textContent = 'Deep dive';
@@ -1383,9 +1624,10 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <div class="who">
           <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date, true))}</time></div>
           <div class="who-sub">${signal(p.impact)}${p.impact === 3 ? '<span class="pill landmark">Landmark</span>' : ''}${p.trialName ? `<span class="trial">${esc(p.trialName)}</span>` : ''}${p.firstAuthor ? `<span>${esc(p.firstAuthor)} et al.</span>` : ''}</div>
+          ${BASIS[p.authorBasis] ? `<div class="basis">${BASIS[p.authorBasis]}</div>` : ''}
         </div>
       </div>
-      <h2 id="sheet-title">${esc(p.headline)}</h2>
+      <div><h2 id="sheet-title">${esc(p.headline)}</h2>${p.title && p.title.toLowerCase() !== p.headline.toLowerCase() ? `<p class="paper-title">${esc(p.title)}</p>` : ''}</div>
       <div class="sheet-actions">
         <a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">${icon.ext} Open paper</a>
         <button class="btn" data-sheet="save" aria-pressed="${saved}">${saved ? icon.bookmarkFill + ' Saved' : icon.bookmark + ' Save'}</button>
@@ -1394,7 +1636,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <button class="btn" data-sheet="listen">${icon.headphones} Listen${p.audio && p.audio.seconds ? ' · ' + Math.max(1, Math.round(p.audio.seconds / 60)) + ' min' : ''}</button>
         <button class="btn" data-sheet="cite" aria-expanded="false" aria-controls="cite-row">${icon.quote} Cite</button>
       </div>
-      <div class="cite-row" id="cite-row" hidden><span class="cl">Copy as</span><button class="btn" data-sheet="cite-ama">AMA</button><button class="btn" data-sheet="cite-bib">BibTeX</button><button class="btn" data-sheet="cite-ris">RIS</button>${postDOI(p) ? '<button class="btn" data-sheet="cite-doi">DOI</button>' : ''}</div>
+      <div class="cite-row" id="cite-row" hidden><span class="cl">Copy as</span><button class="btn" data-sheet="cite-ama">AMA</button><button class="btn" data-sheet="cite-bib">BibTeX</button><button class="btn" data-sheet="cite-ris">RIS file</button>${postDOI(p) ? '<button class="btn" data-sheet="cite-doi">DOI</button>' : ''}</div>
+      <textarea class="my-note" id="my-note" rows="1" maxlength="280" placeholder="Add a note to yourself" aria-label="My note on this paper">${esc(state.notes[p.id] || '')}</textarea>
+      ${glanceRows(p).length ? `<div><p class="section-label">At a glance</p><dl class="glance">${glanceRows(p).map(([l, v]) => `<dt>${l}</dt><dd${l === 'Result' ? ' class="last"' : ''}>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
       <div>
         <p class="section-label">${p.takeHomeBy === 'authors' ? 'Take-home · the authors\u2019 key points' : 'Take-home'}</p>
         <ul class="takehome">${p.takeHome.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -1404,10 +1648,14 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <div class="deep">${md(p.deepDive)}</div>
       </div>
       ${authorsBlock(p, 'limits')}
-      ${validQuiz(p.quiz) ? `<div><p class="section-label">Test yourself</p>${quizHTML(p)}</div>` : ''}
       <div class="topics">${p.topics.map(t => `<span class="tag" ${topicStyle(t)}>${esc(TOPIC_NAME[t] || t)}</span>`).join('')}</div>
-      <p class="note">Overview written by Claude from the paper, abstract and society pages, then checked against the source link. Confirm details against the paper before changing practice. Added to the feed ${esc(fmtDate(p.addedAt, true))}.</p>`;
+      ${related(p).length ? `<div><p class="section-label">Related</p><div class="rel">${related(p).map((o) => `<button data-related="${esc(o.id)}"><span class="rt">${esc(o.headline)}</span><span class="rs">${esc(o.journal)} · ${esc(fmtDate(o.date))}</span></button>`).join('')}</div></div>` : ''}
+      ${reportURL(p.headline, p.id) ? `<div><a class="btn" href="${esc(reportURL(p.headline, p.id))}">Report a problem</a></div>` : ''}
+      <p class="note">Overview written by Claude from the source named above${BASIS[p.authorBasis] ? ' (the line under the journal says what was read)' : ''}, then checked against the source link. Confirm details against the paper before changing practice. Added to the feed ${esc(fmtDate(p.addedAt, true))}.</p>`;
     showSheet();
+    markRead(p);
+    document.querySelectorAll('.post.is-current').forEach((x) => x.classList.remove('is-current'));
+    const mine = cardOf(p.id); if (mine) mine.classList.add('is-current');
     if (!inRefView()) { try { history.replaceState(null, '', '#' + p.id); } catch (e) {} }
   }
   function openAbout() {
@@ -1420,7 +1668,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <p>A curated research feed for cardiothoracic anesthesiology, mechanical circulatory support, perioperative echocardiography, trauma anesthesia, critical care, and the big stories across anesthesiology. Each post is a short summary with take-home points, a direct link to the paper, and a longer AI-written overview.</p>
         <p class="section-label">How posts are chosen</p>
         <ul>
-          <li>Each morning Claude scans the major journals, society guideline pages, FDA notices and meeting coverage for the previous few days.</li>
+          <li>On each update Claude scans the major journals, society guideline pages, FDA notices and meeting coverage for the previous few days.</li>
           <li>Only items that could change practice or that every subspecialist will be discussing are added: landmark trials, guidelines and consensus statements, regulatory actions, major registry reports.</li>
           <li>Case reports, small single-center series, narrative reviews and incremental studies are left out.</li>
           <li>Every link points at the paper, guideline or notice itself. Summaries are written from the abstract and the source pages.</li>
@@ -1435,12 +1683,12 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
           <li>Keep scrolling for older posts. Posts added since your last visit are marked <strong>New</strong>.</li>
           <li>The sun/moon button switches between dark and light; your choice is remembered on this device.</li>
           <li><strong>Listen</strong> plays the recorded overview of a post, or of everything new since your last visit.</li>
-          <li>The <strong>question of the day</strong> sits above the feed; each deep dive with a question has it under <strong>Test yourself</strong>.</li>
-          <li><strong>Cite</strong> in a deep dive copies the reference as AMA, BibTeX, RIS or the DOI.</li>
+          <li><strong>My note</strong> in a deep dive keeps a line for yourself in this browser.</li>
+          <li><strong>Cite</strong> in a deep dive copies the reference as AMA, BibTeX or the DOI, or saves an RIS file for a reference manager.</li>
         </ul>
         <p class="section-label">Reference</p>
         <ul>
-          <li>The <strong>Reference</strong> tab at the top holds the app’s calculators, emergency checklists, guided tools and condensed society references, in seven folders, with one search across them and the feed.</li>
+          <li>The <strong>Reference</strong> tab at the top holds the app’s calculators, emergency checklists, guided tools and condensed society references, in folders, with one search across them and the feed.</li>
           <li>Weights, ages, times and measurements you enter stay in the open tool and are cleared when you leave it; nothing about a patient is stored or sent.</li>
           <li>Star a tool to keep it at the top of Reference on this device.</li>
         </ul>
@@ -1451,31 +1699,59 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       </div>`;
     showSheet();
   }
+  // On a wide window the paper is a pane beside the list, not a sheet over it.
+  const wide = matchMedia('(min-width: 1100px)');
+  const docked = () => wide.matches && !inRefView();
+  let hideTimer;
+  function settleSheet() {
+    const over = !docked();
+    scrim.classList.toggle('show', over && !sheet.hidden); document.body.style.overflow = over && !sheet.hidden ? 'hidden' : '';
+    sheet.setAttribute('aria-modal', String(over)); sheet.setAttribute('role', over ? 'dialog' : 'region');
+  }
   function showSheet() {
-    sheet.hidden = false; scrim.classList.add('show'); requestAnimationFrame(() => sheet.classList.add('show'));
-    sheet.querySelector('.sheet-body').scrollTop = 0; document.body.style.overflow = 'hidden';
-    setTimeout(() => $('#sheet-close').focus(), 50);
+    clearTimeout(hideTimer);
+    sheet.hidden = false; settleSheet(); void sheet.offsetHeight; sheet.classList.add('show');
+    sheet.querySelector('.sheet-body').scrollTop = 0;
+    if (!docked()) setTimeout(() => $('#sheet-close').focus(), 50);
   }
   function closeSheet() {
+    flushNote();
+    const pane = docked();
     sheet.classList.remove('show'); scrim.classList.remove('show'); document.body.style.overflow = '';
-    setTimeout(() => { sheet.hidden = true; }, 300);
+    if (pane) sheet.hidden = true; else hideTimer = setTimeout(() => { sheet.hidden = true; }, 300);
+    document.querySelectorAll('.post.is-current').forEach((x) => x.classList.remove('is-current'));
     if (state.current && !inRefView()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     state.current = null;
   }
+  wide.addEventListener('change', settleSheet);
+  const mast = $('.masthead');
+  let dockTop = 0;
+  function placeDock() { const y = Math.round(mast.getBoundingClientRect().bottom); if (y !== dockTop) { dockTop = y; document.documentElement.style.setProperty('--dock-top', y + 'px'); } }
+  window.addEventListener('scroll', placeDock, { passive: true }); window.addEventListener('resize', placeDock);
+  if (window.ResizeObserver) new ResizeObserver(placeDock).observe(mast);
+  placeDock();
+  let noteTimer;
+  function flushNote() { clearTimeout(noteTimer); const t = $('#my-note'); if (t && state.current) setNote(state.current.id, t.value); }
+  sheetContent.addEventListener('input', (e) => { if (e.target.id === 'my-note') { clearTimeout(noteTimer); noteTimer = setTimeout(flushNote, 700); } });
+  sheetContent.addEventListener('keydown', (e) => { if (e.target.id === 'my-note' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  sheetContent.addEventListener('focusout', (e) => { if (e.target.id === 'my-note') flushNote(); });
+  window.addEventListener('pagehide', flushNote);
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !inRefView() && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); if (!wide.matches && !$('#search-row').classList.contains('open')) $('#btn-search').click(); $('#q').focus(); } });
   $('#sheet-close').addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   sheetContent.addEventListener('click', (e) => {
-    const qb = e.target.closest('[data-quiz]');
-    if (qb) { answerQuiz(qb); return; }
-    const rd = e.target.closest('[data-sheet="read"]');
-    if (rd) { const p = state.posts.find((x) => x.id === rd.dataset.id); if (p) openSheet(p); return; }
+    const rel = e.target.closest('[data-related]');
+    if (rel) { const o = state.posts.find((x) => x.id === rel.dataset.related); if (o) openSheet(o); return; }
     const b = e.target.closest('[data-sheet]'); if (!b || !state.current) return;
     if (b.dataset.sheet === 'listen') player.play([state.current]);
     if (b.dataset.sheet === 'cite') { const row = $('#cite-row'); row.hidden = !row.hidden; b.setAttribute('aria-expanded', String(!row.hidden)); }
     if (b.dataset.sheet === 'cite-ama') copyText(amaCitation(state.current), state.current.citation ? 'AMA citation copied' : 'Web citation copied');
     if (b.dataset.sheet === 'cite-bib') copyText(bibtex(state.current), 'BibTeX copied');
-    if (b.dataset.sheet === 'cite-ris') copyText(risRecord(state.current), 'RIS record copied: paste it into your reference manager');
+    if (b.dataset.sheet === 'cite-ris') {
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob([risRecord(state.current)], { type: 'application/x-research-info-systems' }));
+      a.href = url; a.download = state.current.id + '.ris'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
     if (b.dataset.sheet === 'cite-doi') copyText(postDOI(state.current), 'DOI copied');
     if (b.dataset.sheet === 'save') toggleSave(state.current, b);
     if (b.dataset.sheet === 'copy') {
@@ -1553,90 +1829,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   const longDate = (d) => LONG_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
   const SITE = 'https://periopsignal.github.io/PeriopSignal/';
 
-  // ---------- question of the day (same pick as the app: one per day, newest 40, weighted by impact) ----------
-  function feedToday() {
-    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-    catch (e) { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  }
-  function validQuiz(q) { return !!(q && q.question && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length); }
-  function seedIndex(s, n) {
-    if (typeof BigInt === 'function') {
-      const M = (BigInt(1) << BigInt(64)) - BigInt(1), HALF = BigInt(1) << BigInt(63);
-      let h = BigInt(5381);
-      for (const ch of s) h = ((h << BigInt(5)) + h + BigInt(ch.codePointAt(0))) & M;
-      if (h >= HALF) h = (M + BigInt(1)) - h;
-      return Number(h % BigInt(n));
-    }
-    let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.codePointAt(0)) >>> 0;
-    return h % n;
-  }
-  const quiz = {
-    answers: (() => { const a = LS.get('ps.quiz.answers', {}); return a && typeof a === 'object' ? a : {}; })(),
-    record(id, chosen, correct) { this.answers[id] = { chosen, correct, date: feedToday() }; LS.set('ps.quiz.answers', this.answers); },
-    get answered() { return Object.keys(this.answers).length; },
-    get correct() { return Object.values(this.answers).filter((a) => a && a.correct).length; },
-    streak() {
-      const days = new Set(Object.values(this.answers).map((a) => a && a.date));
-      const key = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-      const d = parseDate(feedToday());
-      if (!days.has(key(d))) { d.setDate(d.getDate() - 1); if (!days.has(key(d))) return 0; }
-      let n = 0; while (days.has(key(d))) { n++; d.setDate(d.getDate() - 1); }
-      return n;
-    },
-    today(posts) {
-      const today = feedToday(), saved = LS.get('ps.quiz.today', null);
-      if (saved && saved.date === today) { const p = posts.find((x) => x.id === saved.id && validQuiz(x.quiz)); if (p) return p; }
-      const withQuiz = posts.filter((p) => validQuiz(p.quiz));
-      if (!withQuiz.length) return null;
-      let pool = withQuiz.filter((p) => !this.answers[p.id]);
-      if (!pool.length) pool = withQuiz;
-      const recent = pool.slice().sort((a, b) => (a.addedAt === b.addedAt ? (a.id < b.id ? 1 : a.id > b.id ? -1 : 0) : (a.addedAt < b.addedAt ? 1 : -1))).slice(0, 40);
-      const weighted = [];
-      for (const p of recent) for (let i = 0; i < Math.max(1, p.impact); i++) weighted.push(p);
-      const pick = weighted[seedIndex(today, weighted.length)];
-      LS.set('ps.quiz.today', { date: today, id: pick.id });
-      return pick;
-    },
-  };
-  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
-  function quizHTML(p, opts) {
-    const q = p.quiz, a = quiz.answers[p.id], link = !!(opts && opts.postLink);
-    let h = `<div class="quiz" data-quiz-post="${esc(p.id)}" data-link="${link ? '1' : ''}"><p class="quiz-q">${esc(q.question)}</p><div class="quiz-opts">`;
-    q.options.forEach((o, i) => {
-      const cls = a ? (i === q.answer ? ' right' : (i === a.chosen ? ' wrong' : '')) : '';
-      const mark = a && i === q.answer ? icon.check : (a && i === a.chosen ? icon.x : '');
-      h += `<button class="quiz-opt${cls}" data-quiz="${i}"${a ? ' disabled' : ''}><span class="ql">${LETTERS[i]}</span><span class="qx">${esc(o)}</span>${mark ? `<span class="qm">${mark}</span>` : ''}</button>`;
-    });
-    h += '</div>';
-    if (a) {
-      const right = a.chosen === q.answer;
-      h += `<div class="quiz-ex"><strong style="color:${right ? 'var(--new)' : 'var(--accent)'}">${right ? 'Correct' : 'Not quite: the answer is ' + LETTERS[q.answer]}</strong><p>${esc(q.explanation)}</p>${link ? `<button class="btn primary" data-sheet="read" data-id="${esc(p.id)}">${icon.read} Read the post</button>` : ''}</div>`;
-    }
-    return h + '</div>';
-  }
-  const statsHTML = () => `<div class="quiz-stats" id="quiz-stats"><div><b>${quiz.streak()}</b><span>day streak</span></div><div><b>${quiz.correct}/${quiz.answered}</b><span>correct</span></div></div>`;
-  function answerQuiz(btn) {
-    const box = btn.closest('.quiz'); if (!box) return;
-    const p = state.posts.find((x) => x.id === box.dataset.quizPost);
-    if (!p || quiz.answers[p.id] || !validQuiz(p.quiz)) return;
-    const i = Number(btn.dataset.quiz);
-    quiz.record(p.id, i, i === p.quiz.answer);
-    box.outerHTML = quizHTML(p, { postLink: box.dataset.link === '1' });
-    const st = $('#quiz-stats'); if (st) st.outerHTML = statsHTML();
-    renderToday();
-  }
-  function openQuestion(p) {
-    state.current = null;
-    $('#sheet-kicker').textContent = 'Question of the day';
-    sheetContent.innerHTML = `<h2 id="sheet-title">Question of the Day</h2>
-      <div class="quiz-from"><div class="avatar" ${topicStyle(p.topics[0] || 'general')} aria-hidden="true">${esc(p.jshort)}</div><p>From ${esc(p.journal)} · ${esc(fmtDate(p.date, true))}<span>${esc(p.headline)}</span></p></div>
-      ${quizHTML(p, { postLink: true })}
-      ${statsHTML()}
-      <p class="note">One question each morning, written from that post’s own text. Your answers and streak are kept in this browser.</p>`;
-    showSheet();
-  }
-
-  // ---------- the strip above the feed: what is new, Listen, and the question of the day ----------
+  // ---------- the strip above the feed: what is new, and Listen ----------
   function listenList() {
     if (state.newIds.size) return state.posts.filter((p) => state.newIds.has(p.id));
     const newest = state.posts.reduce((a, p) => (p.addedAt > a ? p.addedAt : a), '0000');
@@ -1647,23 +1840,15 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     return Math.max(1, Math.round(secs / 60));
   }
   function renderToday() {
-    const el = $('#qotd'); if (!el) return;
+    const el = $('#today'); if (!el) return;
     if (!state.posts.length) { el.hidden = true; return; }
     const lp = listenList(), n = state.newIds.size;
     let h = `<div class="today-row"><span class="tdot${n ? ' on' : ''}"></span><span class="tline">${n ? n + ' new since your last visit' : 'Latest edition · ' + esc(fmtDate(lp[0] ? lp[0].addedAt : state.posts[0].addedAt, true))}</span>${lp.length ? `<button class="pill-btn listen" id="btn-listen">${icon.play} Listen · ${minutes(lp)} min</button>` : ''}</div>`;
-    const p = quiz.today(state.posts);
-    if (p) {
-      const a = quiz.answers[p.id];
-      const qc = !a ? 'var(--accent-2)' : (a.correct ? 'var(--new)' : 'var(--accent)');
-      h += `<button class="qotd" id="qotd-open" data-id="${esc(p.id)}" style="--qc:${qc}"><span class="qi">${!a ? icon.question : (a.correct ? icon.check : icon.x)}</span><span class="qt"><span class="qe">${a ? (a.correct ? 'Correct' : 'Missed') + ' · see the explanation' : 'Question of the day · ' + esc(p.jshort)}</span><span class="qq">${esc(p.quiz.question)}</span></span>${icon.chev}</button>`;
-    }
     el.innerHTML = h;
     el.hidden = false;
   }
-  $('#qotd').addEventListener('click', (e) => {
+  $('#today').addEventListener('click', (e) => {
     if (e.target.closest('#btn-listen')) { player.play(listenList()); return; }
-    const q = e.target.closest('#qotd-open');
-    if (q) { const p = state.posts.find((x) => x.id === q.dataset.id); if (p) openQuestion(p); }
   });
 
   // ---------- citations (same formats as the app) ----------
@@ -1850,11 +2035,26 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   })();
 
   // ---------- shared with the reference tab (src/reference-ui.js) ----------
-  const postWatchers = [];
+  const postWatchers = [], favoriteWatchers = [];
+  const same = (list, set) => list.length === set.size && list.every((x) => set.has(x));
+  const redraw = () => { feed.querySelectorAll('.post').forEach((el) => redrawCard(el.dataset.id)); if (state.savedOnly) applyFilters(); };
   window.PSFeed = {
     esc, LS, toast, copyText, fmtDate, md, topicStyle,
     posts: () => state.posts,
     openPost: (p) => openSheet(p),
+    openPanel(kicker, html) { flushNote(); state.current = null; $('#sheet-kicker').textContent = kicker; sheetContent.innerHTML = html; showSheet(); },
+    closeSheet, reportURL, onChange: (cb) => changeWatchers.push(cb), changed,
+    savedIds: () => [...state.saved], readIds: () => [...state.read],
+    setSaved(ids) { if (same(ids, state.saved)) return; state.saved = new Set(ids); LS.set('ps.saved', ids); redraw(); },
+    setRead(ids) { if (same(ids, state.read)) return; state.read = new Set(ids); LS.set('ps.read', ids); redraw(); },
+    setNotes(n) {
+      const t = $('#my-note'), typing = t && document.activeElement === t;
+      if (JSON.stringify(n) === JSON.stringify(state.notes)) return;
+      state.notes = n; LS.set('ps.paperNotes', n); redraw();
+      if (t && !typing && state.current) t.value = n[state.current.id] || '';
+    },
+    setFavorites(ids) { if (JSON.stringify(ids) === JSON.stringify(LS.get('ps.ref.favorites', []))) return; LS.set('ps.ref.favorites', ids); favoriteWatchers.forEach((cb) => cb(ids)); },
+    onFavorites: (cb) => favoriteWatchers.push(cb),
     onPosts(cb) { postWatchers.push(cb); if (state.posts.length) cb(state.posts); },
   };
 
@@ -1935,6 +2135,25 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     const v = parseFloat(t);
     return Number.isFinite(v) ? v : null;
   };
+
+  /** A number to a fixed count of decimals as the app prints it (String(format:)): an exact tie goes to the even digit, where
+      toFixed goes up (1.125 → "1.12"). */
+  R.fixed = function (v, places) {
+    const full = Math.abs(v).toFixed(60), cut = full.indexOf('.') + 1 + places;
+    if (!/^50*$/.test(full.slice(cut))) return v.toFixed(places);
+    const down = full.slice(0, cut).replace(/\.$/, ''), even = Number(down[down.length - 1]) % 2 === 0;
+    return (v < 0 ? '-' : '') + (even ? down : (Number(down) + Math.pow(10, -places)).toFixed(places));
+  };
+  /** "3 × vial" for a weight dose drawn from vials (QuickRefView.vials), or null: no weight, no vial size, or a count too large to show. */
+  R.vialText = function (d, weight) {
+    if (weight === null || weight === undefined || !(d.vialSize > 0)) return null;
+    let mg = d.perKg * weight;
+    if (d.max !== undefined && d.max !== null) mg = Math.min(mg, d.max);
+    const count = Math.ceil(mg / d.vialSize);
+    return R.shows(count) ? count + ' × ' + (d.vialName || 'vial') : null;
+  };
+  /** Whether a reference.json section may be shown: it is there and carries its "reviewed" date (DraftGate). */
+  R.sectionReady = (bundle, name) => { const s = bundle && bundle[name]; return !!(s && typeof s.reviewed === 'string' && s.reviewed); };
 
   // ---------- Title Case (TitleCase.swift) ----------
   const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'if', 'in', 'into', 'nor', 'of', 'off', 'on', 'or', 'per', 'than', 'the', 'to', 'up', 'vs', 'vs.', 'via', 'with']);
@@ -2099,9 +2318,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       readout: 'Incidence of PONV within 24 h in Apfel’s 1999 cohorts (inhalational anesthesia, no prophylaxis). Rescue uses a class not already given; a same-class repeat within 6 h adds nothing.',
       source: src('A simplified risk score for predicting postoperative nausea and vomiting', 'Apfel CC, et al. Anesthesiology. 1999;91:693–700.', 'https://doi.org/10.1097/00000542-199909000-00022', '10.1097/00000542-199909000-00022'),
       rateSource: src('Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting: Executive Summary', 'Gan TJ, Jin Z, Ayad S, et al. Anesth Analg. 2025; published online ahead of print.', 'https://doi.org/10.1213/ANE.0000000000007816', '10.1213/ANE.0000000000007816'),
-      notes: ['See the PONV quick reference for agents, doses and timing.', 'The Fifth consensus (2025) supersedes the 2020 Fourth: it counts 0 factors as low, 1–2 as medium and ≥ 3 as high risk, adds IV aprepitant and IV amisulpride, and no longer recommends metoclopramide for prophylaxis.'],
+      notes: ['See the PONV tool for agents, doses and timing.', 'The Fifth consensus (2025) supersedes the 2020 Fourth: it counts 0 factors as low, 1–2 as medium and ≥ 3 as high risk, adds IV aprepitant and IV amisulpride, and no longer recommends metoclopramide for prophylaxis.'],
       keywords: ['ponv', 'nausea', 'vomiting', 'antiemetic', 'prophylaxis'],
-      next: { label: 'Prophylaxis plan', quickref: 'ponv-consensus' },
+      next: { label: 'Prophylaxis plan', tool: 'ponv' },
     },
   ];
   R.score = (id) => R.scores.find((s) => s.id === id) || null;
@@ -2462,6 +2681,11 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         inv('ratio', 'Velocity ratio', '', 0.5, 0.25, { hint: 'LVOT ÷ aortic velocity; severe < 0.25' }),
         ctx('svi', 'Stroke volume index', 'mL/m²', 'Low flow < 35'),
         ctx('lvef', 'LVEF', '%', 'Decides the low-flow, low-gradient pathway'),
+        // Optional inputs the empty fields above are calculated from (never graded on their own).
+        ctx('lvotd', 'LVOT diameter', 'cm', 'With the LVOT VTI: stroke volume and valve area'),
+        ctx('lvotv', 'LVOT velocity', 'm/s', 'With the peak velocity: velocity ratio'),
+        ctx('lvotvti', 'LVOT VTI', 'cm', 'Stroke volume, valve area and, with the aortic VTI, the ratio'),
+        ctx('avvti', 'Aortic VTI', 'cm', 'Continuity equation; with the LVOT VTI, the ratio'),
       ];
       case 'ar': return [
         num('vc', 'Vena contracta width', 'cm', 0.3, 0.61, { specific: true, hint: 'Mild < 0.3 · moderate 0.3–0.6 · severe > 0.6' }),
@@ -2527,12 +2751,66 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   const reading = (overall, headline, explanation, lines, cautions) => ({ overall, headline, explanation, lines, cautions });
   const isEmptyInput = (i) => Object.keys(i.numbers).length === 0 && i.signs.size === 0;
 
+  // ---- calculated values of aortic stenosis (ValveGrading.calculate) ----
+  /** The optional inputs of aortic stenosis the other fields are calculated from. */
+  R.valveCalcInputs = ['lvotd', 'lvotv', 'lvotvti', 'avvti'];
+  /** An LVOT diameter is entered in cm; a value outside this range (one typed in mm, say) is not used, and the tool says so.
+      An entry guard against a unit slip, not a reference range. */
+  R.LVOT_RANGE = [0.3, 5.0];
+  R.LVOT_NOTE = 'LVOT diameter is read in cm; a value outside 0.3 to 5 cm was not used to calculate the area, stroke volume or indexed area.';
+  /** The value as the field shows it (R.fmt's rounding), so the grade is the grade of what is on the screen. */
+  R.valveShown = (v) => v < 1 ? rnd(v * 100) / 100 : v < 10 ? rnd(v * 10) / 10 : rnd(v);
+  /** The empty fields that can be calculated from the others: { values: { id: { value, text, caption, fromPatient } }, notes }.
+      typed = { id: number }; occupied = ids of fields holding text that is not a number yet; context = { bsa, lvef }.
+      Aortic stenosis only. The mean gradient is never derived from the peak velocity. */
+  R.valveCalculate = function (lesion, typed, occupied, context) {
+    const out = { values: {}, notes: [] };
+    if (lesion !== 'as') return out;
+    const c = context || {}, busy = occupied || [];
+    const empty = (id) => typed[id] === undefined && !busy.includes(id);
+    const positive = (id) => { const v = typed[id]; return v !== undefined && v > 0 && Number.isFinite(v) ? v : null; };
+    const put = (id, raw, how) => {
+      const v = R.valveShown(raw);
+      if (!Number.isFinite(raw) || !(v > 0)) return;
+      out.values[id] = { value: v, text: R.fmt(v), caption: 'calculated · ' + how, fromPatient: false };
+    };
+    const vmax = positive('vmax'), lvotv = positive('lvotv'), lvotvti = positive('lvotvti'), avvti = positive('avvti');
+    let d = positive('lvotd');
+    if (d !== null && (d < R.LVOT_RANGE[0] || d > R.LVOT_RANGE[1])) { out.notes.push(R.LVOT_NOTE); d = null; }
+    const area = d === null ? null : Math.PI * (d / 2) * (d / 2);
+    const bsa = c.bsa > 0 ? c.bsa : null;
+    if (empty('ratio')) {
+      if (lvotv !== null && vmax !== null) put('ratio', lvotv / vmax, 'LVOT velocity ÷ peak velocity');
+      else if (lvotvti !== null && avvti !== null) put('ratio', lvotvti / avvti, 'LVOT VTI ÷ aortic VTI');
+    }
+    if (empty('ava') && area !== null && lvotvti !== null && avvti !== null) put('ava', area * lvotvti / avvti, 'continuity equation');
+    // The valve area the indexed area divides: typed, else the one just calculated.
+    const typedAva = positive('ava'), ava = typedAva !== null ? typedAva : out.values.ava ? out.values.ava.value : null;
+    if (empty('avai') && ava !== null && bsa !== null) put('avai', ava / bsa, 'valve area ÷ BSA');
+    if (empty('svi') && area !== null && lvotvti !== null && bsa !== null) put('svi', area * lvotvti / bsa, 'stroke volume ÷ BSA');
+    if (empty('lvef') && c.lvef > 0 && Number.isFinite(c.lvef)) out.values.lvef = { value: c.lvef, text: String(rnd(c.lvef * 100) / 100), caption: "from My Patient's echo", fromPatient: true };
+    return out;
+  };
+  /** The typed input with the calculated values added for the fields left empty: what the reading grades. Typed values are never replaced. */
+  R.valveGraded = function (input, calc) {
+    const i = { numbers: Object.assign({}, input.numbers), signs: input.signs, calculated: new Set(), fromPatient: new Set() };
+    for (const [id, v] of Object.entries(calc.values)) {
+      if (i.numbers[id] !== undefined) continue;
+      i.numbers[id] = v.value;
+      (v.fromPatient ? i.fromPatient : i.calculated).add(id);
+    }
+    return i;
+  };
+
   function readAS(i) {
     const lines = [], cautions = [];
     for (const p of R.valveParams('as')) {
       const v = i.numbers[p.id]; if (v === undefined) continue;
-      if (p.kind === 'context') lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit), grade: null });
-      else { const g = R.valveGrade(p, v); if (g) lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + ' · ' + GRADE[g].toLowerCase(), grade: g }); }
+      // The LVOT and VTI inputs are what the calculated values come from; they are not readings of their own.
+      if (R.valveCalcInputs.includes(p.id)) continue;
+      const how = i.calculated && i.calculated.has(p.id) ? ' · calculated' : i.fromPatient && i.fromPatient.has(p.id) ? ' · from My Patient' : '';
+      if (p.kind === 'context') lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + how, grade: null });
+      else { const g = R.valveGrade(p, v); if (g) lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + ' · ' + GRADE[g].toLowerCase() + how, grade: g }); }
     }
     const n = i.numbers, vmax = n.vmax, mg = n.mg, ava = n.ava, avai = n.avai, svi = n.svi, lvef = n.lvef;
     const has = (x) => x !== undefined;
@@ -3395,14 +3673,15 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       const e = R.acls.spec(a, s.patient);
       if (!e) return null;
       if (e.perKgSeq) {
-        const seq = e.perKgSeq, later = n >= seq.length, per = later ? e.thenPerKg : seq[n], kg = R.acls.kg(s);
+        const seq = e.perKgSeq, later = n >= seq.length, per = later ? (e.thenPerKg ?? seq[seq.length - 1]) : seq[n], kg = R.acls.kg(s);
         const upTo = later && e.maxPerKg ? ` (up to ${R.acls.num(e.maxPerKg)} J/kg${e.capText ? ' ' + e.capText : ''})` : '';
         const atLeast = later && e.thenAtLeast ? '≥ ' : '';
         if (!kg) return { text: `${atLeast}${R.acls.num(per)} J/kg${upTo}`, joules: null, needsWeight: true };
         // maxJ: the adult ceiling ("or the adult dose, whichever is lower"), so a large child never reads above it
-        const cap = e.maxJ || null, raw = Math.round(per * kg);
+        const cap = e.maxJ || null, raw = R.acls.whole(per * kg);
+        if (raw === null) return { text: R.CHECK_WEIGHT, joules: null, needsWeight: true };
         if (cap && raw > cap) return { text: `${cap} J, the adult dose (${R.acls.num(per)} J/kg would be ${raw} J)`, joules: cap, capped: true };
-        let up = later && e.maxPerKg ? Math.round(e.maxPerKg * kg) : null;
+        let up = later && e.maxPerKg ? R.acls.whole(e.maxPerKg * kg) : null;
         const upCapped = cap && up !== null && up > cap;
         if (upCapped) up = cap;
         return { text: `${atLeast}${raw} J (${R.acls.num(per)} J/kg)${up !== null ? `, up to ${up} J${upCapped ? ' (the adult dose)' : ''}` : ''}`, joules: raw };
@@ -3415,6 +3694,8 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       return rnd(v * p) / p;
     },
     num(v) { return String(v); },
+    /** A whole number for display, or null for a value no line can show (an implausible weight). */
+    whole(v) { return R.shows(v) ? rnd(v) : null; },
     /** Seconds since the start of the current CPR cycle (the last cycle-resetting entry, else the start). */
     cycle(s, data, t) {
       let from = 0;
@@ -3739,6 +4020,361 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       }
       return { items, top };
     },
+  };
+
+  // ---------- mechanical support and TEE companion (IntraopToolsData.swift; reference.json "mcs", "tee") ----------
+  /** "Hahn 2013" from "Hahn 2013, ASE/SCA …" (CaseTimerEngine.shortLabel). */
+  R.shortLabel = (s) => String(s).split(',')[0].replace(/ \([^)]*$/, '');
+  /** The tint of a tag that says how firm a number is (EvidenceTag). */
+  R.tagTone = function (text) {
+    const t = String(text).toLowerCase();
+    if (t.includes('verify')) return 'verify';
+    if (t.startsWith('g?')) return 'cited';
+    if (t.startsWith('g') || t.startsWith('rct')) return 'checked';
+    return 'plain';
+  };
+  R.sourcesFor = (section, ids) => (ids || []).map((id) => section.sources.find((s) => s.id === id)).filter(Boolean);
+  R.mcs = {
+    /** The cautions shown in view under the device chips: not blank, in the order written. */
+    cautionLines: (d) => (d.cautions || []).map((c) => c.trim()).filter(Boolean),
+    footerHasContent: (d) => !!(d.legend || '').trim() || (d.sources || []).length > 0,
+    /** Kept in the footer as well only when the footer would otherwise be empty. */
+    footerCautions: (d) => R.mcs.footerHasContent(d) ? [] : R.mcs.cautionLines(d),
+  };
+  R.tee = {
+    surgery: (d, id) => d.surgeries.find((s) => s.id === id) || null,
+    /** The checklist of a surgery at a phase ("pre", "post"): the shared items, then the surgery's own. */
+    items(d, id, phase) {
+      const all = R.tee.surgery(d, 'all'), own = id === 'all' ? null : R.tee.surgery(d, id);
+      return (all ? all[phase] || [] : []).concat(own ? own[phase] || [] : []);
+    },
+  };
+
+  // ---------- surgical antibiotic prophylaxis (SurgicalProphylaxis.swift; reference.json "prophylaxis") ----------
+  // The agents and the sentences are the guideline's, from the data; the doses are the ones in "caseTimers" (adults only).
+  const ctFmt = (v) => v === rnd(v) ? String(v) : R.fixed(v, 1);
+  const grouped = (v) => rnd(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  R.proph = {
+    TITLES: { recommended: 'Recommended', allergy: 'Alternative for β-lactam allergy', outside: "Not in the guideline's table", question: 'Check the allergy first', mrsa: 'Known MRSA colonization' },
+    ALLERGY_BODY: 'Penicillin is on the allergy list. The guideline allows a cephalosporin unless the reaction was IgE-mediated (anaphylaxis, urticaria, bronchospasm) or exfoliative (Stevens-Johnson syndrome, toxic epidermal necrolysis). Choose No or Yes above.',
+    ALLERGY_HINT: 'Penicillin allergy only? A cephalosporin may still be allowed.',
+    MRSA_DOSE: 'Single preoperative dose',
+    MRSA_LISTED: 'Vancomycin is among the choices above.',
+    TABLE_LEAD: "As the guideline's table writes it:",
+    CHILD_LINE: 'Adult doses only: no dose is shown for a patient under 18.',
+    NO_REDOSE: 'No routine redose',
+    notesLink: (n) => n === 1 ? '1 guideline note' : n + ' guideline notes',
+    /** There is something to choose. */
+    usable: (d) => !!d && (d.groups || []).some((g) => (g.procedures || []).length > 0),
+    chip: (g) => g.short || g.name,
+
+    // ---- the inputs: { group, procedure, variant, betaLactamAllergy, allergyUnanswered, mrsa } ----
+    input: (o) => Object.assign({ group: null, procedure: null, variant: null, betaLactamAllergy: false, allergyUnanswered: false, mrsa: false }, o || {}),
+    group: (i, d) => (d.groups || []).find((g) => g.id === i.group) || null,
+    procedure(i, d) { const g = R.proph.group(i, d); return g && i.procedure ? g.procedures.find((p) => p.id === i.procedure) || null : null; },
+    /** A group chosen: its only procedure at once, else none yet. The same group again changes nothing. */
+    chooseGroup(i, id, d) {
+      const g = (d.groups || []).find((x) => x.id === id);
+      if (!g || i.group === id) return;
+      i.group = id; i.variant = null;
+      i.procedure = g.procedures.length === 1 ? g.procedures[0].id : null;
+    },
+    /** A procedure of the chosen group. A different one forgets the answer to the old one's question. */
+    chooseProcedure(i, id, d) {
+      const g = R.proph.group(i, d);
+      if (!g || !g.procedures.some((p) => p.id === id)) return;
+      if (i.procedure !== id) i.variant = null;
+      i.procedure = id;
+    },
+    chooseVariant(i, id, d) { const p = R.proph.procedure(i, d); if (p && p.variants.some((v) => v.id === id)) i.variant = id; },
+    setAllergy(i, yes) { i.betaLactamAllergy = yes; i.allergyUnanswered = false; },
+    /** "Cardiac · Coronary artery bypass (CABG)"; a procedure that is its group's name is said once. */
+    summary(i, d) {
+      const g = R.proph.group(i, d), p = R.proph.procedure(i, d);
+      if (!g || !p) return null;
+      return R.proph.chip(g) === p.name ? p.name : R.proph.chip(g) + ' · ' + p.name;
+    },
+
+    // ---- the dose (CaseTimerEngine.antibioticDose); record = { weightKg, ibw, ageYears } ----
+    /** Above 120% of ideal body weight, IBW + 0.4 × (actual − IBW); otherwise the actual weight. null without an ideal body weight. */
+    dosingWeight(actual, ibw) {
+      if (!(ibw > 0) || !(actual > 0)) return null;
+      return actual > 1.2 * ibw ? { kg: ibw + 0.4 * (actual - ibw), adjusted: true } : { kg: actual, adjusted: false };
+    },
+    dose(def, r) {
+      const w = r.weightKg > 0 ? r.weightKg : null, has = (x) => x !== undefined && x !== null;
+      if (has(def.doseG)) {
+        if (w === null) return { text: def.dose, needs: null };
+        if (has(def.heavyKg) && has(def.heavyDoseG) && w >= def.heavyKg) return { text: ctFmt(def.heavyDoseG) + ' g', needs: null };
+        return { text: ctFmt(def.doseG) + ' g', needs: null };
+      }
+      if (has(def.mgPerKg)) {
+        if (w === null) return { text: def.dose, needs: 'Weight needed' };
+        let kg = w, how = ctFmt(def.mgPerKg) + ' mg/kg';
+        if (def.dosingWeight === true) {
+          const dw = R.proph.dosingWeight(w, r.ibw);
+          if (!dw) return { text: def.dose, needs: 'Height and sex needed for the dosing weight' };
+          kg = dw.kg;
+          how += dw.adjusted ? ' × dosing weight ' + ctFmt(rnd(dw.kg)) + ' kg' : ' × ' + ctFmt(rnd(w)) + ' kg';
+        } else how += ' × ' + ctFmt(rnd(w)) + ' kg';
+        return { text: grouped(rnd(def.mgPerKg * kg / 10) * 10) + ' mg (' + how + ')', needs: null };
+      }
+      return { text: def.dose, needs: null };
+    },
+    redoseText: (h) => h > 0 ? 'Redose every ' + h + ' h' : R.proph.NO_REDOSE,
+    isChild: (r) => (r.ageYears ?? 18) < 18,
+    /** The record the doses are worked out for: a weight outside caseTimers.weightFlag works out no number, and `line` says why. */
+    dosingRecord(r, timers) {
+      const w = r.weightKg, lim = timers.weightFlag;
+      if (!(w > 0) || !lim || lim.length !== 2 || (w >= lim[0] && w <= lim[1])) return { record: r, line: null };
+      const shown = w < 100000 ? grouped(w) + ' kg' : 'This weight';
+      return {
+        record: Object.assign({}, r, { weightKg: null }),
+        line: shown + ' is outside ' + ctFmt(lim[0]) + '–' + ctFmt(lim[1]) + ' kg: check the weight. Doses are shown as written, not worked out for this weight.',
+      };
+    },
+    /** One agent's line: the dose and redose of a "caseTimers" antibiotic, or the name and "Dose not in this app". */
+    line(agent, caption, r, data, timers, child) {
+      const def = (timers.antibiotics || []).find((a) => a.id === agent);
+      if (def) {
+        const d = child ? null : R.proph.dose(def, r);
+        return { agent, name: def.name, caption, dose: d ? d.text : null, needs: d ? d.needs : null, redose: child ? null : R.proph.redoseText(def.redoseHours), note: def.note || null, noDose: null };
+      }
+      const named = (data.agents || []).find((a) => a.id === agent);
+      const name = named ? named.name : agent.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+      return { agent, name, caption, dose: null, needs: null, redose: null, note: null, noDose: data.info.noDose };
+    },
+    /** A result with every optional field filled in, so two results compare by what they say. */
+    resultKey: (r) => !r ? null : JSON.stringify([r.text || '', R.proph.kind(r), (r.regimens || []).map((g) => (g.slots || []).map((s) => [s.any || [], !!s.optional, s.why ?? null])), !!r.star, r.notes || [], r.display ?? null, r.flag ?? null]),
+    kind: (r) => r.kind === 'regimens' || r.kind === 'none' ? r.kind : 'text',
+    /** The answer to the allergy question would change the result: one of the two has agents and they are not the same. */
+    allergyChangesResult(v) {
+      const no = v.recommended, yes = v.allergy;
+      if (!(no && R.proph.kind(no) === 'regimens') && !(yes && R.proph.kind(yes) === 'regimens')) return false;
+      return R.proph.resultKey(no) !== R.proph.resultKey(yes);
+    },
+    /** The words that lead a slot; null for none. "or" is only ever said between whole options. */
+    joinerWord(optional, choices, first) {
+      const many = choices > 1;
+      if (optional) return many ? 'with or without one of' : 'with or without';
+      if (first) return many ? 'one of' : null;
+      return many ? 'plus one of' : 'plus';
+    },
+    isSingle: (g) => g.slots.length === 1 && g.slots[0].lines.length === 1 && !g.slots[0].optional,
+    allLines: (a) => a.regimens.flatMap((g) => g.slots.flatMap((s) => s.lines)).concat(a.mrsa ? [a.mrsa] : []),
+
+    /** Everything the page shows for these inputs. */
+    answer(input, record, data, timers) {
+      const T = R.proph.TITLES, info = [];
+      const blank = (o) => Object.assign({ state: 'noProcedure', title: '', evidence: null, question: null, body: '', regimens: [], flag: null, notes: [], mrsaTitle: null, mrsaNote: null, mrsa: null, timing: null, childLine: null, weightLine: null, info: [], alternative: false, allergyHint: null }, o || {});
+      const add = (s) => { const t = String(s || '').trim(); if (t && !info.includes(t)) info.push(t); };
+      const g = R.proph.group(input, data), p = R.proph.procedure(input, data);
+      if (!g || !p) return blank();
+      const v = p.variants.length === 1 ? p.variants[0] : p.variants.find((x) => x.id === input.variant);
+      if (!v) return blank({ state: 'question', question: p.question || null });
+      if (v.outside !== undefined && v.outside !== null) return blank({ state: 'outside', title: T.outside, body: v.outside, info: g.note ? [g.note] : [] });
+      if (input.allergyUnanswered && R.proph.allergyChangesResult(v)) return blank({ state: 'allergyQuestion', title: T.question, body: R.proph.ALLERGY_BODY });
+      const res = input.betaLactamAllergy ? v.allergy : v.recommended;
+      if (!res) return blank();
+
+      const a = blank({ alternative: input.betaLactamAllergy, title: input.betaLactamAllergy ? T.allergy : T.recommended, evidence: v.evidence ? 'Evidence ' + v.evidence : null });
+      // The flag is the card's caution line; the other notes go first behind the ⓘ, and the card says how many.
+      a.flag = (res.flag || '').trim() || null;
+      for (const n of res.notes || []) if (n.trim() !== a.flag) add(n);
+      a.notes = info.slice();
+      const child = R.proph.isChild(record), dosing = R.proph.dosingRecord(record, timers), dr = dosing.record;
+      add(data.info.evidence);
+      add(R.proph.TABLE_LEAD + ' ' + (res.text || ''));
+      const kind = R.proph.kind(res);
+      a.state = kind;
+      if (kind === 'none') a.body = data.info.none;
+      else if (kind === 'text') a.body = res.display || res.text || '';
+      else {
+        if (input.betaLactamAllergy) a.allergyHint = R.proph.ALLERGY_HINT;
+        const used = [];
+        a.regimens = (res.regimens || []).map((reg) => ({
+          slots: (reg.slots || []).map((slot) => ({
+            optional: !!slot.optional, why: slot.why || null,
+            lines: (slot.any || []).flatMap((token) => {
+              if (!token.startsWith('class:')) return [R.proph.line(token, null, dr, data, timers, child)];
+              const c = data.classes.find((x) => x.id === token.slice(6));
+              if (!c) return [];
+              if (!used.includes(c)) used.push(c);
+              return c.agents.map((x) => R.proph.line(x, c.name, dr, data, timers, child));
+            }),
+          })),
+        }));
+        if (res.star) data.info.star.forEach(add);
+        if (used.length) { add(data.info.classes); used.forEach((c) => add(c.note)); }
+        const ids = new Set(R.proph.allLines(a).map((l) => l.agent));
+        const fq = data.classes.find((c) => c.id === 'fluoroquinolone');
+        if (fq && fq.agents.some((x) => ids.has(x))) data.info.fluoroquinolone.forEach(add);
+        if (ids.has('ampicillin-sulbactam')) data.info.ampicillinSulbactam.forEach(add);
+        if (input.mrsa) {
+          a.mrsaTitle = T.mrsa;
+          // Vancomycin already among the choices is named once; the guideline's sentence says which choice it means.
+          if (ids.has(data.mrsaAgent)) a.mrsaNote = data.info.mrsa ? R.proph.MRSA_LISTED + ' ' + data.info.mrsa : R.proph.MRSA_LISTED;
+          else {
+            a.mrsa = R.proph.line(data.mrsaAgent, null, dr, data, timers, child);
+            if (a.mrsa.dose !== null || a.mrsa.noDose === null) a.mrsa.redose = child ? null : R.proph.MRSA_DOSE;
+          }
+        }
+        a.timing = data.info.timing || null;
+        if (child) a.childLine = R.proph.CHILD_LINE; else a.weightLine = dosing.line;
+        // A weight was given: "Weight needed" beside it would contradict the field.
+        if (dosing.line) for (const l of R.proph.allLines(a)) if (l.needs !== null) l.needs = R.CHECK_WEIGHT;
+      }
+      add(g.note);
+      a.info = info;
+      return a;
+    },
+  };
+
+  // ---------- massive transfusion tally (MtpCalc.swift; reference.json "mtp") ----------
+  // Each tap is an entry with its time (ms since the epoch); the ratio, the calcium and lab prompts and the fibrinogen estimate
+  // are read back from the entries, so removing a mistaken tap corrects them all. A tally tap is not a verified dose.
+  const MTP_NUMBERS = ['ica', 'fibrinogen', 'fibtem', 'tegFF', 'extemCa5', 'extemLi30', 'rtegMa', 'rtegLy30', 'potassium', 'inr'];
+  let mtpSerial = 0;
+  R.mtp = {
+    NUMBERS: MTP_NUMBERS,
+    state(started, data) {
+      const s = { started, entries: [], plateletUnits: data.plateletUnits.default, cryoPool: data.cryoPool.default, txaContext: 'trauma', injury: null, icaTime: null, vha: 'rotem' };
+      for (const k of MTP_NUMBERS) s[k] = null;
+      return s;
+    },
+    /** A stored tally read back: a missing or unreadable field falls to its default, never the whole tally. null for no tally. */
+    decode(raw, now) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const n = (v, d) => typeof v === 'number' && Number.isFinite(v) ? v : d, t = (v, d) => typeof v === 'string' ? v : d;
+      const s = { started: n(raw.started, now), entries: [], plateletUnits: n(raw.plateletUnits, 6), cryoPool: n(raw.cryoPool, 5), txaContext: t(raw.txaContext, 'trauma'), injury: n(raw.injury, null), icaTime: n(raw.icaTime, null), vha: t(raw.vha, 'rotem') };
+      for (const k of MTP_NUMBERS) s[k] = n(raw[k], null);
+      for (const e of Array.isArray(raw.entries) ? raw.entries : []) {
+        if (e && typeof e.product === 'string' && n(e.time, null) !== null) s.entries.push({ id: R.mtp.entryId(), time: e.time, product: e.product, qty: n(e.qty, 1), detail: t(e.detail, null) });
+      }
+      s.entries.sort((a, b) => a.time - b.time);
+      return s;
+    },
+    entryId: () => 'm' + (++mtpSerial),
+    add(s, product, qty, detail, t) {
+      const e = { id: R.mtp.entryId(), time: t, product, qty: qty ?? 1, detail: detail ?? null };
+      s.entries.push(e);
+      s.entries.sort((a, b) => a.time - b.time);
+      return e;
+    },
+    remove(s, id) { s.entries = s.entries.filter((e) => e.id !== id); },
+    sum: (list) => list.reduce((t, e) => t + e.qty, 0),
+    total: (s, product) => R.mtp.sum(s.entries.filter((e) => e.product === product)),
+    /** Citrated units given after `since` (all of them when null): not cell saver or factor concentrates. */
+    citrated(s, d, since) {
+      const ids = d.products.filter((p) => p.citrated).map((p) => p.id);
+      return R.mtp.sum(s.entries.filter((e) => ids.includes(e.product) && (since === null || since === undefined || e.time > since)));
+    },
+    last(s, product) { for (let i = s.entries.length - 1; i >= 0; i--) if (s.entries[i].product === product) return s.entries[i]; return null; },
+    /** RBC : plasma : platelets, normalized to RBC; text null before any RBC. Whole blood counts as its `ratioAs` parts. */
+    ratio(s, d) {
+      let rbc = R.mtp.total(s, 'prbc'), plasma = R.mtp.total(s, 'plasma');
+      const plateletUnits = R.mtp.total(s, 'platelets') * s.plateletUnits;
+      for (const p of d.products) {
+        const parts = p.ratioAs || [], n = parts.length ? R.mtp.total(s, p.id) : 0;
+        if (parts.includes('prbc')) rbc += n;
+        if (parts.includes('plasma')) plasma += n;
+      }
+      return { rbc, plasma, plateletUnits, text: rbc > 0 ? `1 : ${R.mtp.one(plasma / rbc)} : ${R.mtp.one(plateletUnits / rbc)}` : null };
+    },
+    /** The calcium prompt. measured = { value, time } (ms) or null. An iCa since the last calcium dose decides; without one, the JTS
+        rule: with the first citrated unit, then after every 4. action: "none", "give", "urgent" or "check". */
+    calcium(s, d, measured) {
+      const lastCa = R.mtp.last(s, 'calcium'), t0 = lastCa ? lastCa.time : null, every = d.calcium.everyUnits;
+      const since = R.mtp.citrated(s, d, t0);
+      const st = { action: 'none', reading: null, since, untilNext: 0, firstDose: !lastCa };
+      if (measured && (t0 === null || measured.time > t0)) {
+        st.reading = measured;
+        if (measured.value < d.calcium.icaUrgent) st.action = 'urgent';
+        else if (measured.value < d.calcium.icaGive) st.action = 'give';
+        else {
+          const after = R.mtp.citrated(s, d, measured.time);
+          st.untilNext = Math.max(0, every - after);
+          st.action = after >= every ? 'check' : 'none';
+        }
+      } else if (t0 === null) {
+        st.action = since >= 1 ? 'give' : 'none';
+        st.untilNext = since >= 1 ? 0 : 1;
+      } else {
+        st.action = since >= every ? 'give' : 'none';
+        st.untilNext = Math.max(0, every - since);
+      }
+      st.due = st.action === 'give' || st.action === 'urgent';
+      return st;
+    },
+    measured: (s) => s.ica !== null && s.icaTime !== null ? { value: s.ica, time: s.icaTime } : null,
+    /** "urgent", "give", "normal", or null with no value. */
+    ica: (v, d) => v === null || v === undefined ? null : v < d.calcium.icaUrgent ? 'urgent' : v < d.calcium.icaGive ? 'give' : 'normal',
+    /** After every 4 RBC units since labs were last sent, or at least every 30 min. */
+    labs(s, d, now) {
+      const l = R.mtp.last(s, 'labs'), t0 = l ? l.time : null;
+      const rbcSince = R.mtp.sum(s.entries.filter((e) => e.product === 'prbc' && (t0 === null || e.time > t0)));
+      const minutesSince = (now - (t0 ?? s.started)) / 60000;
+      return { due: rbcSince >= d.labs.everyRbc || minutesSince >= d.labs.everyMinutes, rbcSince, minutesSince };
+    },
+    labsDueAt(s, d) { const l = R.mtp.last(s, 'labs'); return (l ? l.time : s.started) + d.labs.everyMinutes * 60000; },
+    potassiumHigh: (s, d) => (s.potassium ?? 0) > d.labs.kHigh,
+    /** Fibrinogen in the cryo given, at the Circular's minimum per unit (g). */
+    cryoFibrinogenGrams: (s, d) => R.mtp.total(s, 'cryo') * s.cryoPool * (d.cryoPool.mgPerUnit ?? 150) / 1000,
+    /** Single-donor units for a fibrinogen dose (g), at the minimum per unit. */
+    cryoUnits: (g, d) => Math.ceil(g * 1000 / (d.cryoPool.mgPerUnit ?? 150)),
+    fibrinogenLow: (s, d) => (s.fibrinogen !== null && s.fibrinogen <= d.fibrinogen.clauss) || (s.fibtem !== null && s.fibtem < d.fibrinogen.fibtem) || (s.tegFF !== null && s.tegFF < d.fibrinogen.tegFF),
+    /** Platelets, coagulopathy and fibrinolysis prompts from whichever device's values are entered (TACTIC). */
+    vhaPrompts(s, d) {
+      const v = d.viscoelastic, out = [], has = (x) => x !== null && x !== undefined;
+      if (!v) return out;
+      if ((has(s.extemCa5) && has(s.fibtem) && s.extemCa5 - s.fibtem < v.rotem.extemMinusFibtemCa5) || (has(s.rtegMa) && has(s.tegFF) && s.rtegMa - s.tegFF < v.teg.rtegMinusFfMa)) out.push({ id: 'platelets', text: v.platelets });
+      if ((has(s.extemCa5) && s.extemCa5 < v.rotem.extemCa5) || (has(s.rtegMa) && s.rtegMa < v.teg.rtegMa)) out.push({ id: 'coagulopathy', text: v.coagulopathy });
+      if ((has(s.extemLi30) && s.extemLi30 < v.rotem.extemLi30) || (has(s.rtegLy30) && s.rtegLy30 > v.teg.rtegLy30)) out.push({ id: 'fibrinolysis', text: v.fibrinolysis });
+      return out;
+    },
+    /** The label's band for the INR, on a dosing weight capped at 100 kg; null under INR 2 or without a weight. */
+    pcc(inr, weightKg, d) {
+      if (inr === null || inr === undefined || !(weightKg > 0)) return null;
+      const band = d.pcc.bands.find((b) => inr >= b.from && (b.to === null || b.to === undefined || (b.toInclusive ? inr <= b.to : inr < b.to)));
+      if (!band) return null;
+      const kg = Math.min(weightKg, d.pcc.capKg);
+      return { iuPerKg: band.iuPerKg, dosingKg: kg, capped: weightKg > d.pcc.capKg, iu: rnd(band.iuPerKg * kg / 10) * 10 };
+    },
+    hoursSinceInjury: (s, now) => s.injury === null ? null : (now - s.injury) / 3600000,
+    txaLate(s, d, now) {
+      const c = d.txa.contexts.find((x) => x.id === s.txaContext), h = R.mtp.hoursSinceInjury(s, now);
+      return !!c && c.maxHoursFromInjury !== undefined && c.maxHoursFromInjury !== null && h !== null && h > c.maxHoursFromInjury;
+    },
+    /** Grams of fibrinogen to two places, trailing zeros dropped ("0.75", "1.5", "3"). */
+    grams: (v) => String(rnd(v * 100) / 100),
+    one: (v) => String(rnd(v * 10) / 10),
+    /** A whole number with its thousands marked ("2,500"), as the 4F-PCC dose is written. */
+    grouped,
+    /** "iCa 0.85 at 14:02: urgent", "Calcium with the first unit", "Calcium: 4 units since the last dose". clock = (ms) → "14:02". */
+    calciumHeading(st, clock) {
+      if (st.reading) {
+        const at = `iCa ${R.fixed(st.reading.value, 2)} at ${clock(st.reading.time)}`;
+        return at + (st.action === 'urgent' ? ': urgent' : st.action === 'give' ? ': give calcium' : ': at target');
+      }
+      return st.firstDose ? 'Calcium with the first unit' : `Calcium: ${R.mtp.one(st.since)} units since the last dose`;
+    },
+    /** "Calcium (chloride)", "TXA (trauma)", "Labs sent", "RBC 1 unit": a line of the log. */
+    entryName(e, d) {
+      if (e.product === 'calcium') return 'Calcium' + (e.detail ? ` (${e.detail})` : '');
+      if (e.product === 'txa') return 'TXA' + (e.detail ? ` (${e.detail})` : '');
+      if (e.product === 'labs') return 'Labs sent';
+      const p = d.products.find((x) => x.id === e.product);
+      return `${p ? p.name : e.product} ${R.mtp.one(e.qty)} ${p ? p.unit : ''}`;
+    },
+    /** "in 12 min", "now", "8 min ago", "1 h 05 min ago". */
+    relative(t, now) {
+      const s = (t - now) / 1000, m = Math.floor(Math.abs(s) / 60);
+      if (Math.abs(s) < 60) return 'now';
+      const span = m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`;
+      return s > 0 ? 'in ' + span : span + ' ago';
+    },
+    /** "1:05" since the start, in hours and minutes. */
+    elapsed(from, to) { const m = Math.max(0, Math.trunc((to - from) / 60000)); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; },
   };
 
   global.PSRef = R;
@@ -4661,6 +5297,412 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 })();
 </script>
 <script>
+/* Periop Signal TEE Companion and Mechanical Support for the website's Reference tab: the app's TeeCompanionView.swift and
+   McsView.swift. Display only: every number, word and caution is reference.json "tee" and "mcs" as written. The app's draft for
+   My Patient's echo notes is left out (no patient record on the website). Ticks are never stored and clear on leaving the tool,
+   except for a visit to one of the grading tools it links to. */
+(function () {
+  'use strict';
+  const freshTee = () => ({ surgery: 'cabg', post: false, checked: new Set(), found: new Set(), views: false, basic: false, practice: false, shown: new Set(), info: new Set() });
+  let teeKept = null;   // the ticks while a grading tool opened from here is in view
+  const url = (list, id) => { const s = list.find((x) => x.id === id); return s ? s.url : null; };
+
+  // ---------- Mechanical Support ----------
+  function mountMcs(host, c) {
+    const { R, I, esc, eyebrow, chips, caution, flagTable, sourceChips, ghostLink } = c, st = { device: null, open: new Set(), table: false };
+    const data = () => c.bundle().mcs;
+
+    function card(dev, d) {
+      const src = R.sourcesFor(d, dev.sources), first = src[0];
+      let h = `<section class="r-sec"><div class="r-sechead">${eyebrow(dev.detail || dev.name)}<span>${dev.questions.length} questions</span></div><div class="r-card flush r-qlist">`;
+      h += dev.questions.map((q, i) => {
+        const open = st.open.has(i);
+        return `<button type="button" class="r-qa" data-a="question" data-k="${i}" aria-expanded="${open}"><span class="qn">${i + 1}</span><span class="qt"><strong>${esc(q.q)}</strong>${open ? `<span>${esc(q.look)}</span>` : ''}</span><span class="qc">${I.chevD}</span></button>`;
+      }).join('');
+      h += `</div>${dev.call ? `<p class="r-call">${I.phone}<span>${esc(dev.call)}</span></p>` : ''}`;
+      h += `<div class="r-btns"><button type="button" class="r-ghost" data-a="table" aria-expanded="${st.table}">${I.table}Device numbers</button>${first ? ghostLink(first.url, I.doc, 'Guideline ↗', true) : ''}</div>`;
+      if (st.table) h += `<div class="r-panel" data-key="mcs-table"><div class="r-sechead"><h3>${esc(dev.name)}</h3><button type="button" class="r-link" data-a="table">Done</button></div>${flagTable(dev.rows)}<p class="r-small">${esc(d.legend)}</p>${sourceChips(src)}</div>`;
+      return h + `</section>`;
+    }
+
+    const update = c.view(host, () => {
+      const gate = c.sectionGate();
+      if (gate) return gate;
+      const d = data(), dev = d.devices.find((x) => x.id === st.device) || null, cautions = R.mcs.cautionLines(d), again = R.mcs.footerCautions(d);
+      let h = `<div class="r-stack"><p class="r-lede">Pick the device: a few questions to run through, with the numbers behind each.</p>`;
+      h += `<section class="r-sec"><div class="r-sechead"><h3>Which device?</h3></div>${chips('device', d.devices.map((x) => [x.id, x.name]), st.device, 'Device')}${cautions.length ? `<div class="r-cautions">${cautions.map(caution).join('')}</div>` : ''}</section>`;
+      if (dev) h += card(dev, d);
+      if (R.mcs.footerHasContent(d) || again.length) h += `<footer class="r-footer">${again.map((t) => `<p class="r-foot">• ${esc(t)}</p>`).join('')}${d.legend ? `<p class="r-foot">${esc(d.legend)}</p>` : ''}${sourceChips(dev ? R.sourcesFor(d, dev.sources) : d.sources)}</footer>`;
+      return h + `</div>`;
+    }, {
+      device(el) { st.device = el.dataset.v; st.open = new Set(); },
+      question(el) { c.toggleIn(st.open, Number(el.dataset.k)); },
+      table() { st.table = !st.table; },
+    });
+    c.whenBundle(update);
+  }
+
+  // ---------- TEE Companion ----------
+  function mountTee(host, c) {
+    const { R, I, esc, eyebrow, chips, seg, infoBtn, infoBox, evTag, sourceChips, ghostLink } = c, st = teeKept || freshTee();
+    teeKept = null;
+    const data = () => c.bundle().tee;
+    const key = (item) => `${st.surgery}:${st.post}:${item}`;
+
+    function checklist(d) {
+      const list = R.tee.items(d, st.surgery, st.post ? 'post' : 'pre'), done = list.filter((i) => st.checked.has(key(i))).length;
+      return `<section class="r-sec"><div class="r-sechead">${eyebrow(st.post ? 'Check and report after bypass' : 'Check and report before bypass')}<span class="${done === list.length ? 'ok' : ''}">${done} of ${list.length}</span></div><div class="r-card flush r-ticks">${list.map((item) => {
+        const on = st.checked.has(key(item));
+        return `<button type="button" class="r-tick" role="checkbox" aria-checked="${on}" data-a="check" data-k="${esc(item)}"><i aria-hidden="true">${on ? I.check : ''}</i><span>${esc(item)}</span>${(d.required || []).includes(item) && !on ? evTag('Required') : ''}</button>`;
+      }).join('')}</div></section>`;
+    }
+
+    function changes(d) {
+      const names = d.flags.map((f) => f[0]).filter((n) => st.found.has(n));
+      return `<section class="r-sec"><div class="r-sechead"><h3>What changed from before bypass?</h3>${infoBtn(st.info, 'changes', 'About these findings')}</div>${infoBox(st.info, 'changes', ['Tap a finding to mark it: anything marked belongs in the report and with the surgeon.'])}<div class="r-card flush r-ticks">${d.flags.map((f) => {
+        const on = st.found.has(f[0]);
+        return `<button type="button" class="r-tick flag" role="checkbox" aria-checked="${on}" data-a="flag" data-k="${esc(f[0])}"><i aria-hidden="true">${on ? '!' : ''}</i><span><strong>${esc(f[0])}</strong>${f[1] ? `<small>${esc(f[1])}</small>` : ''}</span></button>`;
+      }).join('')}</div>${names.length ? `<p class="r-tell">Tell the surgeon: ${esc(names.join(', '))}.</p>` : ''}</section>`;
+    }
+
+    function views(d) {
+      const list = d.views.filter((v) => !st.basic || v.basic);
+      return `<div class="r-panel" data-key="tee-views"><div class="r-sechead"><h3>TEE Views</h3><button type="button" class="r-link" data-a="views">Done</button></div>${seg('basic', [['0', 'Comprehensive (28)'], ['1', 'Basic (11)']], st.basic ? '1' : '0', 'Set of views')}${st.basic ? `<p class="r-basic">${esc(d.basicNote)}</p>` : ''}<div class="r-card flush r-views">${list.map((v) => `<div class="vr"><span class="vn">${v.n}</span><span class="vt"><strong>${esc(v.name)}</strong><small>${esc(v.level + (v.depth ? ' · ' + v.depth : ''))}</small></span><span class="va">${esc(v.angle)}${v.basic && !st.basic ? evTag('Basic') : ''}</span></div>`).join('')}</div><p class="r-small">${esc(d.viewsNote)}</p>${sourceChips(d.sources.filter((s) => s.id === 'hahn2013' || s.id === 'reeves2013'))}</div>`;
+    }
+
+    function practice(d) {
+      return `<div class="r-panel" data-key="tee-practice"><div class="r-sechead"><h3>TEE Practice</h3><button type="button" class="r-link" data-a="practice">Done</button></div><p class="r-small">Tap a question to see the answer.</p><div class="r-card flush r-qlist">${d.practice.map((p, i) => {
+        const open = st.shown.has(i);
+        return `<button type="button" class="r-qa" data-a="answer" data-k="${i}" aria-expanded="${open}"><span class="qn">${i + 1}</span><span class="qt"><strong>${esc(p.q)}</strong>${open ? `<span class="ans">${esc(p.a)}</span><small>${esc(p.source)}</small>` : ''}</span><span class="qc">${I.chevD}</span></button>`;
+      }).join('')}</div></div>`;
+    }
+
+    const update = c.view(host, () => {
+      const gate = c.sectionGate();
+      if (gate) return gate;
+      const d = data(), guideline = url(d.sources, 'hahn2013');
+      let h = `<div class="r-stack"><p class="r-lede">Pick the surgery and the phase: what to check and report, and after bypass, what to compare with before.</p>`;
+      h += `<section class="r-sec"><div class="r-sechead"><h3>Which surgery?</h3>${st.checked.size || st.found.size ? `<button type="button" class="r-link" data-a="reset">${I.reset} Reset</button>` : ''}</div>${chips('surgery', d.surgeries.filter((s) => s.id !== 'all').map((s) => [s.id, s.name]).concat([['all', 'Other']]), st.surgery, 'Surgery')}${seg('phase', [['0', 'Before bypass'], ['1', 'After bypass']], st.post ? '1' : '0', 'Phase')}</section>`;
+      h += checklist(d);
+      if (st.surgery === 'avRepair' && d.avRepairNote) h += `<section class="r-sec"><p class="r-small">${esc(d.avRepairNote)}</p>${sourceChips(d.sources.filter((s) => s.id === 'bierbach2010' || s.id === 'lepolain2009'))}</section>`;
+      if (st.post) h += changes(d);
+      h += `<p class="r-detail">${esc(d.rv)}</p>`;
+      if (st.views) h += views(d);
+      if (st.practice && (d.practice || []).length) h += practice(d);
+      h += `<footer class="r-footer"><div class="r-btns"><button type="button" class="r-ghost" data-a="views" aria-expanded="${st.views}">${I.table}Views</button>${(d.practice || []).length ? `<button type="button" class="r-ghost" data-a="practice" aria-expanded="${st.practice}">${I.info}Practice</button>` : ''}${guideline ? ghostLink(guideline, I.doc, 'Guideline ↗', true) : ''}${ghostLink('#tool-valves', I.valve, 'Valve grading')}${ghostLink('#tool-chamber', I.ruler, 'Chambers')}${ghostLink('#tool-diastolic', I.inflow, 'Diastolic (pre-op TTE)')}</div>`;
+      h += `<p class="r-foot">${esc([d.report, d.diastolic, d.basicNote].join(' '))}</p>${sourceChips(d.sources)}</footer>`;
+      return h + `</div>`;
+    }, {
+      surgery(el) { st.surgery = el.dataset.v; },
+      phase(el) { st.post = el.dataset.v === '1'; },
+      check(el) { c.toggleIn(st.checked, key(el.dataset.k)); },
+      flag(el) { c.toggleIn(st.found, el.dataset.k); },
+      info(el) { c.toggleIn(st.info, el.dataset.k); },
+      basic(el) { st.basic = el.dataset.v === '1'; },
+      answer(el) { c.toggleIn(st.shown, Number(el.dataset.k)); },
+      views() { st.views = !st.views; if (st.views) reveal('tee-views'); },
+      practice() { st.practice = !st.practice; if (st.practice) reveal('tee-practice'); },
+      reset() { st.checked = new Set(); st.found = new Set(); },
+    });
+    /** The panel opens above the buttons that open it: bring its top into view. */
+    function reveal(k) { requestAnimationFrame(() => { const p = host.querySelector(`[data-key="${k}"]`); if (p) p.scrollIntoView({ block: 'start' }); }); }
+    c.whenBundle(update);
+    return () => { teeKept = ['#tool-tee', '#tool-valves', '#tool-chamber', '#tool-diastolic'].includes(location.hash) ? st : null; };
+  }
+
+  window.PSCardiac = { mountMcs, mountTee };
+})();
+</script>
+<script>
+/* Periop Signal Surgical Antibiotic Prophylaxis for the website's Reference tab: the app's SurgicalProphylaxisView.swift as it opens
+   from Reference (no case: the weight is typed, nothing is prefilled and nothing can be started). Surgery and allergy in; agent, dose
+   and redose out. Every rule is R.proph in reference-logic.js, every sentence reference.json "prophylaxis", every dose the one in
+   "caseTimers". Nothing is stored: the choices and the weight clear on leaving, except for a look at the full guideline table. */
+(function () {
+  'use strict';
+  const TABLE = '#card-ashp-surgical-prophylaxis';
+  let kept = null;
+
+  function mount(host, c) {
+    const { R, I, esc, eyebrow, chips, seg, infoBtn, infoBox, caution, compactWeight, sourceChips, ghostLink, footnote, monthYear } = c, P = R.proph;
+    const st = kept || { input: P.input(), changing: false, weight: '', info: new Set() };
+    kept = null;
+    const data = () => c.bundle().prophylaxis;
+    const nb = (s) => s.replace(/-/g, '\u2011');   // the hyphen of "β-lactam" does not break the line
+
+    // ---------- inputs ----------
+    function surgery(d) {
+      const i = st.input;
+      if (i.procedure && !st.changing) return `<div class="px-block">${eyebrow('Surgery')}<button type="button" class="px-summary" data-a="change"><span>${esc(P.summary(i, d))}</span><em>Change</em></button></div>`;
+      let h = `<div class="px-block"><div class="r-sechead">${eyebrow('Surgery')}${st.changing && i.procedure ? '<button type="button" class="r-link" data-a="doneChanging">Done</button>' : ''}</div>${chips('group', d.groups.map((g) => [g.id, P.chip(g)]), i.group, 'Surgery')}`;
+      const g = P.group(i, d);
+      if (g) {
+        h += `<div class="px-list" data-key="px-list-${esc(g.id)}"><p class="px-group"><span>${esc(g.name)}</span>${g.note ? infoBtn(st.info, 'group', 'About ' + g.name) : ''}</p>${g.note ? infoBox(st.info, 'group', [g.note]) : ''}${g.procedures.map((p) => {
+          const on = i.procedure === p.id;
+          return `<button type="button" class="px-row" data-a="procedure" data-v="${esc(p.id)}" aria-pressed="${on}"><span>${esc(p.name)}</span>${on ? I.check : ''}</button>`;
+        }).join('')}</div>`;
+      }
+      return h + `</div>`;
+    }
+    const yesNo = (k, title, on, paragraphs) => `<div class="px-block"><div class="px-yn"><span class="px-t">${esc(title)}${infoBtn(st.info, k, 'About ' + title)}</span>${seg(k, [['0', 'No'], ['1', 'Yes']], on ? '1' : '0', title)}</div>${infoBox(st.info, k, paragraphs)}</div>`;
+    function inputs(d) {
+      const i = st.input, p = P.procedure(i, d);
+      let h = `<section class="r-card flush px-in">${surgery(d)}`;
+      if (p && p.variants.length > 1 && !st.changing) h += `<div class="px-block" data-key="px-question"><p class="px-t">${esc(p.question || '')}${p.questionInfo ? infoBtn(st.info, 'question', 'About: ' + (p.question || p.name)) : ''}</p>${p.questionInfo ? infoBox(st.info, 'question', [p.questionInfo]) : ''}${chips('variant', p.variants.map((v) => [v.id, v.label || v.id]), i.variant, p.question || '')}</div>`;
+      h += yesNo('allergy', 'β-lactam allergy', i.betaLactamAllergy, [d.info.allergy, d.info.allergyNote]);
+      h += yesNo('mrsa', 'Known MRSA colonization', i.mrsa, [d.info.mrsa]);
+      return h + `</section>`;
+    }
+
+    // ---------- result ----------
+    function agent(l) {
+      const parts = l.dose ? l.dose.split(' (') : [], working = parts.length > 1 ? '(' + parts.slice(1).join(' (') : '';
+      return `<div class="px-agent"><div class="pa"><strong>${esc(l.name)}</strong>${l.caption ? `<small>${esc(l.caption)}</small>` : ''}${l.redose ? `<span>${esc(l.redose)}</span>` : ''}${l.noDose ? `<span>${esc(l.noDose)}</span>` : ''}${l.note ? `<small>${esc(l.note)}</small>` : ''}</div>${l.dose ? `<div class="pd"><b>${esc(parts[0])}</b>${working ? `<small>${esc(working)}</small>` : ''}${l.needs ? `<span>${esc(l.needs)}</span>` : ''}</div>` : ''}</div>`;
+    }
+    const joiner = (word, why) => `<div class="px-join"><span>${esc(word)}</span></div>${why ? `<p class="px-why">${esc(why)}</p>` : ''}`;
+    function regimens(a) {
+      const single = a.regimens.every(P.isSingle);
+      return `<div class="px-regs">${a.regimens.map((g, i) => {
+        const lead = i > 0 ? joiner('or') : '';
+        if (single) return lead + agent(g.slots[0].lines[0]);
+        return `${lead}<div class="px-opt">${a.regimens.length > 1 ? eyebrow('Option ' + (i + 1)) : ''}${g.slots.map((s, si) => {
+          const word = P.joinerWord(s.optional, s.lines.length, si === 0), lines = s.lines.map(agent).join('');
+          return (word ? joiner(word, s.optional ? s.why : null) : '') + (s.lines.length > 1 ? `<div class="px-any">${lines}</div>` : lines);
+        }).join('')}</div>`;
+      }).join('')}</div>`;
+    }
+    function result(a, d) {
+      if (a.state === 'noProcedure') return `<section class="r-card"><p class="r-muted">Choose the surgery to see the agents.</p></section>`;
+      if (a.state === 'question') return `<section class="r-card"><p class="r-muted">Answer the question above to see the agents.</p></section>`;
+      const title = a.state === 'none' ? a.body : a.title, n = a.notes.length;
+      const info = st.info.has('result') ? `<div class="r-infobox" data-key="info-result">${n ? `<strong>Guideline notes</strong>${a.info.slice(0, n).map((t) => `<p>${esc(t)}</p>`).join('')}${a.info.length > n ? '<strong>About this result</strong>' : ''}` : ''}${a.info.slice(n).map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '';
+      let h = `<section class="r-card px-res">${a.flag ? `<div class="px-flag">${caution(a.flag)}</div>` : ''}<div class="px-head"><h3>${esc(nb(title))}</h3><span class="pe">${a.evidence ? `<em>${esc(a.evidence)}</em>` : ''}${a.info.length ? infoBtn(st.info, 'result', 'About this result') : ''}</span></div>${info}`;
+      const notes = n ? `<button type="button" class="r-link" data-a="info" data-k="result" aria-expanded="${st.info.has('result')}">${I.info} ${esc(P.notesLink(n))}</button>` : '';
+      if (a.state !== 'regimens') return h + (a.state === 'none' ? '' : `<p class="px-body">${esc(a.body)}</p>`) + notes + `</section>`;
+      for (const line of [a.weightLine, a.childLine]) if (line) h += `<p class="px-lead">${I.warn}<span>${esc(line)}</span></p>`;
+      if (a.allergyHint) h += `<p class="px-hint">${esc(a.allergyHint)}${infoBtn(st.info, 'hint', 'About β-lactam allergy')}</p>${infoBox(st.info, 'hint', [d.info.allergy, d.info.allergyNote])}`;
+      h += regimens(a) + notes;
+      if (a.mrsa || a.mrsaNote) h += `<div class="px-mrsa">${eyebrow(a.mrsaTitle)}${a.mrsa ? agent(a.mrsa) : ''}${a.mrsaNote ? `<p class="r-detail">${esc(a.mrsaNote)}</p>` : ''}</div>`;
+      if (a.timing) h += `<p class="px-timing">${I.clock}<span>${esc(a.timing)}</span></p>`;
+      return h + `</section>`;
+    }
+
+    const update = c.view(host, () => {
+      const gate = c.sectionGate();
+      if (gate) return gate;
+      const d = data(), timers = c.bundle().caseTimers;
+      if (!timers) return `<p class="r-muted">This tool is not in this copy of the reference file yet.</p>`;
+      const a = P.answer(st.input, { weightKg: R.num(st.weight) }, d, timers);
+      let h = `<div class="r-stack tight">${inputs(d)}${compactWeight('px-weight', st.weight, 'For doses')}${result(a, d)}`;
+      h += `<footer class="r-footer"><div class="r-btns">${ghostLink(TABLE, I.table, 'Full guideline table')}</div>${eyebrow('About this calculator')}<ul class="px-about">${d.info.about.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${d.source.url ? sourceChips([d.source]) : ''}${d.reviewed ? footnote('Content reviewed ' + monthYear(d.reviewed) + '.') : ''}</footer>`;
+      return h + `</div>`;
+    }, {
+      group(el) {
+        const before = st.input.group;
+        P.chooseGroup(st.input, el.dataset.v, data());
+        if (st.input.group !== before) forget(['group', 'question', 'result']);
+        if (st.input.procedure) st.changing = false;
+      },
+      procedure(el) { P.chooseProcedure(st.input, el.dataset.v, data()); st.changing = false; forget(['question', 'result']); },
+      variant(el) { P.chooseVariant(st.input, el.dataset.v, data()); forget(['result']); },
+      allergy(el) { P.setAllergy(st.input, el.dataset.v === '1'); forget(['result', 'hint']); },
+      mrsa(el) { st.input.mrsa = el.dataset.v === '1'; },
+      change() { st.changing = true; },
+      doneChanging() { st.changing = false; },
+      weight(el) { st.weight = el.value; },
+      info(el) { c.toggleIn(st.info, el.dataset.k); },
+    });
+    /** An explanation that belonged to the last choice closes with it. */
+    function forget(keys) { keys.forEach((k) => st.info.delete(k)); }
+    c.whenBundle(update);
+    // Also kept when the page is only drawn again: Back can route to it twice.
+    return () => { kept = [TABLE, '#tool-prophylaxis'].includes(location.hash) ? st : null; };
+  }
+
+  window.PSProphylaxis = { mount };
+})();
+</script>
+<script>
+/* Periop Signal Massive Transfusion for the website's Reference tab: the app's MtpView.swift. One tap per product; the ratio, the
+   calcium and lab prompts, fibrinogen, 4F-PCC and TXA are read from the tally by R.mtp in reference-logic.js and reference.json "mtp".
+   The tally is kept in this browser (localStorage "ps.ref.mtp") until End, with no patient details, so a reload does not lose it.
+   The app's link to a My Patient case is left out. */
+(function () {
+  'use strict';
+  const KEY = 'ps.ref.mtp';
+
+  function mount(host, c) {
+    const { R, F, I, esc, eyebrow, chips, seg, infoBtn, infoBox, caution, evTag, flagTable, sourceChips, ghostLink, fmtClock, toLocalInput, fromLocalInput } = c, M = R.mtp;
+    let s = M.decode(F.LS.get(KEY, null), Date.now());
+    const st = { info: new Set(), log: false, table: false, ending: false, pccWeight: null, unsaved: false, future: false };
+    const texts = {}, dirty = new Set();   // number fields as typed; one is read when it is left or after a pause, not at each key
+    const data = () => c.bundle() && c.bundle().mtp;
+    const one = M.one, plural = (n) => n === 1 ? '' : 's';
+
+    function save() {
+      if (s) F.LS.set(KEY, s); else { try { localStorage.removeItem(KEY); } catch (e) { /* nothing was kept */ } }
+      st.unsaved = !!s && !F.LS.get(KEY, null);
+    }
+    const log = (product, qty, detail) => { M.add(s, product, qty, detail, Date.now()); save(); };
+
+    // ---------- pieces ----------
+    const field = (k, label, unit, ph) => `<div class="mt-field"><label for="mtp-${k}">${esc(label)}</label><input class="r-in" id="mtp-${k}" data-a="field" data-k="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(ph || '—')}" value="${esc(shown(k))}"><span class="mu">${esc(unit)}</span></div>`;
+    const shown = (k) => { if (texts[k] !== undefined) return texts[k]; const v = k === 'pccWeight' ? st.pccWeight : s[k]; return v === null || v === undefined ? '' : String(v); };
+    const cta = (a, label, opts) => `<button type="button" class="${opts && opts.quiet ? 'r-ghost' : 'r-cta mt-act'}${opts && opts.danger ? ' red' : ''}" data-a="${a}"${opts && opts.v ? ` data-v="${esc(opts.v)}"` : ''}>${esc(label)}</button>`;
+    const say = (tone, text) => `<p class="mt-say ${tone}">${esc(text)}</p>`;
+
+    function summary(d, now) {
+      const r = M.ratio(s, d), plt = M.total(s, 'platelets'), cryo = M.total(s, 'cryo'), wb = M.total(s, 'wholeBlood');
+      const more = [cryo > 0 ? `cryo ${one(cryo)} pool${plural(cryo)} (≥${M.grams(M.cryoFibrinogenGrams(s, d))} g fibrinogen)` : '', wb > 0 ? `whole blood ${one(wb)} (in the ratio as RBC + plasma)` : ''].filter(Boolean).join(' · ');
+      return `<section class="r-card mt-sum"><div class="r-rowtop">${eyebrow('MTP since ' + fmtClock(s.started), 'var(--accent)')}<span class="mt-top"><b>${M.elapsed(s.started, now)}</b><button type="button" class="r-link" data-a="end" aria-expanded="${st.ending}">End</button></span></div>
+        <p class="mt-ratio">${esc(r.text || '—')}</p><p class="r-detail">RBC : plasma : platelets · target ${esc(d.ratio.target)}</p>
+        <p class="r-detail">RBC ${one(r.rbc)} · plasma ${one(r.plasma)} · platelets ${one(plt)} dose${plural(plt)} (${one(r.plateletUnits)} units)</p>${more ? `<p class="r-detail">${esc(more)}</p>` : ''}
+        ${st.unsaved ? caution('This browser is not keeping the tally: a reload would lose it.') : ''}</section>`;
+    }
+    const confirmEnd = () => `<section class="r-warnbox" data-key="mtp-end" role="alertdialog" aria-label="End this MTP?"><strong>End this MTP?</strong><p class="r-detail">The tally is removed from this browser.</p><div class="r-btns">${cta('endYes', 'End and clear the tally', { danger: true })}${cta('endNo', 'Cancel', { quiet: true })}</div></section>`;
+
+    function tallyTile(p, big) {
+      const n = M.total(s, p.id), step = p.step ?? 1, unit = p.unit + (n === 1 || ['g', 'IU', 'mg', 'mL'].includes(p.unit) ? '' : 's');
+      return `<div class="mt-tile${big ? ' big' : ''}"><button type="button" class="mt-add" data-a="add" data-k="${esc(p.id)}" aria-label="${esc(`${p.name}, ${one(n)} ${unit}. Adds ${one(step)} ${p.unit}`)}"><span class="mn">${esc(p.name)}</span><span class="mv"><b>${one(n)}</b> ${esc(unit)}</span>${I.plus}</button>${n > 0 ? `<button type="button" class="mt-back" data-a="back" data-k="${esc(p.id)}" aria-label="${esc('Take one back: ' + p.name)}">${I.minus}</button>` : ''}</div>`;
+    }
+    function tally(d) {
+      const notes = d.products.filter((p) => p.note).map((p) => `${p.name}: ${p.note}`);
+      return `<section class="r-sec"><div class="r-sechead mt-taps">${eyebrow('Tap as it goes up · − takes one back')}${infoBtn(st.info, 'products', 'About the products')}</div>${infoBox(st.info, 'products', notes)}<div class="mt-grid">${d.products.filter((p) => p.citrated).map((p) => tallyTile(p, true)).join('')}</div><div class="mt-grid">${d.products.filter((p) => !p.citrated).map((p) => tallyTile(p, false)).join('')}</div></section>`;
+    }
+
+    function icaRow(d) {
+      const m = M.measured(s), level = M.ica(m ? m.value : null, d);
+      return field('ica', 'iCa', 'mmol/L') + (level === 'urgent' ? say('red', `Below ${one(d.calcium.icaUrgent)}: urgent.`) : level === 'give' ? say('act', `Below ${one(d.calcium.icaGive)}: give calcium.`) : '');
+    }
+    function calciumCard(d, ca) {
+      const check = ca.action === 'check';
+      return `<section class="r-card mt-ca${check ? '' : ' due'}" data-key="mtp-calcium" aria-live="polite">${eyebrow(M.calciumHeading(ca, fmtClock), 'var(--accent)')}${check
+        ? `<p class="mt-dose">Send an iCa: ${one(d.calcium.everyUnits)} citrated units since the last one was at target.</p>`
+        : `<p class="mt-dose">${esc(d.calcium.dose)}</p>${say('act', d.calcium.chloride)}<div class="r-btns">${cta('calcium', 'CaCl₂ given', { v: 'chloride' })}${cta('calcium', 'Gluconate given', { v: 'gluconate', quiet: true })}</div>`}${icaRow(d)}</section>`;
+    }
+    function calciumLine(d, ca) {
+      const left = `${one(ca.untilNext)} more unit${plural(ca.untilNext)}.`;
+      const text = ca.reading ? `${M.calciumHeading(ca, fmtClock)}; send another after ${left}` : ca.firstDose ? 'Calcium comes with the first citrated unit.' : 'Calcium after ' + left;
+      return `<p class="mt-line">${I.drop}<span>${esc(text)}</span><button type="button" class="r-link" data-a="calcium">Given</button></p>`;
+    }
+
+    function labs(d, ca, now) {
+      const l = M.labs(s, d, now), v = d.viscoelastic, tactic = d.sources.find((x) => x.id === 'tactic'), units = M.cryoUnits(3, d);
+      let h = `<section class="r-sec"><div class="r-sechead"><h3>Labs</h3>${infoBtn(st.info, 'labs', 'About the labs')}</div>${infoBox(st.info, 'labs', [d.labs.text, d.fibrinogen.note, v ? v.note : ''])}<div class="r-card${l.due ? ' mt-due' : ''}">`;
+      h += `<div class="mt-row"><span><strong class="${l.due ? 'act' : ''}">${l.due ? 'Send labs' : 'Next labs ' + esc(M.relative(M.labsDueAt(s, d), now))}</strong><small>${one(l.rbcSince)} RBC since the last set</small></span>${cta('labs', 'Sent', { quiet: !l.due })}</div>`;
+      if (!ca.due && ca.action !== 'check') h += icaRow(d);
+      h += field('fibrinogen', 'Fibrinogen (Clauss)', 'g/L');
+      h += seg('vha', [['rotem', 'ROTEM'], ['teg', 'TEG']], s.vha === 'teg' ? 'teg' : 'rotem', 'Viscoelastic test');
+      h += s.vha === 'teg' ? field('rtegMa', 'rTEG MA', 'mm') + field('tegFF', 'TEG FF MA', 'mm') + field('rtegLy30', 'rTEG LY30', '%') : field('extemCa5', 'EXTEM CA5', 'mm') + field('fibtem', 'FIBTEM CA5', 'mm') + field('extemLi30', 'EXTEM LI30', '%');
+      h += M.vhaPrompts(s, d).map((p) => `<p class="mt-say act">${esc(p.text)} ${evTag('G', tactic && tactic.url)}</p>`).join('');
+      if (M.fibrinogenLow(s, d)) h += say('act', `${d.fibrinogen.text} At least ${one(units)} single-donor units for 3 g (${one(Math.ceil(units / s.cryoPool))} of your ${one(s.cryoPool)}-unit pools).`);
+      h += field('potassium', 'Potassium', 'mmol/L');
+      if (M.potassiumHigh(s, d)) h += say('red', `K⁺ above ${one(d.labs.kHigh)}.`);
+      h += field('inr', 'INR (warfarin reversal)', '');
+      if (s.inr !== null && s.inr >= 2) {
+        h += field('pccWeight', 'Weight for 4F-PCC', 'kg', 'kg');
+        const p = M.pcc(s.inr, st.pccWeight, d);
+        if (p) h += `<p class="mt-pcc">4F-PCC ${M.grouped(p.iu)} IU (${one(p.iuPerKg)} IU/kg × ${one(p.dosingKg)} kg${p.capped ? `, capped at ${one(d.pcc.capKg)} kg` : ''})</p><p class="r-small">${esc(d.pcc.text)}</p>${say('act', d.pcc.boxed)}`;
+      }
+      return h + `</div></section>`;
+    }
+
+    function txa(d, now) {
+      const x = d.txa.contexts.find((k) => k.id === s.txaContext) || d.txa.contexts[0], late = M.txaLate(s, d, now), given = s.entries.filter((e) => e.product === 'txa');
+      let h = `<section class="r-sec">${eyebrow('Tranexamic acid')}<div class="r-card">${chips('context', d.txa.contexts.map((k) => [k.id, k.name]), s.txaContext, 'Context')}<p class="r-text">${esc(x.text)}</p>`;
+      if (x.maxHoursFromInjury !== undefined && x.maxHoursFromInjury !== null) h += `<div class="mt-field when"><label for="mtp-injury">Injury</label><input class="r-in" id="mtp-injury" data-a="injury" type="datetime-local" max="${toLocalInput(now)}" value="${s.injury === null ? '' : toLocalInput(s.injury)}"></div>${st.future ? caution('That time is still to come: enter when the injury happened.') : ''}`;
+      if (late && x.late) h += `<p class="mt-say red">${I.warn} ${esc(x.late)}</p>`;
+      return h + `<div class="mt-row"><span><small>${given.length ? 'Given ' + esc(given.map((e) => fmtClock(e.time)).join(', ')) : ''}</small></span>${cta('txa', late ? 'Given anyway' : 'TXA given', { danger: late })}</div></div></section>`;
+    }
+
+    const stepper = (k, range, text, small) => `<div class="mt-row"><span>${esc(text)}${small ? `<small>${esc(small)}</small>` : ''}</span><span class="mt-step"><button type="button" data-a="step" data-k="${k}" data-v="-1" aria-label="Fewer: ${esc(text)}"${s[k] <= range.min ? ' disabled' : ''}>${I.minus}</button><button type="button" data-a="step" data-k="${k}" data-v="1" aria-label="More: ${esc(text)}"${s[k] >= range.max ? ' disabled' : ''}>${I.plus}</button></span></div>`;
+    const bank = (d) => `<section class="r-sec"><div class="r-sechead"><h3>Your blood bank</h3>${infoBtn(st.info, 'bank', 'About these settings')}</div>${infoBox(st.info, 'bank', [d.plateletUnits.note, d.cryoPool.note])}<div class="r-card">${stepper('plateletUnits', d.plateletUnits, `A platelet dose counts as ${one(s.plateletUnits)} units`)}${stepper('cryoPool', d.cryoPool, `Cryo pool: ${one(s.cryoPool)} units`, `≥${M.grams(s.cryoPool * (d.cryoPool.mgPerUnit ?? 150) / 1000)} g fibrinogen per pool`)}</div></section>`;
+
+    const entries = (d) => !s.entries.length ? '' : `<section class="r-sec"><button type="button" class="r-link" data-a="log" aria-expanded="${st.log}">${st.log ? I.chevD : I.chevR} Log (${s.entries.length})</button>${st.log ? `<div class="r-card flush mt-log">${s.entries.slice().reverse().map((e) => `<div data-key="${e.id}"><span>${fmtClock(e.time)}</span><span>${esc(M.entryName(e, d))}</span><button type="button" data-a="remove" data-k="${e.id}" aria-label="${esc('Remove ' + M.entryName(e, d))}">${I.x}</button></div>`).join('')}</div>` : ''}</section>`;
+
+    const targets = (d) => `<div class="r-panel" data-key="mtp-table"><div class="r-sechead"><h3>MTP Targets</h3><button type="button" class="r-link" data-a="table">Done</button></div>${eyebrow('Lab targets')}${flagTable(d.targets)}${eyebrow('Calcium salts')}${flagTable(d.calcium.salts.map((r) => [r[0], r.slice(1).join(' · '), '']))}<p class="r-small">${esc(d.calcium.fastNote)}</p>${sourceChips(d.sources)}</div>`;
+
+    // ---------- the page ----------
+    const update = c.view(host, () => {
+      const gate = c.sectionGate();
+      if (gate) return gate;
+      const d = data(), now = Date.now(), guide = d.sources.find((x) => x.id === 'rossaint2023');
+      let h = `<div class="r-stack mt"><p class="r-lede">Tap each product as it goes up: the ratio, calcium and labs follow.</p>`;
+      if (!s) h += `<button type="button" class="r-cta danger mt-start" data-a="start">${I.drop}Start MTP</button>`;
+      else {
+        const ca = M.calcium(s, d, M.measured(s)), asks = ca.due || ca.action === 'check';
+        h += summary(d, now) + (st.ending ? confirmEnd() : '') + (asks ? calciumCard(d, ca) : '') + tally(d) + (asks ? '' : calciumLine(d, ca)) + labs(d, ca, now) + txa(d, now) + bank(d) + entries(d);
+      }
+      if (st.table) h += targets(d);
+      h += `<footer class="r-footer"><div class="r-btns"><button type="button" class="r-ghost" data-a="table" aria-expanded="${st.table}">${I.table}Targets &amp; calcium salts</button>${guide ? ghostLink(guide.url, I.doc, 'Guideline ↗', true) : ''}</div><ul class="px-about">${d.cautions.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="r-foot">${esc([d.calcium.rule, d.calcium.icaNote, d.ratio.note].join(' '))}</p>${sourceChips(d.sources)}</footer>`;
+      return h + `</div>`;
+    }, {
+      start() { s = M.state(Date.now(), data()); save(); wake(); },
+      end() { st.ending = !st.ending; },
+      endNo() { st.ending = false; },
+      endYes() { s = null; st.ending = false; st.log = false; st.future = false; st.pccWeight = null; dirty.clear(); for (const k of Object.keys(texts)) delete texts[k]; save(); sleep(); },
+      add(el) { const p = data().products.find((x) => x.id === el.dataset.k); log(p.id, p.step ?? 1); },
+      back(el) { const e = M.last(s, el.dataset.k); if (e) M.remove(s, e.id); save(); },
+      remove(el) { M.remove(s, el.dataset.k); save(); },
+      calcium(el) { log('calcium', 1, el.dataset.v || null); },
+      labs() { log('labs'); },
+      txa() { log('txa', 1, s.txaContext); },
+      context(el) { s.txaContext = el.dataset.v; save(); },
+      injury(el) { const t = fromLocalInput(el.value); st.future = t !== null && t > Date.now(); if (!st.future) { s.injury = t; save(); } },
+      vha(el) { s.vha = el.dataset.v; save(); },
+      step(el) { const k = el.dataset.k, r = data()[k]; s[k] = Math.min(r.max, Math.max(r.min, s[k] + Number(el.dataset.v))); save(); },
+      log() { st.log = !st.log; },
+      table() { st.table = !st.table; if (st.table) requestAnimationFrame(() => { const p = host.querySelector('[data-key="mtp-table"]'); if (p) p.scrollIntoView({ block: 'start' }); }); },
+      info(el) { c.toggleIn(st.info, el.dataset.k); },
+      field(el) { texts[el.dataset.k] = el.value; dirty.add(el.dataset.k); clearTimeout(pause); pause = setTimeout(() => { if (read()) redraw(); }, 1200); return false; },
+    });
+
+    // ---------- number fields ----------
+    let pause = null;
+    /** Reads the fields typed in since the last time. A new iCa is stamped with the time it was entered. */
+    function read() {
+      if (!dirty.size) return false;
+      for (const k of dirty) {
+        const v = R.numSigned(texts[k]);
+        if (k === 'pccWeight') st.pccWeight = v;
+        else if (s) { s[k] = v; if (k === 'ica') s.icaTime = v === null ? null : Date.now(); }
+      }
+      dirty.clear();
+      save();
+      return true;
+    }
+    /** The iCa field moves between the calcium and the labs card: the cursor goes with it. */
+    function redraw() {
+      const a = document.activeElement, id = a && host.contains(a) ? a.id : '', at = id && a.type === 'text' ? a.selectionStart : null;
+      update();
+      const b = id && document.getElementById(id);
+      if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (at !== null) b.setSelectionRange(at, at); }
+    }
+    // Leaving a field reads it at once; the page redraws a moment later, so a tap on a button is not lost to a shifting page.
+    host.addEventListener('focusout', (e) => { if (e.target.dataset && e.target.dataset.a === 'field') { clearTimeout(pause); if (read()) setTimeout(() => { if (host.isConnected) redraw(); }, 250); } });
+    host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.a === 'field') e.target.blur(); });
+    window.addEventListener('pagehide', read);
+    // Another tab of the site changed the tally.
+    const onStorage = (e) => { if (e.key !== KEY && e.key !== null) return; s = M.decode(F.LS.get(KEY, null), Date.now()); dirty.clear(); for (const k of Object.keys(texts)) delete texts[k]; if (host.isConnected) update(); };
+    window.addEventListener('storage', onStorage);
+
+    // ---------- the screen stays awake while a tally runs (where the browser allows it) ----------
+    let lock = null;
+    async function wake() { try { if (s && 'wakeLock' in navigator && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) { lock = null; } }
+    function sleep() { try { if (lock) lock.release(); } catch (e) { /* already released */ } lock = null; }
+    const onVis = () => { if (document.visibilityState === 'visible') { wake(); if (host.isConnected) update(); } };
+    document.addEventListener('visibilitychange', onVis);
+    wake();
+
+    const tick = setInterval(() => { if (s && host.isConnected) redraw(); }, 10000);
+    c.whenBundle(update);
+    return () => { read(); clearInterval(tick); clearTimeout(pause); sleep(); window.removeEventListener('pagehide', read); window.removeEventListener('storage', onStorage); document.removeEventListener('visibilitychange', onVis); };
+  }
+
+  window.PSMtp = { mount };
+})();
+</script>
+<script>
 /* Periop Signal reference tab for the website: folders, search, favorites and every calculator and
    guided tool of the app, built on src/reference-logic.js (PSRef) and the feed's PSFeed helpers.
    Patient details (weight, age, times) live only in the open tool's memory and are never stored. */
@@ -4718,6 +5760,14 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     probe: svg('<path d="M9 3h6l1 9H8z"/><path d="M8 12h8l-1.2 3.2a1.6 1.6 0 0 1-1.5 1H10.7a1.6 1.6 0 0 1-1.5-1z"/><path d="M12 16v5"/>', 1.9),
     spine: svg('<rect x="9" y="2.5" width="6" height="3.6" rx="1.2"/><rect x="9" y="8" width="6" height="3.6" rx="1.2"/><rect x="9" y="13.5" width="6" height="3.6" rx="1.2"/><path d="M12 19v3M7 4.3h2M15 4.3h2M7 9.8h2M15 9.8h2M7 15.3h2M15 15.3h2"/>', 1.8),
     ob: svg('<circle cx="11" cy="4.3" r="2.1"/><path d="M9.6 8.2h2.6c2.9 0 4.8 2.6 4 5.4l-.4 1.4a3.2 3.2 0 0 1-3.1 2.3H12V21.5"/><path d="M9.6 8.2 8.7 13.5l1.4 3.4v4.6"/>', 1.9),
+    tally: svg('<path d="M12 3.2s5.2 5.6 5.2 9.7a5.2 5.2 0 0 1-10.4 0c0-4.1 5.2-9.7 5.2-9.7z"/><path d="M9.7 13h4.6M12 10.7v4.6M4 21h16"/>'),
+    probeEcho: svg('<path d="M12 4 4.5 16.2a13.5 13.5 0 0 0 15 0z"/><path d="M8.7 13.4a6.4 6.4 0 0 0 6.6 0M10.3 10.4a3.2 3.2 0 0 0 3.4 0M12 20.5v.5"/>'),
+    pump: svg('<circle cx="12" cy="13.5" r="6.5"/><path d="M12 13.5V9.6M12 13.5l3.4 2M12 13.5l-3.4 2M12 7V3M7.4 8.9 4 5.5"/>'),
+    shield: svg('<path d="M12 3l7 2.6v5.6c0 4.5-2.9 7.9-7 9.8-4.1-1.9-7-5.3-7-9.8V5.6z"/><path d="M12 8.5v6M9 11.5h6"/>'),
+    phone: svg('<path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', 2),
+    clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 2.1),
+    minus: svg('<path d="M5 12h14"/>', 2.3),
+    chevD: svg('<path d="M5 9l7 7 7-7"/>', 2.2),
     flask: svg('<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9.5V3"/><path d="M7.2 15h9.6"/>', 2),
   };
 
@@ -4736,12 +5786,12 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 
   // ---------- catalog: folders and tools ----------
   const FOLDERS = [
-    { id: 'emergency', title: 'Emergency', icon: 'bolt', tint: 'var(--accent)', items: ['tool-acls', 'tool-ob', 'card-asra-last', 'card-mhaus-mh', 'tool-airway'],
+    { id: 'emergency', title: 'Emergency', icon: 'bolt', tint: 'var(--accent)', items: ['tool-acls', 'tool-ob', 'card-asra-last', 'card-mhaus-mh', 'tool-airway', 'tool-mtp'],
       note: 'ACLS starts its code clock when it opens. The checklists take the patient’s weight at the top and work out the doses; the weight clears when you leave.' },
     // Preoperative and general anesthesia calculators in one list, from the preoperative visit to recovery.
-    { id: 'preoperative', title: 'Preoperative & General', icon: 'clipboard', tint: 'var(--accent-2)', items: ['tool-rcri', 'tool-ariscat', 'tool-stopbang', 'tool-apfel', 'tool-fasting', 'tool-ponv', 'tool-abg', 'tool-aldrete'] },
+    { id: 'preoperative', title: 'Preoperative & General', icon: 'clipboard', tint: 'var(--accent-2)', items: ['tool-rcri', 'tool-ariscat', 'tool-stopbang', 'tool-apfel', 'tool-fasting', 'tool-prophylaxis', 'tool-ponv', 'tool-abg', 'tool-aldrete'] },
     { id: 'regional', title: 'Regional', icon: 'syringe', tint: 'var(--t-regional-fg)', items: ['tool-regional-finder', 'tool-blocks', 'tool-neuraxial-guide', 'tool-neuraxial', 'tool-local'] },
-    { id: 'cardiothoracic', title: 'Cardiothoracic', icon: 'heart', tint: 'var(--t-cardiacSurgery-fg)', items: ['tool-valves', 'tool-intervention', 'tool-chamber', 'tool-diastolic'] },
+    { id: 'cardiothoracic', title: 'Cardiothoracic', icon: 'heart', tint: 'var(--t-cardiacSurgery-fg)', items: ['tool-valves', 'tool-intervention', 'tool-chamber', 'tool-diastolic', 'tool-tee', 'tool-mcs'] },
     { id: 'medications', title: 'Medications & Hematology', icon: 'ivbag', tint: 'var(--new)', items: ['tool-infusions'] },
     { id: 'pediatrics', title: 'Pediatrics', icon: 'child', tint: 'var(--t-pediatric-fg)', items: ['tool-peds'] },
   ];
@@ -4752,16 +5802,18 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     'card-asra-last': T('Local Anesthetic Toxicity', 'Checklist with lipid doses for the weight', 'vial', ['last', 'lipid', 'toxicity', 'local anesthetic'], (h) => mountQuickref(h, 'asra-last'), { quickref: 'asra-last' }),
     'card-mhaus-mh': T('Malignant Hyperthermia', 'Checklist with dantrolene for the weight', 'thermo', ['mh', 'dantrolene', 'hyperthermia', 'ryanodex'], (h) => mountQuickref(h, 'mhaus-mh'), { quickref: 'mhaus-mh' }),
     'tool-airway': T('Difficult Airway', 'Assessment in, plan and checklists out', 'wind', ['airway', 'intubat', 'laryngoscop', 'cricothyr', 'cannot ventilate', 'cicv', 'awake', 'videolaryngoscope', 'supraglottic', 'lma'], mountAirway),
+    'tool-mtp': T('Massive Transfusion', 'Tally, ratio, calcium and lab prompts', 'tally', ['mtp', 'massive transfusion', 'transfusion', 'hemorrhage', 'haemorrhage', 'bleeding', 'trauma', 'blood product', 'ratio', '1:1:1', 'calcium', 'ionized calcium', 'cryo', 'fibrinogen', 'txa', 'tranexamic', 'pcc', 'kcentra', 'whole blood', 'damage control'], (h) => window.PSMtp ? window.PSMtp.mount(h, ctxFor('tool-mtp')) : notReady(h), { section: 'mtp' }),
     'tool-rcri': T('RCRI', 'Cardiac risk for non-cardiac surgery', 'heartPulse', [], (h) => mountScore(h, 'rcri'), { score: 'rcri' }),
     'tool-ariscat': T('ARISCAT', 'Postoperative pulmonary complications', 'lungs', [], (h) => mountScore(h, 'ariscat'), { score: 'ariscat' }),
     'tool-stopbang': T('STOP-BANG', 'Sleep apnea screening', 'zzz', [], (h) => mountScore(h, 'stopbang'), { score: 'stopbang' }),
     'tool-apfel': T('APFEL PONV Score', 'Adult risk of nausea and vomiting after surgery', 'pills', ['apfel', 'ponv risk', 'ponv score', 'nausea risk'], (h) => mountScore(h, 'apfel'), { score: 'apfel' }),
     'tool-fasting': T('Fasting', 'Last intake in, earliest start out', 'cup', ['npo', 'fasting', 'fast', 'clear liquid', 'breast milk', 'formula', 'meal', 'gum', 'aspiration'], mountFasting),
+    'tool-prophylaxis': T('Surgical Antibiotic Prophylaxis', 'Surgery and allergy in, agent, dose and redose out', 'shield', ['antibiotic', 'antibiotics', 'prophylaxis', 'surgical prophylaxis', 'ssi', 'surgical site infection', 'cefazolin', 'redose', 'allergy', 'beta-lactam', 'mrsa', 'vancomycin', 'ashp'], (h) => window.PSProphylaxis ? window.PSProphylaxis.mount(h, ctxFor('tool-prophylaxis')) : notReady(h), { section: 'prophylaxis' }),
     'tool-abg': T('ABG Interpretation', 'Primary disorder, compensation, mixed disorders', 'flask', ['abg', 'blood gas', 'arterial blood gas', 'acid', 'base', 'acid-base', 'acidosis', 'alkalosis', 'acidemia', 'alkalemia', 'ph', 'paco2', 'pco2', 'hco3', 'bicarbonate', 'compensation', 'winter', 'respiratory acidosis', 'metabolic acidosis', 'respiratory alkalosis', 'metabolic alkalosis', 'mixed disorder', 'henderson'], (h) => window.PSAbg ? window.PSAbg.mount(h, ctxFor('tool-abg')) : notReady(h)),
     'tool-ponv': T('PONV', 'APFEL score, how many agents, rescue', 'pills', ['ponv', 'nausea', 'vomiting', 'antiemetic', 'apfel', 'ondansetron', 'dexamethasone', 'droperidol', 'amisulpride', 'aprepitant', 'scopolamine', 'palonosetron', 'granisetron', 'promethazine', 'rescue', 'prophylaxis'], mountPONV),
     'tool-aldrete': T('Modified Aldrete', 'Ready to leave recovery?', 'bed', [], (h) => mountScore(h, 'aldrete'), { score: 'aldrete' }),
-    'tool-regional-finder': T('Regional Technique Finder', 'Mark the incision, get neuraxial and block options', 'person', ['regional', 'block', 'nerve block', 'incision', 'which block', 'technique', 'dermatome', 'surgery', 'analgesia', 'neuraxial', 'spinal', 'epidural', 'peripheral'], (h) => window.PSRegional ? window.PSRegional.mountFinder(h, ctxFor('tool-regional-finder')) : notReady(h)),
-    'tool-blocks': T('Peripheral Nerve Blocks', 'Technique, volume and schematic for each block', 'probe', ['nysora', 'block', 'nerve block', 'peripheral', 'ultrasound', 'interscalene', 'supraclavicular', 'infraclavicular', 'axillary', 'femoral', 'fascia iliaca', 'adductor canal', 'saphenous', 'popliteal', 'sciatic', 'peng', 'ipack', 'ankle', 'tap', 'transversus abdominis', 'rectus sheath', 'quadratus lumborum', 'erector spinae', 'esp', 'ilioinguinal', 'pecs', 'serratus', 'pifb', 'pecto-intercostal', 'parasternal', 'sternotomy', 'paravertebral', 'intercostal', 'cervical plexus', 'suprascapular', 'wrist'], (h) => window.PSRegional ? window.PSRegional.mountBlocks(h, ctxFor('tool-blocks')) : notReady(h)),
+    'tool-regional-finder': T('Regional Technique Finder', 'Mark the operative area, get neuraxial and block options', 'person', ['regional', 'block', 'nerve block', 'incision', 'which block', 'technique', 'dermatome', 'surgery', 'analgesia', 'neuraxial', 'spinal', 'epidural', 'peripheral'], (h) => window.PSRegional ? window.PSRegional.mountFinder(h, ctxFor('tool-regional-finder')) : notReady(h)),
+    'tool-blocks': T('Peripheral Nerve Blocks', 'Placement, ultrasound view and volumes by block', 'probe', ['nysora', 'block', 'nerve block', 'peripheral', 'ultrasound', 'interscalene', 'supraclavicular', 'infraclavicular', 'axillary', 'femoral', 'fascia iliaca', 'adductor canal', 'saphenous', 'popliteal', 'sciatic', 'peng', 'ipack', 'ankle', 'tap', 'transversus abdominis', 'rectus sheath', 'quadratus lumborum', 'erector spinae', 'esp', 'ilioinguinal', 'pecs', 'serratus', 'pifb', 'pecto-intercostal', 'parasternal', 'sternotomy', 'paravertebral', 'intercostal', 'cervical plexus', 'suprascapular', 'wrist'], (h) => window.PSRegional ? window.PSRegional.mountBlocks(h, ctxFor('tool-blocks')) : notReady(h)),
     'tool-neuraxial-guide': T('Neuraxial Guide', 'Level, technique and dose by procedure', 'spine', ['nysora', 'neuraxial', 'spinal', 'epidural', 'cse', 'combined spinal', 'intrathecal', 'bupivacaine', 'hyperbaric', 'chloroprocaine', 'dermatome', 'level', 't4', 't10', 'saddle', 'cesarean', 'c-section', 'hip', 'knee', 'tuffier', 'test dose', 'loss of resistance'], (h) => window.PSRegional ? window.PSRegional.mountNeuraxial(h, ctxFor('tool-neuraxial-guide')) : notReady(h)),
     'tool-neuraxial': T('Blocks on Anticoagulants', 'Drug and last dose in, earliest block out', 'drop', ['anticoag', 'neuraxial', 'epidural', 'spinal', 'block', 'heparin', 'enoxaparin', 'lmwh', 'warfarin', 'apixaban', 'rivaroxaban', 'edoxaban', 'dabigatran', 'doac', 'fondaparinux', 'clopidogrel', 'prasugrel', 'ticagrelor', 'aspirin', 'thrombolytic', 'asra'], mountNeuraxial),
     'tool-local': T('Local Anesthetic Doses', 'One agent or a mixture, with Exparel', 'syringe', ['local anesthetic', 'local anaesthetic', 'max dose', 'maximum dose', 'exparel', 'liposomal', 'mixture', 'toxicity', 'mg/kg'], mountLocal),
@@ -4769,17 +5821,28 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     'tool-intervention': T('AHA/ACC Valve Intervention', 'Repair or replace? Prompted questions', 'heartCircle', ['cardiothoracic', 'cardiac', 'valve', 'valvular', 'stenosis', 'regurgitation', 'aortic', 'mitral', 'tricuspid', 'tavi', 'tavr', 'savr', 'avr', 'teer', 'mitraclip', 'pmbc', 'commissurotomy', 'repair', 'replacement', 'prosthesis', 'mechanical', 'bioprosthe', 'acc', 'aha'], mountIntervention),
     'tool-chamber': T('ASE Chamber Quantification', 'Sizes and function against the ASE cutoffs', 'ruler', ['cardiothoracic', 'cardiac', 'echo', 'tee', 'ase', 'chamber', 'quantification', 'dilated', 'dilation', 'lvidd', 'lvedd', 'lvesd', 'lv size', 'lv mass', 'hypertrophy', 'wall thickness', 'rwt', 'ejection fraction', 'lvef', 'la volume', 'lavi', 'atrial', 'rv', 'right ventricle', 'tapse', 'fac', 'basal', 'tricuspid annulus', 'mitral annulus', 'annulus', 'annuli', 'annular dilatation', 'aorta', 'aortic root', 'sinus', 'sinuses of valsalva', 'ivc', 'ra pressure', 'right atrium', 'rvot', 'strain', 'rimp', 'tei', 's prime'], (h) => window.PSEcho ? window.PSEcho.mountChamber(h, ctxFor('tool-chamber')) : notReady(h)),
     'tool-diastolic': T('ASE Diastolic Function', 'Grade and filling pressure, step by step', 'inflow', ['cardiothoracic', 'cardiac', 'echo', 'tee', 'ase', 'diastolic', 'diastology', 'dysfunction', 'filling pressure', 'lap', 'e/e', 'e/a', 'tr velocity', 'la strain', 'lars', 'pulmonary vein', 'hfpef', 'relaxation', 'restrictive'], (h) => window.PSEcho ? window.PSEcho.mountDiastolic(h, ctxFor('tool-diastolic')) : notReady(h)),
+    'tool-tee': T('TEE Companion', 'Views, what to check pre and post bypass, what changed', 'probeEcho', ['cardiothoracic', 'cardiac', 'tee', 'transesophageal', 'echo', 'views', 'probe', 'midesophageal', 'transgastric', 'pre-bypass', 'post-bypass', 'cpb', 'rwma', 'sam', 'paravalvular', 'dvi', 'cabg', 'mitral repair', 'avr'], (h) => window.PSCardiac ? window.PSCardiac.mountTee(h, ctxFor('tool-tee')) : notReady(h), { section: 'tee' }),
+    'tool-mcs': T('Mechanical Support', 'LVAD, Impella, ECMO, IABP, ProtekDuo: questions and numbers', 'pump', ['cardiothoracic', 'cardiac', 'mcs', 'mechanical support', 'lvad', 'heartmate', 'vad', 'impella', 'ecmo', 'ecls', 'va ecmo', 'vv ecmo', 'iabp', 'balloon pump', 'protekduo', 'rvad', 'purge', 'suction event', 'pulsatility'], (h) => window.PSCardiac ? window.PSCardiac.mountMcs(h, ctxFor('tool-mcs')) : notReady(h), { section: 'mcs' }),
     'tool-infusions': T('Medications & Hematology', 'Drips, single doses, blood products and factors', 'ivbag', ['infusion', 'drip', 'pressor', 'vasopressor', 'inotrope', 'vasodilator', 'hemodynamic', 'bolus', 'mcg/kg/min', 'hematolog', 'coagulation', 'factor', 'pcc', 'antifibrinolytic', 'transfus', 'blood product', 'red cell', 'rbc', 'prbc', 'ffp', 'plasma', 'platelet', 'cryo', 'sedation', 'antiarrhythmic'], mountInfusions),
     'tool-peds': T('Pediatric Doses', 'Doses, tube sizes, fluids and blood volume', 'scale', ['pediatric', 'peds', 'child', 'weight', 'dose', 'dosing', 'ett', 'tube', 'lma', 'fluid', 'blood volume', 'mabl'], mountPeds),
   };
   // Quick references opened from a tool (not in a folder of their own).
-  const CARD_TITLES = { 'asra-anticoagulation': 'ASRA Anticoagulation Table', 'asa-fasting': 'ASA Fasting', 'asa-difficult-airway': 'ASA Difficult Airway', 'ase-valve-severity': 'ASE Grading Tables', 'acc-aha-valve-intervention': 'ACC/AHA Valve Tables', 'ponv-consensus': 'PONV Consensus' };
+  const CARD_TITLES = { 'asra-anticoagulation': 'ASRA Anticoagulation Table', 'asa-fasting': 'ASA Fasting', 'asa-difficult-airway': 'ASA Difficult Airway', 'ase-valve-severity': 'ASE Grading Tables', 'acc-aha-valve-intervention': 'ACC/AHA Valve Tables', 'ponv-consensus': 'PONV Consensus', 'ashp-surgical-prophylaxis': 'Surgical Antibiotic Prophylaxis' };
+  // A tool whose content is a reference.json section with a "reviewed" date shows only once the loaded file carries that date.
+  const PROPH_CARD = 'card-ashp-surgical-prophylaxis';
+  const available = (id) => {
+    const t = TOOLS[id];
+    if (!t || !t.section) return true;
+    return R.sectionReady(bundle, t.section) && (t.section !== 'prophylaxis' || R.proph.usable(bundle.prophylaxis));
+  };
+  /** A folder's tools as shown now. Without the prophylaxis calculator its quick reference stands in its place. */
+  const itemsOf = (f) => f.items.map((id) => available(id) ? id : id === 'tool-prophylaxis' && quickref('ashp-surgical-prophylaxis') ? PROPH_CARD : null).filter(Boolean);
   const folderOf = (id) => FOLDERS.find((f) => f.items.includes(id)) || null;
   const toolMeta = (id) => {
     if (TOOLS[id]) return TOOLS[id];
     if (id.startsWith('card-')) {
       const q = id.slice(5), ref = quickref(q);
-      return T(ref ? R.titleCase(ref.title) : (CARD_TITLES[q] || 'Quick reference'), ref ? (ref.short || ref.society) : '', 'table', [], (h) => mountQuickref(h, q), { quickref: q });
+      return T(ref ? R.titleCase(ref.title) : (CARD_TITLES[q] || 'Quick reference'), id === PROPH_CARD ? 'Recommended and β-lactam allergy agents by surgery' : ref ? (ref.short || ref.society) : '', 'table', [], (h) => mountQuickref(h, q), { quickref: q });
     }
     return null;
   };
@@ -4792,7 +5855,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     has(id) { return this.list.includes(id); },
     toggle(id) {
       if (this.has(id)) this.list = this.list.filter((x) => x !== id); else this.list.push(id);
-      LS.set('ps.ref.favorites', this.list);
+      LS.set('ps.ref.favorites', this.list); F.changed();
       F.toast(this.has(id) ? 'Added to favorites' : 'Removed from favorites');
     },
   };
@@ -4885,9 +5948,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       ${empty ? `<p class="wp">${esc(prompt || 'Enter the weight to calculate the doses.')}</p>` : ''}
     </div>`;
   }
-  function compactWeight(id, text) {
+  function compactWeight(id, text, badge) {
     const empty = R.num(text) === null;
-    return `<label class="r-cweight${empty ? '' : ' ok'}" for="${id}">${I.scale}<span class="cwl">Weight</span><input id="${id}" data-a="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(text)}" aria-label="Patient weight in kilograms"><span class="unit">kg</span>${empty ? '<span class="r-badge">For totals</span>' : '<span class="r-cleared">Clears when you leave</span>'}</label>`;
+    return `<label class="r-cweight${empty ? '' : ' ok'}" for="${id}">${I.scale}<span class="cwl">Weight</span><input id="${id}" data-a="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(text)}" aria-label="Patient weight in kilograms"><span class="unit">kg</span>${empty ? `<span class="r-badge">${esc(badge || 'For totals')}</span>` : '<span class="r-cleared">Clears when you leave</span>'}</label>`;
   }
   const seg = (a, options, value, label) => `<div class="r-seg" role="group" aria-label="${esc(label || '')}">${options.map(([v, l]) => `<button type="button" data-a="${a}" data-v="${esc(v)}" aria-pressed="${String(v) === String(value)}">${esc(l)}</button>`).join('')}</div>`;
   const switchRow = (a, on, title, detail, opts) => `<button type="button" class="r-switchrow" role="switch" aria-checked="${!!on}" data-a="${a}"${opts && opts.k ? ` data-k="${esc(opts.k)}"` : ''}${opts && opts.tint ? ` style="--tint:${opts.tint}"` : ''}><span class="st"><span class="sl">${esc(title)}${opts && opts.points ? ` <span class="pts">+${opts.points}</span>` : ''}</span>${detail ? `<span class="sd">${esc(detail)}</span>` : ''}</span><span class="r-switch" aria-hidden="true"></span></button>`;
@@ -4922,10 +5985,25 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   const lowerFirst = (s) => (!s ? s : (s.length > 1 && /\p{Lu}/u.test(s[1]) ? s : s[0].toLowerCase() + s.slice(1)));
   const loading = (what) => `<p class="r-muted">${bundleFailed ? 'The reference file did not load. Check the connection and reload.' : 'Loading ' + esc(what) + '…'}</p>`;
   function notReady(host) { host.innerHTML = `<p class="r-muted">This tool is still loading. Reload the page if it does not appear.</p>`; }
+  /** Chips for one choice; options are [id, label]. */
+  const chips = (a, options, selected, label) => `<div class="r-pills r-choices" role="group" aria-label="${esc(label || '')}">${options.map(([v, l]) => `<button type="button" class="r-pill" data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === selected}">${esc(l)}</button>`).join('')}</div>`;
+  /** An ⓘ that opens the text under it (action "info"); the tool keeps which are open in a Set. */
+  const infoBtn = (open, k, label) => `<button type="button" class="r-info" data-a="info" data-k="${esc(k)}" aria-expanded="${open.has(k)}" aria-label="${esc(label)}">${I.info}</button>`;
+  const infoBox = (open, k, paragraphs, title) => open.has(k) ? `<div class="r-infobox" data-key="info-${esc(k)}">${title ? `<strong>${esc(title)}</strong>` : ''}${paragraphs.filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '';
+  const toggleIn = (set, k) => { if (set.has(k)) set.delete(k); else set.add(k); };
+  const TAG = { verify: 'var(--accent)', cited: 'var(--accent-2)', checked: 'var(--new)', plain: 'var(--fg-3)' };
+  /** A small tag that says how firm a number is, linked to its source where it has one. */
+  const evTag = (text, url) => { const c = `class="r-evtag" style="--c:${TAG[R.tagTone(text)]}"`; return url ? `<a ${c} href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(text)}: opens the source">${esc(text)} ↗</a>` : `<span ${c}>${esc(text)}</span>`; };
+  /** Rows of [item, value, flag]. */
+  const flagTable = (rows) => `<div class="r-card flush r-flagrows">${rows.map((r) => `<div class="fr"><p><strong>${esc(r[0] || '')}</strong>${r[2] ? evTag(r[2]) : ''}</p>${r[1] ? `<span>${esc(r[1])}</span>` : ''}</div>`).join('')}</div>`;
+  /** Short source links ("Hahn 2013 ↗"); the full label is the link's title. */
+  const sourceChips = (list) => list.length ? `<div class="r-srcs">${eyebrow('Sources')}<div class="r-pills">${list.map((s) => `<a class="r-srcchip" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.label)}" aria-label="${esc(s.label)}">${esc(R.shortLabel(s.label))} ↗</a>`).join('')}</div></div>` : '';
+  /** What a tool of a reviewed section shows before its content is there: null when it may show. */
+  const sectionGate = (id) => available(id) ? null : bundle ? '<p class="r-muted">This tool is not in this copy of the reference file yet.</p>' : loading('the reference');
   /** Re-render once the bundle arrives (tools that need reference.json). */
   function whenBundle(update) { if (!bundle) loadBundle().then(() => update()); }
   // Context handed to tools that live in other files (the echo tools).
-  function ctxFor(id) { return { R, F, I, esc, view, eyebrow, numIn, seg, switchRow, radioRow, pills, resultCard, caution, footnote, ghostLink, takeList, factTable, refTable, sourceLine, weightField, checkRow, progress, bundle: () => bundle, loadBundle, toolId: id }; }
+  function ctxFor(id) { return { R, F, I, esc, view, eyebrow, numIn, seg, switchRow, radioRow, pills, resultCard, caution, footnote, ghostLink, takeList, factTable, refTable, sourceLine, weightField, checkRow, progress, compactWeight, whenBundle, monthYear, fmtClock, toLocalInput, fromLocalInput, chips, infoBtn, infoBox, toggleIn, evTag, flagTable, sourceChips, sectionGate: () => sectionGate(id), hasTool: available, bundle: () => bundle, loadBundle, toolId: id }; }
 
   // ---------- quick reference card ----------
   function mountQuickref(host, id) {
@@ -4947,8 +6025,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
           if (w === null) text = R.fmt(d.perKg) + (d.perKgHigh ? '–' + R.fmt(d.perKgHigh) : '') + ' ' + d.unit + '/kg';
           else if (d.aboveKg && w > d.aboveKg && d.aboveText) text = d.aboveText;
           else text = R.peds.doseText(d.perKg, d.perKgHigh ?? null, d.unit, w, null, d.max ?? null).text;
-          let vials = '';
-          if (w !== null && d.vialSize) { let mg = d.perKg * w; if (d.max) mg = Math.min(mg, d.max); vials = Math.ceil(mg / d.vialSize) + ' × ' + (d.vialName || 'vial'); }
+          const vials = R.vialText(d, w);
           h += `<div class="dr"><div class="dl"><span>${esc(d.label)}</span>${d.note ? `<small>${esc(d.note)}</small>` : ''}</div><div class="dv"><span class="${w === null ? 'muted' : ''}">${esc(text)}</span>${vials ? `<small style="color:${tint}">${esc(vials)}</small>` : ''}</div></div>`;
         }
         h += `</div></section>`;
@@ -4990,7 +6067,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       let h = `<div class="r-stack">`;
       h += resultCard(tone, `<div class="r-rowtop">${eyebrow(def.name)}${empty ? '' : `<button type="button" class="r-link" data-a="reset">${I.reset} Reset</button>`}</div>
         <div class="r-big"><span class="n">${score}</span><span class="of">of ${max}</span><button type="button" class="r-ghost sm" data-a="copy">${I.copy}Copy</button></div>
-        ${band ? `<div class="r-band"><span class="dot" style="background:${tone}"></span><strong>${esc(band.label)}</strong></div><p class="r-detail">${esc(band.detail)}</p>` : ''}`);
+        ${band ? `<div class="r-band"><span class="dot" style="background:${tone}"></span><strong>${esc(band.label)}</strong></div><p class="r-detail">${esc(band.detail)}</p>` : ''}${def.next ? `<div class="r-btns">${ghostLink('#tool-' + def.next.tool, I.chevR, def.next.label)}</div>` : ''}`);
       h += `<section class="r-card flush">${def.items.map((it) => scoreItem(it, sel)).join('')}</section>`;
       h += `<section class="r-sec">${eyebrow('Interpretation')}<div class="r-card flush">${def.bands.map((b) => {
         const on = score >= b.lo && score <= b.hi;
@@ -5438,21 +6515,28 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 
   // ---------- ASE valve severity ----------
   function mountValves(host) {
-    const st = { lesion: 'as', texts: {}, signs: new Set() };
+    const st = { lesion: 'as', texts: {}, signs: new Set(), height: '', weight: '' };
     view(host, () => {
       const lesion = R.valveLesions.find((l) => l.id === st.lesion), params = R.valveParams(st.lesion);
       const numbers = {}; for (const [k, v] of Object.entries(st.texts)) { const n = R.num(v); if (n !== null) numbers[k] = n; }
       const input = { numbers, signs: st.signs }, empty = !Object.keys(numbers).length && !st.signs.size;
-      const r = R.valveRead(st.lesion, input);
+      // An empty field of aortic stenosis is filled from the LVOT and VTI values (never a typed one); the reading grades the value shown.
+      const occupied = Object.keys(st.texts).filter((k) => (st.texts[k] || '').trim());
+      const bsa = R.bsa(R.num(st.height), R.num(st.weight)), calc = R.valveCalculate(st.lesion, numbers, occupied, { bsa });
+      const r = R.valveRead(st.lesion, R.valveGraded(input, calc));
       const tone = r.overall ? GRADE_COLOR[r.overall] : (empty ? 'var(--fg-3)' : 'var(--accent-2)');
-      let h = `<div class="r-stack"><div class="r-pickrow">${seg('lesion', R.valveLesions.map((l) => [l.id, l.short]), st.lesion, 'Lesion')}${empty ? '' : `<button type="button" class="r-iconbtn" data-a="clear" aria-label="Clear the measurements">${I.reset}</button>`}</div>`;
+      let h = `<div class="r-stack"><div class="r-pickrow">${seg('lesion', R.valveLesions.map((l) => [l.id, l.short]), st.lesion, 'Lesion')}${empty && !st.height && !st.weight ? '' : `<button type="button" class="r-iconbtn" data-a="clear" aria-label="Clear the measurements">${I.reset}</button>`}</div>`;
       h += resultCard(tone, `${eyebrow(lesion.name, tone)}<p class="r-headline big${empty ? ' muted' : ''}">${esc(R.titleCase(r.headline))}</p><p class="r-detail">${esc(r.explanation)}</p>
         ${r.lines.length ? `<div class="r-chips">${r.lines.map((l) => `<span>${l.grade ? `<i style="background:${GRADE_COLOR[l.grade]}"></i>` : ''}${esc(l.label)}: ${esc(l.text)}</span>`).join('')}</div>` : ''}
         ${r.cautions.map(caution).join('')}`);
       h += `<section class="r-sec">${eyebrow('Measurements')}<div class="r-card flush">${params.filter((p) => p.kind !== 'sign').map((p) => {
-        const v = R.num(st.texts[p.id]), g = v === null ? null : R.valveGrade(p, v);
-        return `<div class="r-meas"><label class="mt" for="v-${st.lesion}-${p.id}"><span>${esc(p.label)}</span>${p.hint ? `<small>${esc(p.hint)}</small>` : ''}</label>${g ? `<i class="gd" style="background:${GRADE_COLOR[g]}" title="${R.gradeLabel(g)}"></i>` : '<i class="gd"></i>'}${numIn('v-' + st.lesion + '-' + p.id, st.texts[p.id], 'num', { k: p.id, label: p.label })}<span class="mu">${esc(p.unit)}</span></div>`;
-      }).join('')}</div></section>`;
+        const c = occupied.includes(p.id) ? null : calc.values[p.id] || null;
+        const v = c ? c.value : R.num(st.texts[p.id]), g = v === null ? null : R.valveGrade(p, v);
+        return `<div class="r-meas${c ? ' calc' : ''}">${p.id === 'lvotd' ? '<p class="ml">Optional: the empty fields above are calculated from these.</p>' : ''}<label class="mt" for="v-${st.lesion}-${p.id}"><span>${esc(p.label)}</span>${p.hint ? `<small>${esc(p.hint)}</small>` : ''}${c ? `<small class="mc">${esc(c.caption)}</small>` : ''}</label>${g ? `<i class="gd" style="background:${GRADE_COLOR[g]}" title="${R.gradeLabel(g)}"></i>` : '<i class="gd"></i>'}${numIn('v-' + st.lesion + '-' + p.id, st.texts[p.id], 'num', { k: p.id, label: c ? `${p.label}: ${c.text}, ${c.caption}` : p.label, ph: c ? c.text : undefined })}<span class="mu">${esc(p.unit)}</span></div>`;
+      }).join('')}</div>${calc.notes.map((n) => `<p class="r-small">${esc(n)}</p>`).join('')}`;
+      if (st.lesion === 'as') h += `<div class="r-pair"><label class="r-field" for="v-height"><span>Height (cm)</span>${numIn('v-height', st.height, 'height', { label: 'Height in centimetres', wide: true })}</label><label class="r-field" for="v-weight"><span>Weight (kg)</span>${numIn('v-weight', st.weight, 'weight', { label: 'Weight in kilograms', wide: true })}</label></div>
+        <p class="r-small">${bsa ? (calc.values.avai || calc.values.svi ? `Indexed values use BSA <strong>${R.fixed(bsa, 2)} m²</strong> from this height and weight.` : `BSA <strong>${R.fixed(bsa, 2)} m²</strong> from this height and weight.`) : 'Optional: height and weight give the body surface area for the indexed values.'}</p>`;
+      h += `</section>`;
       const signs = params.filter((p) => p.kind === 'sign');
       if (signs.length) h += `<section class="r-sec">${eyebrow('Signs')}<div class="r-card flush">${signs.map((p) => {
         const on = st.signs.has(p.id);
@@ -5462,7 +6546,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       return h + `</div>`;
     }, {
       lesion(el) { st.lesion = el.dataset.v; st.texts = {}; st.signs = new Set(); },
-      clear() { st.texts = {}; st.signs = new Set(); },
+      clear() { st.texts = {}; st.signs = new Set(); st.height = ''; st.weight = ''; },
+      height(el) { st.height = el.value; },
+      weight(el) { st.weight = el.value; },
       num(el) { st.texts[el.dataset.k] = el.value; },
       sign(el) { const k = el.dataset.k; if (st.signs.has(k)) st.signs.delete(k); else st.signs.add(k); },
     });
@@ -5510,7 +6596,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   function searchHTML(q) {
     const s = q.toLowerCase();
     const tools = [];
-    for (const f of FOLDERS) for (const id of f.items) {
+    for (const f of FOLDERS) for (const id of itemsOf(f)) {
       const t = toolMeta(id);
       if (!t) continue;
       let hit = (t.title + ' ' + t.blurb).toLowerCase().includes(s) || t.keywords.some((k) => k.includes(s) || s.includes(k));
@@ -5522,7 +6608,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       }
       if (hit) tools.push(id);
     }
-    const refs = (bundle ? bundle.quickrefs : []).filter((r) => refSearchText(r).includes(s));
+    const refs = (bundle ? bundle.quickrefs : []).filter((r) => !(r.id === 'ashp-surgical-prophylaxis' && available('tool-prophylaxis')) && refSearchText(r).includes(s));
     const posts = F.posts().filter((p) => (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ')).toLowerCase().includes(s));
     if (!tools.length && !refs.length && !posts.length) return `<div class="r-empty"><strong>Nothing matches “${esc(q)}”</strong><span>Try a drug, a score, a society or a procedure.</span></div>`;
     let h = '';
@@ -5543,6 +6629,11 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     const on = favs.has(id);
     return `<div class="r-tile"><a class="r-tilelink" href="#${id}"><span class="ti">${I[t.icon] || I.table}</span><span class="tt">${esc(t.title)}</span><span class="tb">${esc(t.blurb)}</span></a><button type="button" class="r-star" data-fav="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}">${on ? I.starFill : I.star}</button></div>`;
   }
+  // The tools opened last, newest first, in this browser only (RecentTools in the app). Emergency tools have the first row already.
+  const recents = {
+    list: () => { const v = LS.get('ps.ref.recents', []); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; },
+    opened(id) { const f = folderOf(id); if (f && f.id === 'emergency') return; LS.set('ps.ref.recents', [id, ...this.list().filter((x) => x !== id)].slice(0, 8)); },
+  };
   let homeQuery = '';
   function homeHTML() {
     let h = `<div class="r-stack"><label class="r-searchbox" for="ref-q">${I.search}<input id="ref-q" type="search" autocomplete="off" placeholder="Drug, score, society, procedure" value="${esc(homeQuery)}" aria-label="Search the reference"></label><div id="ref-home-body">${homeBody()}</div></div>`;
@@ -5551,19 +6642,21 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   function homeBody() {
     if (homeQuery.trim()) return searchHTML(homeQuery.trim());
     let h = '';
-    const favList = favs.list.filter((id) => toolMeta(id));
+    const favList = favs.list.filter((id) => toolMeta(id) && available(id));
+    const recentList = recents.list().filter((id) => toolMeta(id) && available(id) && !favList.includes(id)).slice(0, 4);
     if (favList.length) h += `<section class="r-sec">${eyebrow('Favorites')}<div class="r-tiles">${favList.map(tile).join('')}</div></section>`;
+    if (recentList.length) h += `<section class="r-sec">${eyebrow('Recent')}<div class="r-chiprow">${recentList.map((id) => { const t = toolMeta(id); return `<a class="r-recent" href="#${id}">${I[t.icon] || I.table}<span>${esc(t.title)}</span></a>`; }).join('')}</div></section>`;
     h += `<section class="r-sec"><nav class="r-card flush r-folders" aria-label="Reference folders">${FOLDERS.map((f) => {
-      const one = f.items.length === 1, t1 = one ? toolMeta(f.items[0]) : null;
-      const summary = one ? t1.blurb : f.items.map((id) => (toolMeta(id) || {}).title).join(' · ');
-      return `<a class="r-folder" href="#${one ? f.items[0] : 'folder-' + f.id}" style="--tint:${f.tint}"><span class="fi">${I[f.icon]}</span><span class="ft"><span class="fn">${esc(f.title)}</span><span class="fs">${esc(summary)}</span></span>${one ? '' : `<span class="fc">${f.items.length}</span>`}${I.chevR}</a>`;
+      const items = itemsOf(f), one = f.items.length === 1, t1 = one ? toolMeta(f.items[0]) : null;
+      const summary = one ? t1.blurb : items.map((id) => (toolMeta(id) || {}).title).join(' · ');
+      return `<a class="r-folder" href="#${one ? f.items[0] : 'folder-' + f.id}" style="--tint:${f.tint}"><span class="fi">${I[f.icon]}</span><span class="ft"><span class="fn">${esc(f.title)}</span><span class="fs">${esc(summary)}</span></span>${one ? '' : `<span class="fc">${items.length}</span>`}${I.chevR}</a>`;
     }).join('')}</nav>`;
-    h += footnote('Calculators ask for what they need and give the answer; the condensed references cite their society document and link to it. A reference aid for licensed clinicians: it does not replace clinical judgment or your institution\'s protocols, and it has not been reviewed or cleared by the FDA. Confirm against the source before acting. Favorites are kept on this device.');
+    h += footnote('Calculators ask for what they need and give the answer; the condensed references cite their society document and link to it. A reference aid for licensed clinicians: it does not replace clinical judgment or your institution\'s protocols, and it has not been reviewed or cleared by the FDA. Confirm against the source before acting. Favorites are kept in this browser' + ((window.PSConfig || {}).account ? ', and in your account when you sign in' : '') + '.');
     if (bundle && bundle.updated) h += `<p class="r-eyebrow small">Content reviewed ${esc(monthYear(bundle.updated))}</p>`;
     return h + `</section>`;
   }
   function folderHTML(f) {
-    return `<div class="r-stack"><div class="r-tiles">${f.items.map(tile).join('')}</div>${footnote('Tap the star on a tool to keep it in your favorites at the top of Reference.')}${f.note ? footnote(f.note) : ''}</div>`;
+    return `<div class="r-stack"><div class="r-tiles">${itemsOf(f).map(tile).join('')}</div>${footnote('Tap the star on a tool to keep it in your favorites at the top of Reference.')}${f.note ? footnote(f.note) : ''}</div>`;
   }
 
   // ---------- router and page chrome ----------
@@ -5660,6 +6753,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       return;
     }
     refEl.innerHTML = `<div class="r-page">${headHTML(h, t.title, { fav: true })}<div class="r-tool" id="ref-tool"></div></div>`;
+    recents.opened(h);
     try { cleanup = t.mount($('#ref-tool')) || null; }
     catch (e) { $('#ref-tool').innerHTML = `<p class="r-muted">This tool hit an error: ${esc(e && e.message)}. Reload the page to try again.</p>`; }
     // A quick reference's title arrives with the bundle.
@@ -5701,11 +6795,218 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
   F.onPosts(() => { if (current === 'reference' && homeQuery.trim()) { const b = $('#ref-home-body'); if (b) b.innerHTML = homeBody(); } });
+  // Favorites that came with a sync (account.js); one this site has no tool for is kept and not shown.
+  F.onFavorites((ids) => {
+    favs.list = ids.slice();
+    if (current === 'reference' && !homeQuery.trim()) $('#ref-home-body').innerHTML = homeBody();
+    else if (current) refEl.querySelectorAll('[data-fav]').forEach((b) => {
+      const on = favs.has(b.dataset.fav), s = b.querySelector('svg');
+      if ((b.getAttribute('aria-pressed') === 'true') === on) return;
+      b.setAttribute('aria-pressed', String(on)); if (s) s.outerHTML = on ? I.starFill : I.star;
+    });
+  });
   window.PSRefUI = { go, toolMeta, ctxFor };
   route();
   // Warm the cache once the feed has painted, so the tab opens instantly.
   setTimeout(loadBundle, 1500);
 })();
+</script>
+<script>
+/* Sign-in and sync (1.14): saved papers, read marks, starred tools and paper notes follow the reader between this site and
+   the app. Nothing about a patient is part of it. Off, with no button and no request to anyone, until reference.json's
+   "account" section is filled in (docs/ACCOUNTS.md). The app does the same in ios/Shared/AccountSync.swift; both pass the
+   cases in tools/account-sync-cases.json. */
+(function (root) {
+  'use strict';
+  // An item is "<kind>:<id>" → [value, time]. Kinds: s saved, r read, f starred tool (1 or 0), n paper note (text or "").
+  const KEEP_REMOVED = 180 * 86400000;
+  const none = (k) => (k[0] === 'n' ? '' : 0);
+  const newer = (a, b) => (a[1] !== b[1] ? a[1] > b[1] : String(a[0]) >= String(b[0]));
+
+  /** What changed here since the last sync gets the time `now`; what is gone is kept as removed. */
+  function stamp(known, here, now) {
+    const out = Object.assign({}, known);
+    for (const k of Object.keys(here)) if (!out[k] || out[k][0] !== here[k]) out[k] = [here[k], now];
+    for (const k of Object.keys(out)) if (!(k in here) && out[k][0]) out[k] = [none(k), now];
+    return out;
+  }
+  /** The later of the two for each item. */
+  function merge(a, b, now) {
+    const out = {};
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const v = !a[k] ? b[k] : !b[k] ? a[k] : newer(a[k], b[k]) ? a[k] : b[k];
+      if (v[0] || now - v[1] < KEEP_REMOVED) out[k] = v;
+    }
+    return out;
+  }
+  /** The first sync of a device: nothing on either side is lost; two different notes on a paper are both kept. */
+  function join(remote, here, now) {
+    const out = Object.assign({}, remote);
+    for (const k of Object.keys(here)) {
+      const r = out[k];
+      if (!r || !r[0]) out[k] = [here[k], now];
+      else if (k[0] === 'n' && r[0] !== here[k] && !r[0].split(' · ').includes(here[k])) out[k] = [(r[0] + ' · ' + here[k]).slice(0, 280), now];
+    }
+    return out;
+  }
+  function present(items) { const o = {}; for (const k of Object.keys(items)) if (items[k][0]) o[k] = items[k][0]; return o; }
+  /** Only well-formed items are taken from the server. */
+  function clean(x) {
+    const o = {};
+    if (x && typeof x === 'object' && !Array.isArray(x)) for (const k of Object.keys(x)) {
+      const v = x[k];
+      if (!/^[srfn]:.{1,200}$/.test(k) || !Array.isArray(v) || typeof v[1] !== 'number') continue;
+      if (k[0] === 'n' ? typeof v[0] === 'string' : v[0] === 0 || v[0] === 1) o[k] = [v[0], v[1]];
+    }
+    return o;
+  }
+
+  // The site's name for a tool → the app's.
+  const SCORES = ['rcri', 'ariscat', 'stopbang', 'apfel', 'aldrete'];
+  function toApp(id) {
+    if (id.startsWith('card-')) return 'quickref:' + id.slice(5);
+    const t = id.replace(/^tool-/, '');
+    return SCORES.includes(t) ? 'score:' + t : t;
+  }
+  const toSite = (k) => (k.startsWith('quickref:') ? 'card-' + k.slice(9) : 'tool-' + k.replace(/^score:/, ''));
+
+  /** What was changed here while a sync was under way, put on top of its result. */
+  function during(items, before, after, now) {
+    const known = {}; for (const k of Object.keys(before)) known[k] = [before[k], 0];
+    const s = stamp(known, after, now), out = Object.assign({}, items);
+    for (const k of Object.keys(s)) if (s[k][1] === now) out[k] = s[k];
+    return out;
+  }
+
+  const Sync = { stamp, merge, join, present, clean, during, toApp, toSite };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = Sync; return; }
+
+  const F = root.PSFeed, C = (root.PSConfig || {}).account;
+  if (!F || !C || !C.apiKey || !C.projectId || !C.authDomain) return;
+  const LS = F.LS, SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
+  const btn = document.querySelector('#btn-account');
+  let auth = null, lib = null, user = null, busy = false, again = false, last = '';
+
+  async function load() {
+    if (auth) return auth;
+    const [app, a] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]);
+    lib = a;
+    auth = a.getAuth(app.initializeApp({ apiKey: C.apiKey, authDomain: C.authDomain, projectId: C.projectId }));
+    a.onAuthStateChanged(auth, (u) => { user = u; paint(); if (u) sync(); });
+    return auth;
+  }
+
+  // ---------- this browser's lists ----------
+  function here() {
+    const o = {};
+    F.savedIds().forEach((i) => { o['s:' + i] = 1; });
+    F.readIds().forEach((i) => { o['r:' + i] = 1; });
+    LS.get('ps.ref.favorites', []).forEach((i) => { o['f:' + toApp(i)] = 1; });
+    const n = LS.get('ps.paperNotes', {}); Object.keys(n).forEach((i) => { o['n:' + i] = n[i]; });
+    return o;
+  }
+  function put(items) {
+    const p = present(items), of = (c) => Object.keys(p).filter((k) => k[0] === c);
+    F.setSaved(of('s').map((k) => k.slice(2)));
+    F.setRead(of('r').map((k) => k.slice(2)));
+    const fav = of('f').sort((a, b) => items[a][1] - items[b][1]).map((k) => toSite(k.slice(2)));
+    const now = LS.get('ps.ref.favorites', []), kept = now.filter((i) => fav.includes(i));
+    F.setFavorites(kept.concat(fav.filter((i) => !kept.includes(i))));
+    const n = {}; of('n').forEach((k) => { n[k.slice(2)] = p[k]; }); F.setNotes(n);
+  }
+
+  // ---------- one document per reader ----------
+  const doc = () => `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(C.projectId)}/databases/(default)/documents/users/${encodeURIComponent(user.uid)}`;
+  async function call(url, opt) {
+    const r = await fetch(url, Object.assign({}, opt, { headers: { Authorization: 'Bearer ' + await user.getIdToken(), 'Content-Type': 'application/json' } }));
+    if (r.status === 404 && !(opt && opt.method)) return null;
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  }
+  async function pass() {
+    const d = await call(doc());
+    let remote = {};
+    try { remote = clean(JSON.parse(d.fields.items.stringValue)); } catch (e) {}
+    const k = LS.get('ps.sync.known', null), now = Date.now(), before = here();
+    let mine = k && k.uid === user.uid ? merge(stamp(k.items, before, now), remote, now) : join(remote, before, now);
+    if (JSON.stringify(present(mine)) !== JSON.stringify(present(remote)) || Object.keys(mine).some((x) => !remote[x] || remote[x][1] !== mine[x][1])) {
+      const pre = d ? 'currentDocument.updateTime=' + encodeURIComponent(d.updateTime) : 'currentDocument.exists=false';
+      await call(doc() + '?' + pre, { method: 'PATCH', body: JSON.stringify({ fields: { items: { stringValue: JSON.stringify(mine) } } }) });
+    }
+    const after = here();
+    LS.set('ps.sync.known', { uid: user.uid, items: mine });
+    if (JSON.stringify(after) !== JSON.stringify(before)) { mine = during(mine, before, after, Date.now()); again = true; }
+    put(mine);
+  }
+  async function sync() {
+    if (!user) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      // Another device wrote in between: read again and add this one's changes to it.
+      for (let i = 0; ; i++) { try { await pass(); break; } catch (e) { if (i < 2 && (e.status === 409 || e.status === 400 || e.status === 412)) continue; throw e; } }
+      last = 'Up to date';
+    } catch (e) { last = 'Could not sync just now. It will try again.'; }
+    busy = false; paint();
+    if (again) { again = false; sync(); }
+  }
+  let timer; const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 2500); };
+
+  // ---------- the panel ----------
+  const MARK = {
+    apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+    google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>',
+  };
+  function paint() {
+    btn.hidden = false;
+    btn.setAttribute('aria-pressed', String(!!user));
+    const el = document.querySelector('#account'); if (!el) return;
+    if (user) {
+      const by = (user.providerData[0] || {}).providerId === 'apple.com' ? 'Apple' : 'Google';
+      el.innerHTML = `<p>Signed in with ${by}. Saved papers, notes, read marks and starred tools match the app.</p><p class="authors-basis" role="status">${F.esc(last)}</p>
+        <div class="sheet-actions"><button class="btn" data-acc="sync">Sync now</button><button class="btn" data-acc="out">Sign out</button><button class="btn" data-acc="delete">Delete account</button></div>`;
+    } else {
+      el.innerHTML = `<p>Your saved papers, notes, read marks and starred tools, on this site and in the app. Use the same button on both.</p>
+        <div class="acc-btns">${C.apple ? `<button class="btn acc apple" data-acc="apple.com">${MARK.apple} Sign in with Apple</button>` : ''}<button class="btn acc" data-acc="google.com">${MARK.google} Sign in with Google</button></div>
+        <p class="authors-basis" role="status">${F.esc(last)}</p>`;
+    }
+  }
+  function open() {
+    F.openPanel('Account', `<h2 id="sheet-title">Your account</h2><div class="about" id="account"></div><p class="note">Patients you enter in the app stay on your phone. They are never part of this account.</p>`);
+    paint(); load().catch(() => { last = 'Sign-in could not load. Check your connection.'; paint(); });
+  }
+  const provider = (id) => (id === 'apple.com' ? new lib.OAuthProvider(id) : new lib.GoogleAuthProvider());
+  function say(e) {
+    const c = (e && e.code) || '';
+    if (/popup-closed|cancelled-popup|user-cancelled/.test(c)) return '';
+    if (/popup-blocked/.test(c)) return 'The browser blocked the sign-in window. Allow pop-ups for this site and try again.';
+    if (/account-exists/.test(c)) return 'You first signed in with the other button. Use that one.';
+    return 'That did not work. Try again in a moment.';
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-acc]'); if (!b) return;
+    const a = b.dataset.acc;
+    if (a === 'sync') { sync(); return; }
+    // The window has to open in the click itself, so the library is loaded when the panel opens.
+    if (!auth) { last = 'Still loading. Try again.'; paint(); return; }
+    try {
+      if (a === 'out') { await lib.signOut(auth); LS.set('ps.sync.known', null); last = ''; }
+      else if (a === 'delete') {
+        if (!root.confirm('Delete your account and everything synced to it? What is in this browser and on your phone stays there.')) return;
+        await lib.reauthenticateWithPopup(user, provider((user.providerData[0] || {}).providerId));
+        await call(doc(), { method: 'DELETE' });
+        await user.delete(); LS.set('ps.sync.known', null); last = 'Account deleted.';
+      } else { last = ''; await lib.signInWithPopup(auth, provider(a)); }
+    } catch (err) { last = say(err); }
+    paint();
+  });
+  btn.addEventListener('click', open);
+  F.onChange(soon);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+  paint();
+  // Signed in here before: the library is only fetched then, or when the panel opens.
+  if (LS.get('ps.sync.known', null)) load().catch(() => {});
+})(typeof window === 'undefined' ? globalThis : window);
 </script>
 </body>
 </html>

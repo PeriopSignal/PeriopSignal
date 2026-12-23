@@ -265,6 +265,10 @@ enum BloodProducts {
     static let fluidSteps: [String: Double] = ["crystalloid": 1000, "colloid": 250]
     static let fluidLimit = 30000.0
 
+    /// Blood loss and urine (1.14): one tap adds to the total, which can still be typed.
+    static let outputAdds: [String: [Double]] = ["ebl": [50, 100, 250], "uop": [50, 100, 250]]
+    static func adding(_ v: Double, to total: Double?) -> Double { min((total ?? 0) + v, fluidLimit) }
+
     /// "PRBC 2 units · FFP 2 units · Cryo 10 units · Cell saver 450 mL", the case's totals.
     static func text(_ r: PatientRecord) -> String {
         var parts: [String] = units.compactMap { u in

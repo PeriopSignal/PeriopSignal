@@ -81,6 +81,8 @@ struct PatientView: View {
     @State private var tipBar = PatientTipBarFrames()
     /// Asks the tab to scroll back to the top (the tips start there).
     @State private var scrollToTop = 0
+    /// Goes up with each tap of the pinned +: the quick-add bar takes the keyboard.
+    @State private var quickAddFocus = 0
     /// Screenshot runs: asks the tab to scroll to -ps.patient.jump once the tab it names is showing.
     @State private var shotJump = 0
     /// 1.11 (P1-5): the section at the top of the viewport, whose jump chip is drawn filled and kept in view. Set only
@@ -134,6 +136,7 @@ struct PatientView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 4)
                     .padding(.bottom, 32)
+                    .readableWidth()
                     // Where the tab's content ends, for the current chip at the end of the tab.
                     .background {
                         GeometryReader { g in
@@ -176,6 +179,15 @@ struct PatientView: View {
                 .onChange(of: received) { _, new in if new != nil { boxes.start(patient.record) } }
                 .modifier(PatientCasePresentations())
                 .modifier(CaseTimersPresentation())
+                .toolbar {
+                    // The number pad has no Return key. The Preoperative tab has its own Previous / Next / Done.
+                    ToolbarItemGroup(placement: .keyboard) {
+                        if tab != .preop {
+                            Spacer()
+                            Button("Done") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+                        }
+                    }
+                }
                 .onChange(of: scrollToTop) { _, _ in
                     withAnimation(.snappy) { proxy.scrollTo(Self.topID, anchor: .top) }
                 }
@@ -279,6 +291,10 @@ struct PatientView: View {
                     .onAppear { ShotTrace.note("page appear \(e)"); ShotReady.pageShown() }
                     .onDisappear { ShotTrace.note("page disappear \(e)") }
                     #endif
+            }
+            // Papers for this case.
+            .navigationDestination(for: Post.self) { post in
+                DeepDiveView(post: post, onOpenPaper: { webLink = WebLink(url: $0) })
             }
             .navigationDestination(for: RefRoute.self) { route in
                 RefDestination(route: route, push: { path.append($0) }, openURL: { webLink = WebLink(url: $0) }, path: nil, handoff: handoff, caseBound: true)
@@ -601,6 +617,7 @@ struct PatientView: View {
                     .foregroundStyle(PS.fg3)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 4)
+                CaseStarterChips().padding(.top, 4)
             }
         }
         inlineJumpBar(proxy, Self.preopJumps)
@@ -615,6 +632,7 @@ struct PatientView: View {
         medicationsSection
         riskSection
         summarySection
+        CasePapersCard().id("casepapers")
     }
 
     /// The tab's own jump bar, which reads where it is (the pinned copy shows once it has gone under the top) and hides
@@ -768,7 +786,7 @@ struct PatientView: View {
     }
 
     @ViewBuilder private var summary: some View {
-        QuickAddBar(place: .summaryTab)
+        QuickAddBar(place: .summaryTab, focusRequest: quickAddFocus)
         // Status & Plan (1.9): short chips for the airway and the disposition, and To do & Concerns; no folder to open.
         StatusPlanCard()
             .id(PatientEditor.plan)
@@ -793,7 +811,7 @@ struct PatientView: View {
     /// The quick-add bar (1.8), in place of the Fill from a note card; its pencil opens the full note. The first tip
     /// points at it.
     private var noteButton: some View {
-        QuickAddBar(place: tab.quickAddPlace)
+        QuickAddBar(place: tab.quickAddPlace, focusRequest: quickAddFocus)
             .patientTipTarget(.quickAdd)
     }
 
@@ -938,7 +956,11 @@ struct PatientView: View {
             if tabsPinned || showsChips {
                 VStack(spacing: 0) {
                     if tabsPinned {
-                        PatientPinnedRow(tab: tab) { select($0) }
+                        PatientPinnedRow(tab: tab, select: { select($0) }, add: {
+                            withAnimation(.snappy) { proxy.scrollTo(Self.topID, anchor: .top) }
+                            // Once the bar is on screen: a field out of sight can refuse the keyboard.
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { quickAddFocus += 1 }
+                        })
                             .padding(.horizontal, 20)
                     }
                     if showsChips, let items {

@@ -63,6 +63,8 @@ struct RootView: View {
             .task { await launch(); offerTour() }
             // The app-switcher cover: its own modifier, so this chain stays small enough for the compiler to type-check.
             .modifier(PrivacyCoverWatch())
+            .modifier(EmergencyWatch(gated: needsTerms))
+            .modifier(AccountWatch())
             .onChange(of: router.showWelcome) { _, _ in offerTour() }
             .onChange(of: termsAccepted) { _, _ in offerTour() }
             .onChange(of: router.selectedTab) { _, _ in offerTour() }
@@ -87,6 +89,8 @@ struct RootView: View {
     /// three tabs, on the Feed, once both are closed (a first open from a link to another tab waits for the Feed; My
     /// Patient's own tips show on My Patient).
     private func offerTour() {
+        // The tour points at the phone's tab bar.
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
         guard !tipCenter.tourSeen || Tips.launch(for: .tour) != .normal else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
             guard !needsTerms, !welcomeAfterTerms, !router.showWelcome, router.selectedTab == .feed else { return }
@@ -138,7 +142,6 @@ struct RootView: View {
         Task { await ReadStore.updateBadge(unread: unread) }
         #if DEBUG
         if let id = DebugLaunch.openPost { router.open(postID: id) }
-        if DebugLaunch.openQuiz { router.openQuiz = true }
         if DebugLaunch.showWelcome { router.showWelcome = true }
         if DebugLaunch.listen, let first = store.latestBatch.first {
             // Show the mini player for the screenshot, paused, without audio on the simulator.

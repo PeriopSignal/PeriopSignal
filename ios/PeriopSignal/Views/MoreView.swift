@@ -2,16 +2,16 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
-/// Settings and about: the question of the day lives here, then topics, alerts, reading
+/// Settings and about: saved posts first, then topics, alerts, reading
 /// preferences and the feed. Built as cards on the feed's background rather than a system list.
 /// Pages pushed from More.
-enum MoreRoute: Hashable { case saved, terms }
+enum MoreRoute: Hashable { case saved, terms, caseLog }
 
 struct MoreView: View {
     @Environment(PostStore.self) private var store
     @Environment(SavedStore.self) private var saved
+    @Environment(CaseLog.self) private var log
     @Environment(Preferences.self) private var prefs
-    @Environment(QuizStore.self) private var quiz
     @Environment(SpeechPlayer.self) private var speech
     @Environment(Router.self) private var router
     @Environment(ReferenceStore.self) private var refs
@@ -30,7 +30,8 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         brand
                         savedRow
-                        questionCard
+                        caseLogRow
+                        AccountCard()
                         topicsCard(p: $p)
                         alertsCard(p: $p)
                         readingCard
@@ -40,6 +41,7 @@ struct MoreView: View {
                         about
                     }
                     .padding(.horizontal, 20)
+                    .readableWidth()
                     .padding(.bottom, 32)
                     .task {
                         #if DEBUG
@@ -48,6 +50,8 @@ struct MoreView: View {
                             try? await Task.sleep(nanoseconds: 1_500_000_000)
                             proxy.scrollTo("mypatient", anchor: .top)
                         }
+                        // -ps.more.open caselog opens the page.
+                        if LaunchSeed.string("ps.more.open") == "caselog" { path.append(MoreRoute.caseLog) }
                         #endif
                     }
                 }
@@ -64,6 +68,7 @@ struct MoreView: View {
                 switch route {
                 case .saved: SavedView(onOpenPost: { path.append($0) }, onOpenPaper: { webLink = WebLink(url: $0) })
                 case .terms: TermsView()
+                case .caseLog: CaseLogView()
                 }
             }
             .onAppear { openSavedIfAsked() }
@@ -91,16 +96,26 @@ struct MoreView: View {
 
     private var savedRow: some View {
         let count = store.posts.filter { saved.contains($0.id) }.count
-        return Button { path.append(MoreRoute.saved) } label: {
+        return pageRow("Saved posts", count == 0 ? "Bookmark a post to keep it here" : "\(count) saved · synced with iCloud", icon: "bookmark.fill", to: .saved)
+            .accessibilityLabel(count == 0 ? "Saved posts" : "Saved posts, \(count)")
+    }
+
+    private var caseLogRow: some View {
+        let n = log.entries.count
+        return pageRow("Case log", log.enabled || n > 0 ? "\(n) case\(n == 1 ? "" : "s") · on this phone" : "Count your cases by operation", icon: "chart.bar.fill", to: .caseLog)
+    }
+
+    private func pageRow(_ title: String, _ sub: String, icon: String, to route: MoreRoute) -> some View {
+        Button { path.append(route) } label: {
             HStack(spacing: 12) {
-                Image(systemName: "bookmark.fill")
+                Image(systemName: icon)
                     .font(PS.sys(size: 15, weight: .semibold))
                     .foregroundStyle(PS.accent)
                     .frame(width: 36, height: 36)
                     .background(PS.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Saved posts").font(PS.sys(size: 16, weight: .semibold)).foregroundStyle(PS.fg)
-                    Text(count == 0 ? "Bookmark a post to keep it here" : "\(count) saved · synced with iCloud")
+                    Text(title).font(PS.sys(size: 16, weight: .semibold)).foregroundStyle(PS.fg)
+                    Text(sub)
                         .font(PS.sys(size: 12.5)).foregroundStyle(PS.fg3)
                 }
                 Spacer(minLength: 8)
@@ -111,7 +126,6 @@ struct MoreView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(count == 0 ? "Saved posts" : "Saved posts, \(count)")
     }
 
     private var brand: some View {
@@ -124,45 +138,6 @@ struct MoreView: View {
             }
         }
         .padding(.top, 4)
-    }
-
-    @ViewBuilder
-    private var questionCard: some View {
-        @Bindable var p = prefs
-        SettingsCard(title: "Question of the day", info: "One question each morning, written from that post’s own text. Answers and the streak sync through iCloud.") {
-            if let post = quiz.todaysQuestion(from: store.posts), post.quiz != nil {
-                HStack(spacing: 6) {
-                    Circle().fill(Topics.info(post.primaryTopic).fg).frame(width: 7, height: 7)
-                    Text(post.journal).fontWeight(.semibold).foregroundStyle(PS.fg)
-                    Text("·").foregroundStyle(PS.fg3)
-                    Text(post.kind)
-                    Text("·").foregroundStyle(PS.fg3)
-                    Text(PSDate.display(post.date, long: true))
-                }
-                .font(PS.sys(size: 12.5)).foregroundStyle(PS.fg2).lineLimit(1)
-                QuizView(post: post, showPostLink: true, onOpenPost: { path.append($0) })
-                    .id(post.id)   // the next day's question starts unanswered
-                    .padding(.top, 2)
-            } else {
-                Text("Today’s question appears here once the feed has loaded.")
-                    .font(PS.sys(size: 14)).foregroundStyle(PS.fg3)
-            }
-            Hairline().padding(.top, 4)
-            HStack(spacing: 18) {
-                stat("\(quiz.streak)", "day streak")
-                stat("\(quiz.answeredCount)", "answered")
-                stat(quiz.answeredCount == 0 ? "—" : "\(Int((Double(quiz.correctCount) / Double(max(1, quiz.answeredCount)) * 100).rounded()))%", "correct")
-                Spacer()
-            }
-            Hairline()
-            Toggle(isOn: $p.showDailyQuestion) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Show at the top of the feed").font(PS.sys(size: 15))
-                    Text("Off: the question lives here only.").font(PS.sys(size: 12)).foregroundStyle(PS.fg3)
-                }
-            }
-            .tint(PS.accent)
-        }
     }
 
     private func topicsCard(p: Bindable<Preferences>) -> some View {
@@ -308,6 +283,13 @@ struct MoreView: View {
         .id("mypatient")
     }
 
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(value).font(PS.sys(size: 18, weight: .bold, design: .rounded)).foregroundStyle(PS.fg).lineLimit(1)
+            Text(label).font(PS.sys(size: 11.5)).foregroundStyle(PS.fg3)
+        }
+    }
+
     private var feedCard: some View {
         SettingsCard(title: "The feed") {
             HStack(spacing: 18) {
@@ -322,7 +304,7 @@ struct MoreView: View {
             HStack(spacing: 10) {
                 Button { webLink = WebLink(url: FeedLoader.siteURL) } label: { Label("Website", systemImage: "safari") }
                     .buttonStyle(GhostButtonStyle())
-                ShareLink(item: FeedLoader.siteURL, message: Text("Periop Signal: the practice-changing papers in anesthesiology and critical care, every morning.")) {
+                ShareLink(item: FeedLoader.siteURL, message: Text("Periop Signal: the practice-changing papers in anesthesiology and critical care.")) {
                     Label("Share Periop Signal", systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(GhostButtonStyle())
@@ -354,13 +336,6 @@ struct MoreView: View {
     }
 
     // MARK: Pieces
-
-    private func stat(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(value).font(PS.sys(size: 18, weight: .bold, design: .rounded)).foregroundStyle(PS.fg).lineLimit(1)
-            Text(label).font(PS.sys(size: 11.5)).foregroundStyle(PS.fg3)
-        }
-    }
 
     private func labelled<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {

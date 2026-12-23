@@ -31,6 +31,7 @@ struct DeepDiveView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 actions
+                PaperNoteField(id: post.id)
                 if let g = post.glance {
                     section(label: "At a glance") {
                         VStack(spacing: 0) { Hairline(); GlanceStrip(glance: g); Hairline() }
@@ -43,13 +44,6 @@ struct DeepDiveView: View {
                     MarkdownBlocks(text: post.deepDive)
                 }
                 limitations
-                if post.quiz != nil {
-                    section(label: "Test yourself") {
-                        QuizView(post: post)
-                            .padding(14)
-                            .background(PS.surface, in: RoundedRectangle(cornerRadius: PS.cardRadius, style: .continuous))
-                    }
-                }
                 HStack(spacing: 14) {
                     ForEach(post.topics, id: \.self) { id in
                         let t = Topics.info(id)
@@ -69,6 +63,7 @@ struct DeepDiveView: View {
             .padding(.bottom, 32)
             // Screenshot runs: -ps.patient.width 375 lays the page out as on that width (the CI simulator is wider).
             .modifier(DebugContentWidth())
+            .readableWidth()
         }
         .background(PS.bg.ignoresSafeArea())
         .navigationTitle("Deep dive")
@@ -197,6 +192,8 @@ struct DeepDiveView: View {
             if let url = post.paperURL {
                 Button { shareItems = ShareItems(items: [url]) } label: { Label("Share paper link", systemImage: "doc.text") }
             }
+            Divider()
+            ReportProblemButton(item: post.headline, id: post.id)
         } label: {
             Image(systemName: "square.and.arrow.up")
         }
@@ -313,6 +310,40 @@ struct DeepDiveView: View {
     }
 }
 
+/// "My note": one private line, saved as it is typed.
+struct PaperNoteField: View {
+    @Environment(PaperNotes.self) private var notes
+    var id: String
+    @State private var text = ""
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 9) {
+            Image(systemName: "pencil.line").font(PS.sys(size: 13, weight: .semibold)).foregroundStyle(PS.fg3).accessibilityHidden(true)
+            TextField("Add a note to yourself", text: $text, axis: .vertical)
+                .font(PS.sys(size: 14.5)).foregroundStyle(PS.fg)
+                .lineLimit(1...4)
+                .submitLabel(.done)
+                .accessibilityLabel("My note on this paper")
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(PS.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .onAppear { text = notes[id] }
+        .onChange(of: text) { _, t in
+            // Return puts the keyboard away; a note is one paragraph.
+            if t.contains("\n") {
+                text = t.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespaces)
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            } else if t.count > PaperNotes.limit { text = String(t.prefix(PaperNotes.limit)) }
+        }
+        // After a pause in typing, and on leaving.
+        .task(id: text) {
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            if !Task.isCancelled { notes.set(text, for: id) }
+        }
+        .onDisappear { notes.set(text, for: id) }
+    }
+}
+
 /// Renders the deep dive's markdown subset: **bold** inline, "- " bullet lines, "#" headings, blank-line paragraphs.
 struct MarkdownBlocks: View {
     var text: String
@@ -384,7 +415,6 @@ struct MarkdownBlocks: View {
     .environment(PostStore())
     .environment(SavedStore())
     .environment(ReadStore())
-    .environment(QuizStore())
     .environment(SpeechPlayer())
     .environment(Preferences())
     .preferredColorScheme(.dark)

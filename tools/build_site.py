@@ -53,8 +53,18 @@ def inline_includes(page):
     return out
 
 
+def with_config(page):
+    """Write reference.json's "contact" and "account" sections into the page, so they need no request of their own."""
+    ref = json.loads(read("reference.json"))
+    config = {k: ref[k] for k in ("contact", "account") if ref.get(k)}
+    token = "/*PS_CONFIG*/{}"
+    if page.count(token) != 1:
+        raise SystemExit("src/page.html must hold the config token once")
+    return page.replace(token, json.dumps(config, separators=(",", ":")).replace("<", "\\u003c"))
+
+
 def build_index(base_url):
-    page = inline_includes(read("src/page.html"))
+    page = with_config(inline_includes(read("src/page.html")))
     # lift the <title>, drop the artifact-only meta line
     m = re.search(r"<title>(.*?)</title>\s*", page, re.S)
     title = html.unescape(m.group(1).strip()) if m else NAME
@@ -193,7 +203,7 @@ def main():
     title = build_index(a.base_url)
     if a.artifact_out:
         with open(a.artifact_out, "w", encoding="utf-8") as fh:
-            fh.write(inline_includes(read("src/page.html")))
+            fh.write(with_config(inline_includes(read("src/page.html"))))
     build_manifest()
     n = build_rss(a.base_url)
     if a.latest:

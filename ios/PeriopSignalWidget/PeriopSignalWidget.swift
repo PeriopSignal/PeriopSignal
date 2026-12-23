@@ -62,6 +62,14 @@ struct PeriopSignalWidgetBundle: WidgetBundle {
     var body: some Widget {
         PeriopSignalWidget()
         CaseTimerLiveActivity()
+        EmergencyToolWidget()
+        EmergencyGridWidget()
+        if #available(iOS 18.0, *) {
+            AclsControl()
+            MtpControl()
+            LastControl()
+            MhControl()
+        }
     }
 }
 

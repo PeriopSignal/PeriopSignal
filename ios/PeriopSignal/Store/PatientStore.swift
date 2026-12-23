@@ -25,6 +25,7 @@ final class PatientStore {
     }
     /// Ended cases' summaries, and the saved rooms (hospital data), in their own protected files beside this one.
     let archive: PatientArchive
+    let log: CaseLog
     let rooms: PatientRoomDirectory
     /// The record just cleared, for Undo.
     private(set) var cleared: PatientRecord?
@@ -70,6 +71,7 @@ final class PatientStore {
         if let seed {
             self.url = nil
             archive = PatientArchive(url: nil, entries: seed.archived)
+            log = CaseLog(url: nil)
             rooms = PatientRoomDirectory(url: nil, rooms: seed.rooms)
             book = seed.book
             loaded = true
@@ -77,6 +79,7 @@ final class PatientStore {
         }
         self.url = url
         archive = PatientArchive(url: PatientStore.fileURL("archive.json", near: url))
+        log = CaseLog(url: PatientStore.fileURL("caselog.json", near: url))
         rooms = PatientRoomDirectory(url: PatientStore.fileURL("rooms.json", near: url))
         reload()
     }
@@ -105,6 +108,25 @@ final class PatientStore {
         replaced = nil
         syncUndo()
         scheduleSave()
+    }
+
+    /// A button on a case timer's notification, for whichever case it belongs to; an Undo step in that case. nil: the cases
+    /// cannot be read (the phone is locked).
+    func apply(_ q: CaseTimerRequest, data: CaseTimerData, now: Date = Date()) -> CaseTimerActions.Outcome? {
+        if !loaded { reload() }
+        guard loaded else { return nil }
+        guard let old = book.cases.first(where: { $0.id == q.caseID })?.record else { return .stale }
+        var r = old
+        let outcome = CaseTimerActions.apply(q, to: &r, data: data)
+        guard outcome == .applied, r != old else { return outcome }
+        if q.caseID == book.currentID {
+            update(discrete: true, now: now) { $0 = r }
+        } else {
+            r.updated = now
+            history.willChange(old, case: q.caseID, discrete: true, now: now)
+            updateBook { $0.setRecord(r, for: q.caseID, now: now) }
+        }
+        return outcome
     }
 
     /// The next change is a step of its own: for a chip, toggle or stepper that writes through a binding. It lapses

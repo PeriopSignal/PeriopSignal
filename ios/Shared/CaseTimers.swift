@@ -1173,8 +1173,12 @@ enum CaseTimerEngine {
 
     // MARK: Text
 
-    /// "Bratzler 2013, ASHP/…" → "Bratzler 2013".
-    static func shortLabel(_ s: String) -> String { s.components(separatedBy: ",").first ?? s }
+    /// "Bratzler 2013, ASHP/…" → "Bratzler 2013"; a comma inside a bracket cuts before the bracket.
+    static func shortLabel(_ s: String) -> String {
+        let cut = s.components(separatedBy: ",").first ?? s
+        guard let open = cut.range(of: " (", options: .backwards), !cut[open.upperBound...].contains(")") else { return cut }
+        return String(cut[..<open.lowerBound])
+    }
 
     static func fmt(_ v: Double) -> String {
         v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v)

@@ -25,7 +25,6 @@ final class Preferences {
 
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: "ps.onboardingDone") } }
     /// Also show the question of the day at the top of the feed (it always lives under More).
-    var showDailyQuestion: Bool { didSet { defaults.set(showDailyQuestion, forKey: "ps.showDailyQuestion") } }
     var personalizePromptDismissed: Bool { didSet { defaults.set(personalizePromptDismissed, forKey: "ps.personalizePromptDismissed") } }
 
     /// Earliest time of day for the morning alert (local notifications are held until then).
@@ -72,7 +71,6 @@ final class Preferences {
         myTopics = Set(local ?? cloud ?? [])
         forYou = d.object(forKey: "ps.forYou") as? Bool ?? !(local ?? cloud ?? []).isEmpty
         onboardingDone = d.bool(forKey: "ps.onboardingDone")
-        showDailyQuestion = d.object(forKey: "ps.showDailyQuestion") as? Bool ?? false
         personalizePromptDismissed = d.bool(forKey: "ps.personalizePromptDismissed")
         alertHour = d.object(forKey: "ps.alertHour") as? Int ?? 6
         alertMinute = d.object(forKey: "ps.alertMinute") as? Int ?? 30

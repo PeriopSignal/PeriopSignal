@@ -34,6 +34,8 @@ struct IntraopLabsEditor: View {
     var body: some View {
         Button {
             withAnimation(.snappy) { patient.update(discrete: true) { $0.intraopLabs.append(IntraopLabSet(time: Date())) } }
+            // The keyboard goes to the new set's first value.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { focus?.wrappedValue = Self.fieldOrder(patient.record).first }
         } label: {
             Label(r.intraopLabs.isEmpty ? "Add a lab set" : "Add a new set", systemImage: "plus.circle")
         }
