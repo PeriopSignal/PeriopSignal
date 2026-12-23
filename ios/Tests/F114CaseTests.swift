@@ -99,7 +99,7 @@ final class F114CaseTests: XCTestCase {
         let b = try bundle()
         let s = try XCTUnwrap(b.caseStarters?.starters.first { $0.id == "cabg" })
         var r = PatientRecord()
-        r.timers.heparin = HeparinCourse(purpose: "vascular", goal: 250)
+        r.timers.heparin = HeparinCourse(purpose: "vascular", goal: 250, actEvery: 30)
         CaseStarters.apply(s, to: &r, timers: b.caseTimers)
         XCTAssertEqual(r.timers.heparin?.purpose, "vascular")
     }
