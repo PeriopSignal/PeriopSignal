@@ -391,10 +391,20 @@ struct MtpView: View {
                 }
                 Text(ctx.text).font(PS.sys(size: 14)).foregroundStyle(PS.fg).fixedSize(horizontal: false, vertical: true)
                 if ctx.maxHoursFromInjury != nil {
-                    DatePicker("Injury", selection: Binding(get: { s.injury ?? s.started }, set: { state?.injury = $0 }),
-                               in: ...Date(), displayedComponents: [.hourAndMinute])
-                        .font(PS.sys(size: 14)).tint(PS.accent)
-                        .environment(\.locale, PatientDates.locale24)
+                    // A picker always shows a time, so it comes only once there is one: the late check needs a time that was
+                    // really set. With the day, for an injury before midnight.
+                    if let injury = s.injury {
+                        DatePicker("Injury", selection: Binding(get: { injury }, set: { state?.injury = $0 }),
+                                   in: ...Date(), displayedComponents: [.date, .hourAndMinute])
+                            .font(PS.sys(size: 14)).tint(PS.accent)
+                            .environment(\.locale, PatientDates.locale24)
+                    } else {
+                        HStack {
+                            Text("Injury").font(PS.sys(size: 14)).foregroundStyle(PS.fg)
+                            Spacer()
+                            Button("Set time") { state?.injury = s.started }.buttonStyle(GhostButtonStyle())
+                        }
+                    }
                 }
                 if late, let msg = ctx.late {
                     Label(msg, systemImage: "exclamationmark.triangle.fill").font(PS.sys(size: 13.5, weight: .semibold)).foregroundStyle(PS.red)

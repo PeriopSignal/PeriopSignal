@@ -4,6 +4,12 @@ import XCTest
 /// 1.14: papers for the case, paper notes, report a problem, case starters and the case log.
 @MainActor
 final class F114CaseTests: XCTestCase {
+    func testASourceLabelIsNotCutInsideABracket() {
+        XCTAssertEqual(CaseTimerEngine.shortLabel("JTS Damage Control Resuscitation CPG (2019, calcium update 2023)"), "JTS Damage Control Resuscitation CPG")
+        XCTAssertEqual(CaseTimerEngine.shortLabel("Kcentra (4F-PCC), FDA label"), "Kcentra (4F-PCC)")
+        XCTAssertEqual(CaseTimerEngine.shortLabel("Bratzler 2013, ASHP"), "Bratzler 2013")
+    }
+
     private func post(_ id: String, _ headline: String, topics: [String] = ["cardiac"], impact: Int = 2, date: String = "2026-10-01") throws -> Post {
         let j: [String: Any] = ["id": id, "date": date, "journal": "J", "jshort": "J", "kind": "RCT", "topics": topics, "headline": headline,
                                 "summary": "S", "takeHome": ["T"], "deepDive": "D", "url": "https://example.org/" + id, "impact": impact]

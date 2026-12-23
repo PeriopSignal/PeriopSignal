@@ -419,6 +419,10 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   body.has-player .sheet, body.has-player .dock-empty { bottom: 74px !important; }
   .tagline-row { max-width: none; }
   .post.is-current { border-color: var(--accent-2); }
+  .view-ref .ref { max-width: 960px; }
+  .view-ref .r-folders { display: grid; grid-template-columns: 1fr 1fr; }
+  .view-ref .r-folder:nth-child(2)::before { display: none; }
+  .view-ref .r-tiles { grid-template-columns: repeat(3, 1fr); }
   .fab { right: auto; left: calc(var(--side) + var(--list) - 34px); }
 }
 
@@ -1282,5 +1286,8 @@ window.PSConfig = /*PS_CONFIG*/{};
 <script data-include="src/reference-abg.js"></script>
 <script data-include="src/reference-regional.js"></script>
 <script data-include="src/reference-ob.js"></script>
+<script data-include="src/reference-cardiac.js"></script>
+<script data-include="src/reference-prophylaxis.js"></script>
+<script data-include="src/reference-mtp.js"></script>
 <script data-include="src/reference-ui.js"></script>
 <script data-include="src/account.js"></script>

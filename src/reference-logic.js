@@ -45,6 +45,25 @@
     return Number.isFinite(v) ? v : null;
   };
 
+  /** A number to a fixed count of decimals as the app prints it (String(format:)): an exact tie goes to the even digit, where
+      toFixed goes up (1.125 → "1.12"). */
+  R.fixed = function (v, places) {
+    const full = Math.abs(v).toFixed(60), cut = full.indexOf('.') + 1 + places;
+    if (!/^50*$/.test(full.slice(cut))) return v.toFixed(places);
+    const down = full.slice(0, cut).replace(/\.$/, ''), even = Number(down[down.length - 1]) % 2 === 0;
+    return (v < 0 ? '-' : '') + (even ? down : (Number(down) + Math.pow(10, -places)).toFixed(places));
+  };
+  /** "3 × vial" for a weight dose drawn from vials (QuickRefView.vials), or null: no weight, no vial size, or a count too large to show. */
+  R.vialText = function (d, weight) {
+    if (weight === null || weight === undefined || !(d.vialSize > 0)) return null;
+    let mg = d.perKg * weight;
+    if (d.max !== undefined && d.max !== null) mg = Math.min(mg, d.max);
+    const count = Math.ceil(mg / d.vialSize);
+    return R.shows(count) ? count + ' × ' + (d.vialName || 'vial') : null;
+  };
+  /** Whether a reference.json section may be shown: it is there and carries its "reviewed" date (DraftGate). */
+  R.sectionReady = (bundle, name) => { const s = bundle && bundle[name]; return !!(s && typeof s.reviewed === 'string' && s.reviewed); };
+
   // ---------- Title Case (TitleCase.swift) ----------
   const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'if', 'in', 'into', 'nor', 'of', 'off', 'on', 'or', 'per', 'than', 'the', 'to', 'up', 'vs', 'vs.', 'via', 'with']);
   const KEEP = new Set(['mg', 'mcg', 'kg', 'g', 'ng', 'ml', 'mL', 'dL', 'dl', 'h', 'min', 'ppm', 'mmHg', 'cm', 'mm', 'pH', 'iNO', 'iEPO', 'eGFR', 'e.g.', 'i.e.', 'et', 'al', 'x']);
@@ -208,9 +227,9 @@
       readout: 'Incidence of PONV within 24 h in Apfel’s 1999 cohorts (inhalational anesthesia, no prophylaxis). Rescue uses a class not already given; a same-class repeat within 6 h adds nothing.',
       source: src('A simplified risk score for predicting postoperative nausea and vomiting', 'Apfel CC, et al. Anesthesiology. 1999;91:693–700.', 'https://doi.org/10.1097/00000542-199909000-00022', '10.1097/00000542-199909000-00022'),
       rateSource: src('Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting: Executive Summary', 'Gan TJ, Jin Z, Ayad S, et al. Anesth Analg. 2025; published online ahead of print.', 'https://doi.org/10.1213/ANE.0000000000007816', '10.1213/ANE.0000000000007816'),
-      notes: ['See the PONV quick reference for agents, doses and timing.', 'The Fifth consensus (2025) supersedes the 2020 Fourth: it counts 0 factors as low, 1–2 as medium and ≥ 3 as high risk, adds IV aprepitant and IV amisulpride, and no longer recommends metoclopramide for prophylaxis.'],
+      notes: ['See the PONV tool for agents, doses and timing.', 'The Fifth consensus (2025) supersedes the 2020 Fourth: it counts 0 factors as low, 1–2 as medium and ≥ 3 as high risk, adds IV aprepitant and IV amisulpride, and no longer recommends metoclopramide for prophylaxis.'],
       keywords: ['ponv', 'nausea', 'vomiting', 'antiemetic', 'prophylaxis'],
-      next: { label: 'Prophylaxis plan', quickref: 'ponv-consensus' },
+      next: { label: 'Prophylaxis plan', tool: 'ponv' },
     },
   ];
   R.score = (id) => R.scores.find((s) => s.id === id) || null;
@@ -571,6 +590,11 @@
         inv('ratio', 'Velocity ratio', '', 0.5, 0.25, { hint: 'LVOT ÷ aortic velocity; severe < 0.25' }),
         ctx('svi', 'Stroke volume index', 'mL/m²', 'Low flow < 35'),
         ctx('lvef', 'LVEF', '%', 'Decides the low-flow, low-gradient pathway'),
+        // Optional inputs the empty fields above are calculated from (never graded on their own).
+        ctx('lvotd', 'LVOT diameter', 'cm', 'With the LVOT VTI: stroke volume and valve area'),
+        ctx('lvotv', 'LVOT velocity', 'm/s', 'With the peak velocity: velocity ratio'),
+        ctx('lvotvti', 'LVOT VTI', 'cm', 'Stroke volume, valve area and, with the aortic VTI, the ratio'),
+        ctx('avvti', 'Aortic VTI', 'cm', 'Continuity equation; with the LVOT VTI, the ratio'),
       ];
       case 'ar': return [
         num('vc', 'Vena contracta width', 'cm', 0.3, 0.61, { specific: true, hint: 'Mild < 0.3 · moderate 0.3–0.6 · severe > 0.6' }),
@@ -636,12 +660,66 @@
   const reading = (overall, headline, explanation, lines, cautions) => ({ overall, headline, explanation, lines, cautions });
   const isEmptyInput = (i) => Object.keys(i.numbers).length === 0 && i.signs.size === 0;
 
+  // ---- calculated values of aortic stenosis (ValveGrading.calculate) ----
+  /** The optional inputs of aortic stenosis the other fields are calculated from. */
+  R.valveCalcInputs = ['lvotd', 'lvotv', 'lvotvti', 'avvti'];
+  /** An LVOT diameter is entered in cm; a value outside this range (one typed in mm, say) is not used, and the tool says so.
+      An entry guard against a unit slip, not a reference range. */
+  R.LVOT_RANGE = [0.3, 5.0];
+  R.LVOT_NOTE = 'LVOT diameter is read in cm; a value outside 0.3 to 5 cm was not used to calculate the area, stroke volume or indexed area.';
+  /** The value as the field shows it (R.fmt's rounding), so the grade is the grade of what is on the screen. */
+  R.valveShown = (v) => v < 1 ? rnd(v * 100) / 100 : v < 10 ? rnd(v * 10) / 10 : rnd(v);
+  /** The empty fields that can be calculated from the others: { values: { id: { value, text, caption, fromPatient } }, notes }.
+      typed = { id: number }; occupied = ids of fields holding text that is not a number yet; context = { bsa, lvef }.
+      Aortic stenosis only. The mean gradient is never derived from the peak velocity. */
+  R.valveCalculate = function (lesion, typed, occupied, context) {
+    const out = { values: {}, notes: [] };
+    if (lesion !== 'as') return out;
+    const c = context || {}, busy = occupied || [];
+    const empty = (id) => typed[id] === undefined && !busy.includes(id);
+    const positive = (id) => { const v = typed[id]; return v !== undefined && v > 0 && Number.isFinite(v) ? v : null; };
+    const put = (id, raw, how) => {
+      const v = R.valveShown(raw);
+      if (!Number.isFinite(raw) || !(v > 0)) return;
+      out.values[id] = { value: v, text: R.fmt(v), caption: 'calculated · ' + how, fromPatient: false };
+    };
+    const vmax = positive('vmax'), lvotv = positive('lvotv'), lvotvti = positive('lvotvti'), avvti = positive('avvti');
+    let d = positive('lvotd');
+    if (d !== null && (d < R.LVOT_RANGE[0] || d > R.LVOT_RANGE[1])) { out.notes.push(R.LVOT_NOTE); d = null; }
+    const area = d === null ? null : Math.PI * (d / 2) * (d / 2);
+    const bsa = c.bsa > 0 ? c.bsa : null;
+    if (empty('ratio')) {
+      if (lvotv !== null && vmax !== null) put('ratio', lvotv / vmax, 'LVOT velocity ÷ peak velocity');
+      else if (lvotvti !== null && avvti !== null) put('ratio', lvotvti / avvti, 'LVOT VTI ÷ aortic VTI');
+    }
+    if (empty('ava') && area !== null && lvotvti !== null && avvti !== null) put('ava', area * lvotvti / avvti, 'continuity equation');
+    // The valve area the indexed area divides: typed, else the one just calculated.
+    const typedAva = positive('ava'), ava = typedAva !== null ? typedAva : out.values.ava ? out.values.ava.value : null;
+    if (empty('avai') && ava !== null && bsa !== null) put('avai', ava / bsa, 'valve area ÷ BSA');
+    if (empty('svi') && area !== null && lvotvti !== null && bsa !== null) put('svi', area * lvotvti / bsa, 'stroke volume ÷ BSA');
+    if (empty('lvef') && c.lvef > 0 && Number.isFinite(c.lvef)) out.values.lvef = { value: c.lvef, text: String(rnd(c.lvef * 100) / 100), caption: "from My Patient's echo", fromPatient: true };
+    return out;
+  };
+  /** The typed input with the calculated values added for the fields left empty: what the reading grades. Typed values are never replaced. */
+  R.valveGraded = function (input, calc) {
+    const i = { numbers: Object.assign({}, input.numbers), signs: input.signs, calculated: new Set(), fromPatient: new Set() };
+    for (const [id, v] of Object.entries(calc.values)) {
+      if (i.numbers[id] !== undefined) continue;
+      i.numbers[id] = v.value;
+      (v.fromPatient ? i.fromPatient : i.calculated).add(id);
+    }
+    return i;
+  };
+
   function readAS(i) {
     const lines = [], cautions = [];
     for (const p of R.valveParams('as')) {
       const v = i.numbers[p.id]; if (v === undefined) continue;
-      if (p.kind === 'context') lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit), grade: null });
-      else { const g = R.valveGrade(p, v); if (g) lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + ' · ' + GRADE[g].toLowerCase(), grade: g }); }
+      // The LVOT and VTI inputs are what the calculated values come from; they are not readings of their own.
+      if (R.valveCalcInputs.includes(p.id)) continue;
+      const how = i.calculated && i.calculated.has(p.id) ? ' · calculated' : i.fromPatient && i.fromPatient.has(p.id) ? ' · from My Patient' : '';
+      if (p.kind === 'context') lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + how, grade: null });
+      else { const g = R.valveGrade(p, v); if (g) lines.push({ id: p.id, label: p.label, text: vfmt(v, p.unit) + ' · ' + GRADE[g].toLowerCase() + how, grade: g }); }
     }
     const n = i.numbers, vmax = n.vmax, mg = n.mg, ava = n.ava, avai = n.avai, svi = n.svi, lvef = n.lvef;
     const has = (x) => x !== undefined;
@@ -1504,14 +1582,15 @@
       const e = R.acls.spec(a, s.patient);
       if (!e) return null;
       if (e.perKgSeq) {
-        const seq = e.perKgSeq, later = n >= seq.length, per = later ? e.thenPerKg : seq[n], kg = R.acls.kg(s);
+        const seq = e.perKgSeq, later = n >= seq.length, per = later ? (e.thenPerKg ?? seq[seq.length - 1]) : seq[n], kg = R.acls.kg(s);
         const upTo = later && e.maxPerKg ? ` (up to ${R.acls.num(e.maxPerKg)} J/kg${e.capText ? ' ' + e.capText : ''})` : '';
         const atLeast = later && e.thenAtLeast ? '≥ ' : '';
         if (!kg) return { text: `${atLeast}${R.acls.num(per)} J/kg${upTo}`, joules: null, needsWeight: true };
         // maxJ: the adult ceiling ("or the adult dose, whichever is lower"), so a large child never reads above it
-        const cap = e.maxJ || null, raw = Math.round(per * kg);
+        const cap = e.maxJ || null, raw = R.acls.whole(per * kg);
+        if (raw === null) return { text: R.CHECK_WEIGHT, joules: null, needsWeight: true };
         if (cap && raw > cap) return { text: `${cap} J, the adult dose (${R.acls.num(per)} J/kg would be ${raw} J)`, joules: cap, capped: true };
-        let up = later && e.maxPerKg ? Math.round(e.maxPerKg * kg) : null;
+        let up = later && e.maxPerKg ? R.acls.whole(e.maxPerKg * kg) : null;
         const upCapped = cap && up !== null && up > cap;
         if (upCapped) up = cap;
         return { text: `${atLeast}${raw} J (${R.acls.num(per)} J/kg)${up !== null ? `, up to ${up} J${upCapped ? ' (the adult dose)' : ''}` : ''}`, joules: raw };
@@ -1524,6 +1603,8 @@
       return rnd(v * p) / p;
     },
     num(v) { return String(v); },
+    /** A whole number for display, or null for a value no line can show (an implausible weight). */
+    whole(v) { return R.shows(v) ? rnd(v) : null; },
     /** Seconds since the start of the current CPR cycle (the last cycle-resetting entry, else the start). */
     cycle(s, data, t) {
       let from = 0;
@@ -1848,6 +1929,361 @@
       }
       return { items, top };
     },
+  };
+
+  // ---------- mechanical support and TEE companion (IntraopToolsData.swift; reference.json "mcs", "tee") ----------
+  /** "Hahn 2013" from "Hahn 2013, ASE/SCA …" (CaseTimerEngine.shortLabel). */
+  R.shortLabel = (s) => String(s).split(',')[0].replace(/ \([^)]*$/, '');
+  /** The tint of a tag that says how firm a number is (EvidenceTag). */
+  R.tagTone = function (text) {
+    const t = String(text).toLowerCase();
+    if (t.includes('verify')) return 'verify';
+    if (t.startsWith('g?')) return 'cited';
+    if (t.startsWith('g') || t.startsWith('rct')) return 'checked';
+    return 'plain';
+  };
+  R.sourcesFor = (section, ids) => (ids || []).map((id) => section.sources.find((s) => s.id === id)).filter(Boolean);
+  R.mcs = {
+    /** The cautions shown in view under the device chips: not blank, in the order written. */
+    cautionLines: (d) => (d.cautions || []).map((c) => c.trim()).filter(Boolean),
+    footerHasContent: (d) => !!(d.legend || '').trim() || (d.sources || []).length > 0,
+    /** Kept in the footer as well only when the footer would otherwise be empty. */
+    footerCautions: (d) => R.mcs.footerHasContent(d) ? [] : R.mcs.cautionLines(d),
+  };
+  R.tee = {
+    surgery: (d, id) => d.surgeries.find((s) => s.id === id) || null,
+    /** The checklist of a surgery at a phase ("pre", "post"): the shared items, then the surgery's own. */
+    items(d, id, phase) {
+      const all = R.tee.surgery(d, 'all'), own = id === 'all' ? null : R.tee.surgery(d, id);
+      return (all ? all[phase] || [] : []).concat(own ? own[phase] || [] : []);
+    },
+  };
+
+  // ---------- surgical antibiotic prophylaxis (SurgicalProphylaxis.swift; reference.json "prophylaxis") ----------
+  // The agents and the sentences are the guideline's, from the data; the doses are the ones in "caseTimers" (adults only).
+  const ctFmt = (v) => v === rnd(v) ? String(v) : R.fixed(v, 1);
+  const grouped = (v) => rnd(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  R.proph = {
+    TITLES: { recommended: 'Recommended', allergy: 'Alternative for β-lactam allergy', outside: "Not in the guideline's table", question: 'Check the allergy first', mrsa: 'Known MRSA colonization' },
+    ALLERGY_BODY: 'Penicillin is on the allergy list. The guideline allows a cephalosporin unless the reaction was IgE-mediated (anaphylaxis, urticaria, bronchospasm) or exfoliative (Stevens-Johnson syndrome, toxic epidermal necrolysis). Choose No or Yes above.',
+    ALLERGY_HINT: 'Penicillin allergy only? A cephalosporin may still be allowed.',
+    MRSA_DOSE: 'Single preoperative dose',
+    MRSA_LISTED: 'Vancomycin is among the choices above.',
+    TABLE_LEAD: "As the guideline's table writes it:",
+    CHILD_LINE: 'Adult doses only: no dose is shown for a patient under 18.',
+    NO_REDOSE: 'No routine redose',
+    notesLink: (n) => n === 1 ? '1 guideline note' : n + ' guideline notes',
+    /** There is something to choose. */
+    usable: (d) => !!d && (d.groups || []).some((g) => (g.procedures || []).length > 0),
+    chip: (g) => g.short || g.name,
+
+    // ---- the inputs: { group, procedure, variant, betaLactamAllergy, allergyUnanswered, mrsa } ----
+    input: (o) => Object.assign({ group: null, procedure: null, variant: null, betaLactamAllergy: false, allergyUnanswered: false, mrsa: false }, o || {}),
+    group: (i, d) => (d.groups || []).find((g) => g.id === i.group) || null,
+    procedure(i, d) { const g = R.proph.group(i, d); return g && i.procedure ? g.procedures.find((p) => p.id === i.procedure) || null : null; },
+    /** A group chosen: its only procedure at once, else none yet. The same group again changes nothing. */
+    chooseGroup(i, id, d) {
+      const g = (d.groups || []).find((x) => x.id === id);
+      if (!g || i.group === id) return;
+      i.group = id; i.variant = null;
+      i.procedure = g.procedures.length === 1 ? g.procedures[0].id : null;
+    },
+    /** A procedure of the chosen group. A different one forgets the answer to the old one's question. */
+    chooseProcedure(i, id, d) {
+      const g = R.proph.group(i, d);
+      if (!g || !g.procedures.some((p) => p.id === id)) return;
+      if (i.procedure !== id) i.variant = null;
+      i.procedure = id;
+    },
+    chooseVariant(i, id, d) { const p = R.proph.procedure(i, d); if (p && p.variants.some((v) => v.id === id)) i.variant = id; },
+    setAllergy(i, yes) { i.betaLactamAllergy = yes; i.allergyUnanswered = false; },
+    /** "Cardiac · Coronary artery bypass (CABG)"; a procedure that is its group's name is said once. */
+    summary(i, d) {
+      const g = R.proph.group(i, d), p = R.proph.procedure(i, d);
+      if (!g || !p) return null;
+      return R.proph.chip(g) === p.name ? p.name : R.proph.chip(g) + ' · ' + p.name;
+    },
+
+    // ---- the dose (CaseTimerEngine.antibioticDose); record = { weightKg, ibw, ageYears } ----
+    /** Above 120% of ideal body weight, IBW + 0.4 × (actual − IBW); otherwise the actual weight. null without an ideal body weight. */
+    dosingWeight(actual, ibw) {
+      if (!(ibw > 0) || !(actual > 0)) return null;
+      return actual > 1.2 * ibw ? { kg: ibw + 0.4 * (actual - ibw), adjusted: true } : { kg: actual, adjusted: false };
+    },
+    dose(def, r) {
+      const w = r.weightKg > 0 ? r.weightKg : null, has = (x) => x !== undefined && x !== null;
+      if (has(def.doseG)) {
+        if (w === null) return { text: def.dose, needs: null };
+        if (has(def.heavyKg) && has(def.heavyDoseG) && w >= def.heavyKg) return { text: ctFmt(def.heavyDoseG) + ' g', needs: null };
+        return { text: ctFmt(def.doseG) + ' g', needs: null };
+      }
+      if (has(def.mgPerKg)) {
+        if (w === null) return { text: def.dose, needs: 'Weight needed' };
+        let kg = w, how = ctFmt(def.mgPerKg) + ' mg/kg';
+        if (def.dosingWeight === true) {
+          const dw = R.proph.dosingWeight(w, r.ibw);
+          if (!dw) return { text: def.dose, needs: 'Height and sex needed for the dosing weight' };
+          kg = dw.kg;
+          how += dw.adjusted ? ' × dosing weight ' + ctFmt(rnd(dw.kg)) + ' kg' : ' × ' + ctFmt(rnd(w)) + ' kg';
+        } else how += ' × ' + ctFmt(rnd(w)) + ' kg';
+        return { text: grouped(rnd(def.mgPerKg * kg / 10) * 10) + ' mg (' + how + ')', needs: null };
+      }
+      return { text: def.dose, needs: null };
+    },
+    redoseText: (h) => h > 0 ? 'Redose every ' + h + ' h' : R.proph.NO_REDOSE,
+    isChild: (r) => (r.ageYears ?? 18) < 18,
+    /** The record the doses are worked out for: a weight outside caseTimers.weightFlag works out no number, and `line` says why. */
+    dosingRecord(r, timers) {
+      const w = r.weightKg, lim = timers.weightFlag;
+      if (!(w > 0) || !lim || lim.length !== 2 || (w >= lim[0] && w <= lim[1])) return { record: r, line: null };
+      const shown = w < 100000 ? grouped(w) + ' kg' : 'This weight';
+      return {
+        record: Object.assign({}, r, { weightKg: null }),
+        line: shown + ' is outside ' + ctFmt(lim[0]) + '–' + ctFmt(lim[1]) + ' kg: check the weight. Doses are shown as written, not worked out for this weight.',
+      };
+    },
+    /** One agent's line: the dose and redose of a "caseTimers" antibiotic, or the name and "Dose not in this app". */
+    line(agent, caption, r, data, timers, child) {
+      const def = (timers.antibiotics || []).find((a) => a.id === agent);
+      if (def) {
+        const d = child ? null : R.proph.dose(def, r);
+        return { agent, name: def.name, caption, dose: d ? d.text : null, needs: d ? d.needs : null, redose: child ? null : R.proph.redoseText(def.redoseHours), note: def.note || null, noDose: null };
+      }
+      const named = (data.agents || []).find((a) => a.id === agent);
+      const name = named ? named.name : agent.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+      return { agent, name, caption, dose: null, needs: null, redose: null, note: null, noDose: data.info.noDose };
+    },
+    /** A result with every optional field filled in, so two results compare by what they say. */
+    resultKey: (r) => !r ? null : JSON.stringify([r.text || '', R.proph.kind(r), (r.regimens || []).map((g) => (g.slots || []).map((s) => [s.any || [], !!s.optional, s.why ?? null])), !!r.star, r.notes || [], r.display ?? null, r.flag ?? null]),
+    kind: (r) => r.kind === 'regimens' || r.kind === 'none' ? r.kind : 'text',
+    /** The answer to the allergy question would change the result: one of the two has agents and they are not the same. */
+    allergyChangesResult(v) {
+      const no = v.recommended, yes = v.allergy;
+      if (!(no && R.proph.kind(no) === 'regimens') && !(yes && R.proph.kind(yes) === 'regimens')) return false;
+      return R.proph.resultKey(no) !== R.proph.resultKey(yes);
+    },
+    /** The words that lead a slot; null for none. "or" is only ever said between whole options. */
+    joinerWord(optional, choices, first) {
+      const many = choices > 1;
+      if (optional) return many ? 'with or without one of' : 'with or without';
+      if (first) return many ? 'one of' : null;
+      return many ? 'plus one of' : 'plus';
+    },
+    isSingle: (g) => g.slots.length === 1 && g.slots[0].lines.length === 1 && !g.slots[0].optional,
+    allLines: (a) => a.regimens.flatMap((g) => g.slots.flatMap((s) => s.lines)).concat(a.mrsa ? [a.mrsa] : []),
+
+    /** Everything the page shows for these inputs. */
+    answer(input, record, data, timers) {
+      const T = R.proph.TITLES, info = [];
+      const blank = (o) => Object.assign({ state: 'noProcedure', title: '', evidence: null, question: null, body: '', regimens: [], flag: null, notes: [], mrsaTitle: null, mrsaNote: null, mrsa: null, timing: null, childLine: null, weightLine: null, info: [], alternative: false, allergyHint: null }, o || {});
+      const add = (s) => { const t = String(s || '').trim(); if (t && !info.includes(t)) info.push(t); };
+      const g = R.proph.group(input, data), p = R.proph.procedure(input, data);
+      if (!g || !p) return blank();
+      const v = p.variants.length === 1 ? p.variants[0] : p.variants.find((x) => x.id === input.variant);
+      if (!v) return blank({ state: 'question', question: p.question || null });
+      if (v.outside !== undefined && v.outside !== null) return blank({ state: 'outside', title: T.outside, body: v.outside, info: g.note ? [g.note] : [] });
+      if (input.allergyUnanswered && R.proph.allergyChangesResult(v)) return blank({ state: 'allergyQuestion', title: T.question, body: R.proph.ALLERGY_BODY });
+      const res = input.betaLactamAllergy ? v.allergy : v.recommended;
+      if (!res) return blank();
+
+      const a = blank({ alternative: input.betaLactamAllergy, title: input.betaLactamAllergy ? T.allergy : T.recommended, evidence: v.evidence ? 'Evidence ' + v.evidence : null });
+      // The flag is the card's caution line; the other notes go first behind the ⓘ, and the card says how many.
+      a.flag = (res.flag || '').trim() || null;
+      for (const n of res.notes || []) if (n.trim() !== a.flag) add(n);
+      a.notes = info.slice();
+      const child = R.proph.isChild(record), dosing = R.proph.dosingRecord(record, timers), dr = dosing.record;
+      add(data.info.evidence);
+      add(R.proph.TABLE_LEAD + ' ' + (res.text || ''));
+      const kind = R.proph.kind(res);
+      a.state = kind;
+      if (kind === 'none') a.body = data.info.none;
+      else if (kind === 'text') a.body = res.display || res.text || '';
+      else {
+        if (input.betaLactamAllergy) a.allergyHint = R.proph.ALLERGY_HINT;
+        const used = [];
+        a.regimens = (res.regimens || []).map((reg) => ({
+          slots: (reg.slots || []).map((slot) => ({
+            optional: !!slot.optional, why: slot.why || null,
+            lines: (slot.any || []).flatMap((token) => {
+              if (!token.startsWith('class:')) return [R.proph.line(token, null, dr, data, timers, child)];
+              const c = data.classes.find((x) => x.id === token.slice(6));
+              if (!c) return [];
+              if (!used.includes(c)) used.push(c);
+              return c.agents.map((x) => R.proph.line(x, c.name, dr, data, timers, child));
+            }),
+          })),
+        }));
+        if (res.star) data.info.star.forEach(add);
+        if (used.length) { add(data.info.classes); used.forEach((c) => add(c.note)); }
+        const ids = new Set(R.proph.allLines(a).map((l) => l.agent));
+        const fq = data.classes.find((c) => c.id === 'fluoroquinolone');
+        if (fq && fq.agents.some((x) => ids.has(x))) data.info.fluoroquinolone.forEach(add);
+        if (ids.has('ampicillin-sulbactam')) data.info.ampicillinSulbactam.forEach(add);
+        if (input.mrsa) {
+          a.mrsaTitle = T.mrsa;
+          // Vancomycin already among the choices is named once; the guideline's sentence says which choice it means.
+          if (ids.has(data.mrsaAgent)) a.mrsaNote = data.info.mrsa ? R.proph.MRSA_LISTED + ' ' + data.info.mrsa : R.proph.MRSA_LISTED;
+          else {
+            a.mrsa = R.proph.line(data.mrsaAgent, null, dr, data, timers, child);
+            if (a.mrsa.dose !== null || a.mrsa.noDose === null) a.mrsa.redose = child ? null : R.proph.MRSA_DOSE;
+          }
+        }
+        a.timing = data.info.timing || null;
+        if (child) a.childLine = R.proph.CHILD_LINE; else a.weightLine = dosing.line;
+        // A weight was given: "Weight needed" beside it would contradict the field.
+        if (dosing.line) for (const l of R.proph.allLines(a)) if (l.needs !== null) l.needs = R.CHECK_WEIGHT;
+      }
+      add(g.note);
+      a.info = info;
+      return a;
+    },
+  };
+
+  // ---------- massive transfusion tally (MtpCalc.swift; reference.json "mtp") ----------
+  // Each tap is an entry with its time (ms since the epoch); the ratio, the calcium and lab prompts and the fibrinogen estimate
+  // are read back from the entries, so removing a mistaken tap corrects them all. A tally tap is not a verified dose.
+  const MTP_NUMBERS = ['ica', 'fibrinogen', 'fibtem', 'tegFF', 'extemCa5', 'extemLi30', 'rtegMa', 'rtegLy30', 'potassium', 'inr'];
+  let mtpSerial = 0;
+  R.mtp = {
+    NUMBERS: MTP_NUMBERS,
+    state(started, data) {
+      const s = { started, entries: [], plateletUnits: data.plateletUnits.default, cryoPool: data.cryoPool.default, txaContext: 'trauma', injury: null, icaTime: null, vha: 'rotem' };
+      for (const k of MTP_NUMBERS) s[k] = null;
+      return s;
+    },
+    /** A stored tally read back: a missing or unreadable field falls to its default, never the whole tally. null for no tally. */
+    decode(raw, now) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const n = (v, d) => typeof v === 'number' && Number.isFinite(v) ? v : d, t = (v, d) => typeof v === 'string' ? v : d;
+      const s = { started: n(raw.started, now), entries: [], plateletUnits: n(raw.plateletUnits, 6), cryoPool: n(raw.cryoPool, 5), txaContext: t(raw.txaContext, 'trauma'), injury: n(raw.injury, null), icaTime: n(raw.icaTime, null), vha: t(raw.vha, 'rotem') };
+      for (const k of MTP_NUMBERS) s[k] = n(raw[k], null);
+      for (const e of Array.isArray(raw.entries) ? raw.entries : []) {
+        if (e && typeof e.product === 'string' && n(e.time, null) !== null) s.entries.push({ id: R.mtp.entryId(), time: e.time, product: e.product, qty: n(e.qty, 1), detail: t(e.detail, null) });
+      }
+      s.entries.sort((a, b) => a.time - b.time);
+      return s;
+    },
+    entryId: () => 'm' + (++mtpSerial),
+    add(s, product, qty, detail, t) {
+      const e = { id: R.mtp.entryId(), time: t, product, qty: qty ?? 1, detail: detail ?? null };
+      s.entries.push(e);
+      s.entries.sort((a, b) => a.time - b.time);
+      return e;
+    },
+    remove(s, id) { s.entries = s.entries.filter((e) => e.id !== id); },
+    sum: (list) => list.reduce((t, e) => t + e.qty, 0),
+    total: (s, product) => R.mtp.sum(s.entries.filter((e) => e.product === product)),
+    /** Citrated units given after `since` (all of them when null): not cell saver or factor concentrates. */
+    citrated(s, d, since) {
+      const ids = d.products.filter((p) => p.citrated).map((p) => p.id);
+      return R.mtp.sum(s.entries.filter((e) => ids.includes(e.product) && (since === null || since === undefined || e.time > since)));
+    },
+    last(s, product) { for (let i = s.entries.length - 1; i >= 0; i--) if (s.entries[i].product === product) return s.entries[i]; return null; },
+    /** RBC : plasma : platelets, normalized to RBC; text null before any RBC. Whole blood counts as its `ratioAs` parts. */
+    ratio(s, d) {
+      let rbc = R.mtp.total(s, 'prbc'), plasma = R.mtp.total(s, 'plasma');
+      const plateletUnits = R.mtp.total(s, 'platelets') * s.plateletUnits;
+      for (const p of d.products) {
+        const parts = p.ratioAs || [], n = parts.length ? R.mtp.total(s, p.id) : 0;
+        if (parts.includes('prbc')) rbc += n;
+        if (parts.includes('plasma')) plasma += n;
+      }
+      return { rbc, plasma, plateletUnits, text: rbc > 0 ? `1 : ${R.mtp.one(plasma / rbc)} : ${R.mtp.one(plateletUnits / rbc)}` : null };
+    },
+    /** The calcium prompt. measured = { value, time } (ms) or null. An iCa since the last calcium dose decides; without one, the JTS
+        rule: with the first citrated unit, then after every 4. action: "none", "give", "urgent" or "check". */
+    calcium(s, d, measured) {
+      const lastCa = R.mtp.last(s, 'calcium'), t0 = lastCa ? lastCa.time : null, every = d.calcium.everyUnits;
+      const since = R.mtp.citrated(s, d, t0);
+      const st = { action: 'none', reading: null, since, untilNext: 0, firstDose: !lastCa };
+      if (measured && (t0 === null || measured.time > t0)) {
+        st.reading = measured;
+        if (measured.value < d.calcium.icaUrgent) st.action = 'urgent';
+        else if (measured.value < d.calcium.icaGive) st.action = 'give';
+        else {
+          const after = R.mtp.citrated(s, d, measured.time);
+          st.untilNext = Math.max(0, every - after);
+          st.action = after >= every ? 'check' : 'none';
+        }
+      } else if (t0 === null) {
+        st.action = since >= 1 ? 'give' : 'none';
+        st.untilNext = since >= 1 ? 0 : 1;
+      } else {
+        st.action = since >= every ? 'give' : 'none';
+        st.untilNext = Math.max(0, every - since);
+      }
+      st.due = st.action === 'give' || st.action === 'urgent';
+      return st;
+    },
+    measured: (s) => s.ica !== null && s.icaTime !== null ? { value: s.ica, time: s.icaTime } : null,
+    /** "urgent", "give", "normal", or null with no value. */
+    ica: (v, d) => v === null || v === undefined ? null : v < d.calcium.icaUrgent ? 'urgent' : v < d.calcium.icaGive ? 'give' : 'normal',
+    /** After every 4 RBC units since labs were last sent, or at least every 30 min. */
+    labs(s, d, now) {
+      const l = R.mtp.last(s, 'labs'), t0 = l ? l.time : null;
+      const rbcSince = R.mtp.sum(s.entries.filter((e) => e.product === 'prbc' && (t0 === null || e.time > t0)));
+      const minutesSince = (now - (t0 ?? s.started)) / 60000;
+      return { due: rbcSince >= d.labs.everyRbc || minutesSince >= d.labs.everyMinutes, rbcSince, minutesSince };
+    },
+    labsDueAt(s, d) { const l = R.mtp.last(s, 'labs'); return (l ? l.time : s.started) + d.labs.everyMinutes * 60000; },
+    potassiumHigh: (s, d) => (s.potassium ?? 0) > d.labs.kHigh,
+    /** Fibrinogen in the cryo given, at the Circular's minimum per unit (g). */
+    cryoFibrinogenGrams: (s, d) => R.mtp.total(s, 'cryo') * s.cryoPool * (d.cryoPool.mgPerUnit ?? 150) / 1000,
+    /** Single-donor units for a fibrinogen dose (g), at the minimum per unit. */
+    cryoUnits: (g, d) => Math.ceil(g * 1000 / (d.cryoPool.mgPerUnit ?? 150)),
+    fibrinogenLow: (s, d) => (s.fibrinogen !== null && s.fibrinogen <= d.fibrinogen.clauss) || (s.fibtem !== null && s.fibtem < d.fibrinogen.fibtem) || (s.tegFF !== null && s.tegFF < d.fibrinogen.tegFF),
+    /** Platelets, coagulopathy and fibrinolysis prompts from whichever device's values are entered (TACTIC). */
+    vhaPrompts(s, d) {
+      const v = d.viscoelastic, out = [], has = (x) => x !== null && x !== undefined;
+      if (!v) return out;
+      if ((has(s.extemCa5) && has(s.fibtem) && s.extemCa5 - s.fibtem < v.rotem.extemMinusFibtemCa5) || (has(s.rtegMa) && has(s.tegFF) && s.rtegMa - s.tegFF < v.teg.rtegMinusFfMa)) out.push({ id: 'platelets', text: v.platelets });
+      if ((has(s.extemCa5) && s.extemCa5 < v.rotem.extemCa5) || (has(s.rtegMa) && s.rtegMa < v.teg.rtegMa)) out.push({ id: 'coagulopathy', text: v.coagulopathy });
+      if ((has(s.extemLi30) && s.extemLi30 < v.rotem.extemLi30) || (has(s.rtegLy30) && s.rtegLy30 > v.teg.rtegLy30)) out.push({ id: 'fibrinolysis', text: v.fibrinolysis });
+      return out;
+    },
+    /** The label's band for the INR, on a dosing weight capped at 100 kg; null under INR 2 or without a weight. */
+    pcc(inr, weightKg, d) {
+      if (inr === null || inr === undefined || !(weightKg > 0)) return null;
+      const band = d.pcc.bands.find((b) => inr >= b.from && (b.to === null || b.to === undefined || (b.toInclusive ? inr <= b.to : inr < b.to)));
+      if (!band) return null;
+      const kg = Math.min(weightKg, d.pcc.capKg);
+      return { iuPerKg: band.iuPerKg, dosingKg: kg, capped: weightKg > d.pcc.capKg, iu: rnd(band.iuPerKg * kg / 10) * 10 };
+    },
+    hoursSinceInjury: (s, now) => s.injury === null ? null : (now - s.injury) / 3600000,
+    txaLate(s, d, now) {
+      const c = d.txa.contexts.find((x) => x.id === s.txaContext), h = R.mtp.hoursSinceInjury(s, now);
+      return !!c && c.maxHoursFromInjury !== undefined && c.maxHoursFromInjury !== null && h !== null && h > c.maxHoursFromInjury;
+    },
+    /** Grams of fibrinogen to two places, trailing zeros dropped ("0.75", "1.5", "3"). */
+    grams: (v) => String(rnd(v * 100) / 100),
+    one: (v) => String(rnd(v * 10) / 10),
+    /** A whole number with its thousands marked ("2,500"), as the 4F-PCC dose is written. */
+    grouped,
+    /** "iCa 0.85 at 14:02: urgent", "Calcium with the first unit", "Calcium: 4 units since the last dose". clock = (ms) → "14:02". */
+    calciumHeading(st, clock) {
+      if (st.reading) {
+        const at = `iCa ${R.fixed(st.reading.value, 2)} at ${clock(st.reading.time)}`;
+        return at + (st.action === 'urgent' ? ': urgent' : st.action === 'give' ? ': give calcium' : ': at target');
+      }
+      return st.firstDose ? 'Calcium with the first unit' : `Calcium: ${R.mtp.one(st.since)} units since the last dose`;
+    },
+    /** "Calcium (chloride)", "TXA (trauma)", "Labs sent", "RBC 1 unit": a line of the log. */
+    entryName(e, d) {
+      if (e.product === 'calcium') return 'Calcium' + (e.detail ? ` (${e.detail})` : '');
+      if (e.product === 'txa') return 'TXA' + (e.detail ? ` (${e.detail})` : '');
+      if (e.product === 'labs') return 'Labs sent';
+      const p = d.products.find((x) => x.id === e.product);
+      return `${p ? p.name : e.product} ${R.mtp.one(e.qty)} ${p ? p.unit : ''}`;
+    },
+    /** "in 12 min", "now", "8 min ago", "1 h 05 min ago". */
+    relative(t, now) {
+      const s = (t - now) / 1000, m = Math.floor(Math.abs(s) / 60);
+      if (Math.abs(s) < 60) return 'now';
+      const span = m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`;
+      return s > 0 ? 'in ' + span : span + ' ago';
+    },
+    /** "1:05" since the start, in hours and minutes. */
+    elapsed(from, to) { const m = Math.max(0, Math.trunc((to - from) / 60000)); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; },
   };
 
   global.PSRef = R;

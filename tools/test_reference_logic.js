@@ -1271,5 +1271,362 @@ test('OB emergencies: shipped checklists, clock and doses', () => {
   assert.ok(d.manual && /^https:\/\//.test(d.manual.url), 'the Stanford manual is linked');
 });
 
+// ---------- sections, small fixes ----------
+test('a section without a reviewed date is never shown', () => {
+  for (const s of ['mtp', 'mcs', 'tee', 'prophylaxis']) {
+    assert.ok(R.sectionReady(bundle, s), s + ' is signed off');
+    eq(R.sectionReady({ [s]: Object.assign({}, bundle[s], { reviewed: undefined }) }, s), false, s);
+    eq(R.sectionReady({ [s]: Object.assign({}, bundle[s], { reviewed: null }) }, s), false, s);
+    eq(R.sectionReady({ [s]: Object.assign({}, bundle[s], { reviewed: '' }) }, s), false, s);
+    eq(R.sectionReady({}, s), false, s);
+  }
+  eq(R.sectionReady(null, 'mtp'), false);
+});
+test('printf rounding, as the app formats numbers', () => {
+  eq(R.fixed(0.125, 2), '0.12'); eq(R.fixed(0.375, 2), '0.38'); eq(R.fixed(1.05, 2), '1.05'); eq(R.fixed(2.5, 0), '2'); eq(R.fixed(3.5, 0), '4'); eq(R.fixed(0.85, 1), '0.8');
+});
+test('Apfel points to the PONV tool', () => {
+  const d = R.score('apfel');
+  eq(d.next, { label: 'Prophylaxis plan', tool: 'ponv' });
+  assert.ok(d.notes[0].includes('PONV tool'), d.notes[0]);
+});
+test('vial counts never show for a weight that cannot be one', () => {
+  const v = { perKg: 2.5, vialSize: 20, vialName: 'vial' };
+  eq(R.vialText(v, 70), '9 × vial'); eq(R.vialText(v, null), null); eq(R.vialText(v, 1e20), null);
+  eq(R.vialText({ perKg: 2.5, vialSize: 20, max: 100 }, 70), '5 × vial'); eq(R.vialText({ perKg: 2.5 }, 70), null);
+});
+test('acls: a child shock for an implausible weight says to check it', () => {
+  const A = R.acls, d = bundle.acls, s = A.session(0, 'arrest', 'child');
+  const shocks = Object.values(d.actions).filter((a) => a.child && a.child.perKgSeq);
+  assert.ok(shocks.length > 0, 'a per-kg shock is in the data');
+  for (const a of shocks) {
+    s.weight = 20;
+    assert.ok(/^\d+ J \(/.test(A.energy(a, s, 0).text), A.energy(a, s, 0).text);
+    s.weight = 1e20;
+    const e = A.energy(a, s, 0);
+    eq([e.text, e.joules, !!e.needsWeight], ['Check the weight', null, true]);
+  }
+});
+
+// ---------- aortic stenosis: calculated values ----------
+const asCalc = (typed, occupied, context) => R.valveCalculate('as', typed, occupied || [], context || {});
+const BSA17 = { bsa: 1.7 };
+test('AS asks for the four optional inputs, never graded on their own', () => {
+  const p = R.valveParams('as');
+  eq(p.map((x) => x.id).slice(-4), ['lvotd', 'lvotv', 'lvotvti', 'avvti']);
+  const unit = Object.fromEntries(p.map((x) => [x.id, x.unit]));
+  eq([unit.lvotd, unit.lvotv, unit.lvotvti, unit.avvti], ['cm', 'm/s', 'cm', 'cm']);
+  for (const id of R.valveCalcInputs) eq(R.valveGrade(p.find((x) => x.id === id), 2) ?? null, null, id);
+  for (const l of ['ar', 'mr', 'ms', 'tr']) assert.ok(!R.valveParams(l).some((x) => R.valveCalcInputs.includes(x.id)), l);
+  eq(R.valveParams('ms').map((x) => x.id), ['mva', 'pht', 'mg', 'pasp']);
+});
+test('AS velocity ratio', () => {
+  const c = asCalc({ lvotv: 0.9, vmax: 3 });
+  eq([c.values.ratio.value, c.values.ratio.caption], [0.3, 'calculated · LVOT velocity ÷ peak velocity']);
+  eq(asCalc({ lvotv: 0.9, vmax: 3, lvotvti: 20, avvti: 100 }).values.ratio.value, 0.3, 'the velocities win');
+  const v = asCalc({ lvotvti: 22, avvti: 58 });
+  eq([v.values.ratio.value, v.values.ratio.caption], [0.38, 'calculated · LVOT VTI ÷ aortic VTI']);
+  eq(asCalc({ lvotv: 0.9, lvotvti: 22, avvti: 58 }).values.ratio.value, 0.38);
+  eq(asCalc({ lvotv: 0.9 }).values.ratio, undefined); eq(asCalc({ lvotvti: 22 }).values.ratio, undefined);
+});
+test('AS valve area, indexed area and stroke volume index', () => {
+  const c = asCalc({ lvotd: 2, lvotvti: 20, avvti: 60 });
+  eq([c.values.ava.value, c.values.ava.text], [1, '1']);
+  eq(asCalc({ lvotd: 2, lvotvti: 18, avvti: 80 }).values.ava.value, 0.71);
+  eq(asCalc({ lvotd: 2, lvotvti: 20 }).values.ava, undefined); eq(asCalc({ lvotvti: 20, avvti: 60 }).values.ava, undefined);
+  const t = { lvotd: 2, lvotvti: 22, avvti: 58 }, b = asCalc(t, [], BSA17);
+  eq([b.values.svi.value, b.values.svi.caption], [41, 'calculated · stroke volume ÷ BSA']);
+  eq(b.values.ava.value, 1.2);
+  eq([b.values.avai.value, b.values.avai.caption], [0.71, 'calculated · valve area ÷ BSA']);
+  const no = asCalc(t);
+  assert.ok(no.values.ava && no.values.ratio); eq(no.values.svi, undefined); eq(no.values.avai, undefined);
+  eq(asCalc(t, [], { bsa: 0 }).values.svi, undefined);
+  const typed = asCalc(Object.assign({ ava: 0.85 }, t), [], BSA17);
+  eq(typed.values.ava, undefined); eq(typed.values.avai.value, 0.5);
+  eq(asCalc({ ava: 1.19 }, [], BSA17).values.avai.value, 0.7);
+});
+test('AS: a typed value is never replaced, clearing brings the calculated one back', () => {
+  const inputs = { lvotd: 2, lvotvti: 22, avvti: 58, lvotv: 1, vmax: 3 };
+  for (const id of ['ratio', 'ava', 'avai', 'svi']) {
+    const c = asCalc(Object.assign({}, inputs, { [id]: 0.77 }), [], BSA17);
+    eq(c.values[id], undefined, id); assert.ok(Object.keys(c.values).length > 0);
+  }
+  eq(asCalc(inputs, ['ava'], BSA17).values.ava, undefined, 'text that is not a number yet is not empty');
+  eq(asCalc(inputs, [], BSA17).values.ava.value, 1.2);
+  for (const v of [2.5, 3.3, 4, 5]) {
+    eq(asCalc({ vmax: v }, [], BSA17).values.mg, undefined, 'the mean gradient is never derived');
+    eq(asCalc({ vmax: v, lvotv: 1, lvotd: 2, lvotvti: 20, avvti: 60 }, [], BSA17).values.mg, undefined);
+  }
+});
+test('AS: LVEF passes through unrounded, mm is not cm, other lesions calculate nothing', () => {
+  const c = asCalc({}, [], { bsa: 1.7, lvef: 49.6 });
+  eq([c.values.lvef.value, c.values.lvef.text, c.values.lvef.caption], [49.6, '49.6', "from My Patient's echo"]);
+  eq(asCalc({ lvef: 60 }, [], { lvef: 49.6 }).values.lvef, undefined);
+  const mm = asCalc({ lvotd: 20, lvotvti: 22, avvti: 58 }, [], BSA17);
+  eq([mm.values.ava, mm.values.svi, mm.notes.length].map((v) => v ?? null), [null, null, 1]); assert.ok(mm.values.ratio); assert.ok(mm.notes[0].includes('cm'));
+  eq(asCalc({ lvotd: 2, lvotvti: 22, avvti: 58 }).notes, []);
+  for (const l of ['ar', 'mr', 'ms', 'tr']) eq(R.valveCalculate(l, { lvotd: 2, lvotvti: 22, avvti: 58, vc: 0.5, eroa: 0.3, mva: 1.2, pht: 200 }, [], BSA17).values, {}, l);
+});
+test('AS: grading uses the value shown, typed or calculated', () => {
+  const typed = { numbers: { vmax: 3.3, lvotd: 2, lvotvti: 18, avvti: 80 }, signs: new Set() };
+  const g = R.valveGraded(typed, asCalc(typed.numbers, [], { bsa: 1.7, lvef: 55 }));
+  eq([g.numbers.ava, g.numbers.svi, g.numbers.lvef, g.numbers.vmax], [0.71, 33, 55, 3.3]);
+  eq([...g.calculated].sort(), ['ava', 'avai', 'ratio', 'svi']); eq([...g.fromPatient], ['lvef']);
+  const r = R.valveRead('as', g), line = (id) => r.lines.find((l) => l.id === id);
+  assert.ok(r.headline.includes('Paradoxical'), r.headline);
+  eq(R.valveRead('as', typed).headline, 'Moderate AS');
+  assert.ok(line('ava').text.includes('calculated')); assert.ok(!line('vmax').text.includes('calculated'));
+  for (const id of R.valveCalcInputs) eq(line(id), undefined, id);
+  eq(line('lvef').text, '55 % · from My Patient');
+  const t2 = { numbers: { vmax: 3.3, ava: 1.3, lvotd: 2, lvotvti: 18, avvti: 80 }, signs: new Set() }, g2 = R.valveGraded(t2, asCalc(t2.numbers));
+  eq(g2.numbers.ava, 1.3); assert.ok(!g2.calculated.has('ava')); eq(R.valveRead('as', g2).headline, 'Moderate AS');
+  const alone = R.valveRead('as', R.valveGraded({ numbers: {}, signs: new Set() }, asCalc({}, [], { bsa: 1.7, lvef: 55 })));
+  eq([R.titleCase(alone.headline), alone.overall], ['Enter Measurements', null]);
+});
+
+// ---------- mechanical support and TEE ----------
+test('TEE: Reeves\' basic eleven, required conditions, sourced practice points', () => {
+  const t = bundle.tee;
+  eq([t.views.length, t.views.filter((v) => v.basic).length], [28, 11]);
+  assert.ok(R.tee.surgery(t, 'all')); assert.ok(t.required.length > 0);
+  const av = R.tee.surgery(t, 'avRepair');
+  assert.ok(av.post.some((x) => x.startsWith('Effective height ≥9 mm'))); assert.ok(!av.post.some((x) => x.includes('4 mm')));
+  eq(t.practice.length, 10); for (const p of t.practice) assert.ok(p.source, p.q);
+  const all = R.tee.surgery(t, 'all');
+  eq(R.tee.items(t, 'avRepair', 'post'), all.post.concat(av.post)); eq(R.tee.items(t, 'all', 'pre'), all.pre);
+});
+test('MCS: five devices with questions and flagged numbers', () => {
+  const m = bundle.mcs;
+  eq(m.devices.map((d) => d.id).sort(), ['ecmo', 'iabp', 'impella', 'lvad', 'protekduo']);
+  for (const d of m.devices) { assert.ok(d.questions.length > 0, d.id); for (const r of d.rows) eq(r.length, 3, d.id); }
+  eq(R.mcs.cautionLines(m), m.cautions.map((c) => c.trim()).filter(Boolean));
+  eq(R.mcs.footerCautions(m), [], 'the footer has its legend and sources, so the cautions are said once');
+  eq(R.mcs.footerCautions({ cautions: ['a', ' '] }), ['a']);
+});
+
+// ---------- surgical antibiotic prophylaxis ----------
+const PX = R.proph, pd = bundle.prophylaxis, pt = bundle.caseTimers;
+const NOT_NAMED = (() => { const n = {}; for (const g of pd.groups) for (const p of g.procedures) for (const v of p.variants) for (const r of [v.recommended, v.allergy]) if (r && r.flag) n[r.flag] = 1; return Object.keys(n); })();
+const adult = (kg) => ({ weightKg: kg === undefined ? 90 : kg, ageYears: 67, ibw: 50 + 2.3 * (178 - 152.4) / 2.54 });   // a 178 cm man, as in the app's tests
+const px = (g, p, v, o) => { const i = PX.input(); PX.chooseGroup(i, g, pd); PX.chooseProcedure(i, p, pd); if (v) PX.chooseVariant(i, v, pd); return Object.assign(i, o || {}); };
+const ans = (g, p, v, o, rec) => PX.answer(px(g, p, v, o), rec || adult(), pd, pt);
+const ALL = { betaLactamAllergy: true }, agents = (a) => PX.allLines(a).map((l) => l.agent), pl = (a, id) => { const l = PX.allLines(a).find((x) => x.agent === id); assert.ok(l, id); return l; };
+const eachVariant = (fn) => { for (const g of pd.groups) for (const p of g.procedures) for (const v of p.variants) fn(g, p, v); };
+const grp = (id) => pd.groups.find((g) => g.id === id), prc = (g, p) => grp(g).procedures.find((x) => x.id === p);
+
+test('prophylaxis data: groups, operations, words', () => {
+  eq([pd.groups.length, pd.groups.flatMap((g) => g.procedures).length], [14, 157]);
+  eq([pd.mrsaAgent, pd.info.noDose, pd.info.none, pd.source.id], ['vancomycin', 'Dose not in this app', 'No prophylaxis recommended', 'bratzler']);
+  assert.ok(pd.info.about.length > 0); assert.ok(PX.usable(pd)); eq(PX.usable({ groups: [] }), false); eq(PX.usable(null), false);
+});
+test('prophylaxis: every variant equals its row of the guideline table, and every row is reached', () => {
+  const card = bundle.quickrefs.find((q) => q.id === pd.quickref), reached = new Set();
+  eq(pd.quickref, 'ashp-surgical-prophylaxis');
+  eachVariant((g, p, v) => {
+    if (!v.table) return;
+    const s = card.sections.find((x) => x.heading === v.table.section && x.kind === 'table'), row = s.rows.find((r) => r[0] === v.table.row);
+    eq([v.recommended.text, v.allergy.text], [row[1], row[2]], p.id);
+    if (p.id === 'carotid' && v.id === 'patch') eq(v.evidence, undefined); else eq(v.evidence, row[3], p.id);
+    reached.add(v.table.section + '|' + v.table.row);
+  });
+  for (const s of card.sections) if (s.kind === 'table') for (const r of s.rows) assert.ok(reached.has(s.heading + '|' + r[0]), r[0]);
+});
+test('prophylaxis: every token resolves; questions have labels', () => {
+  const ids = new Set(pt.antibiotics.map((a) => a.id)), named = new Set(pd.agents.map((a) => a.id)); let seen = 0, asking = 0;
+  for (const c of pd.classes) { assert.ok(c.agents.length); for (const a of c.agents) assert.ok(ids.has(a), a); }
+  assert.ok(ids.has(pd.mrsaAgent)); for (const a of named) assert.ok(!ids.has(a), a);
+  eachVariant((g, p, v) => { for (const r of [v.recommended, v.allergy]) for (const reg of (r && r.regimens) || []) for (const s of reg.slots) { assert.ok(s.any.length); for (const t of s.any) { seen++; assert.ok(t.startsWith('class:') ? pd.classes.some((c) => c.id === t.slice(6)) : ids.has(t) || named.has(t), t); } } });
+  assert.ok(seen > 50);
+  for (const g of pd.groups) for (const p of g.procedures) if (p.variants.length > 1) { asking++; assert.ok(p.question, p.id); for (const v of p.variants) assert.ok(v.label, p.id); } else eq(p.question ?? null, null, p.id);
+  assert.ok(asking >= 4);
+});
+test('prophylaxis inputs', () => {
+  const dd = Object.assign({}, pd, { groups: pd.groups.concat([{ id: 'solo', name: 'Ophthalmic', procedures: [{ id: 'ophthalmic', name: 'Ophthalmic', variants: [{ id: 'only', outside: 'No row.' }] }] }]) });
+  const i = PX.input(); PX.chooseGroup(i, 'ophthalmic', dd); eq(i.procedure, null, 'several rows: the user picks');
+  PX.chooseGroup(i, 'solo', dd); eq(i.procedure, 'ophthalmic'); eq(PX.summary(i, dd), 'Ophthalmic');
+  PX.chooseGroup(i, 'cardiac', dd); eq(i.procedure, null); PX.chooseProcedure(i, 'cabg', dd); eq(PX.summary(i, dd), 'Cardiac · Coronary artery bypass (CABG)');
+  eq(PX.summary(px('lowergi', 'colorectal'), pd), 'Bowel & Hernia · Colon or rectal surgery (colectomy, rectal resection)');
+  PX.chooseGroup(i, 'biliary', dd); PX.chooseProcedure(i, 'lap', dd); PX.chooseVariant(i, 'high', dd); eq(i.variant, 'high');
+  PX.chooseProcedure(i, 'open', dd); eq(i.variant, null); PX.chooseProcedure(i, 'nope', dd); eq(i.procedure, 'open'); PX.chooseGroup(i, 'biliary', dd); eq(i.procedure, 'open');
+});
+test('prophylaxis: nothing chosen, then the question, then an answer', () => {
+  const n = PX.answer(PX.input(), adult(), pd, pt); eq([n.state, PX.allLines(n).length], ['noProcedure', 0]);
+  const q = ans('biliary', 'lap'); eq([q.state, q.question, PX.allLines(q).length], ['question', prc('biliary', 'lap').question, 0]);
+});
+test('prophylaxis: CABG at 90 and 125 kg', () => {
+  const a = ans('cardiac', 'cabg');
+  eq([a.state, a.title, a.evidence, a.alternative, a.regimens.length, a.regimens.every(PX.isSingle)], ['regimens', 'Recommended', 'Evidence A', false, 2, true]);
+  eq([pl(a, 'cefazolin').dose, pl(a, 'cefazolin').redose, pl(a, 'cefuroxime').dose, pl(a, 'cefuroxime').redose], ['2 g', 'Redose every 4 h', '1.5 g', 'Redose every 4 h']);
+  eq([a.timing, a.mrsa, a.childLine], [pd.info.timing, null, null]);
+  eq([119, 120, 125].map((kg) => pl(ans('cardiac', 'cabg', null, null, adult(kg)), 'cefazolin').dose), ['2 g', '3 g', '3 g']);
+  eq([4, 2, 6, 1.5, null].map(PX.redoseText), ['Redose every 4 h', 'Redose every 2 h', 'Redose every 6 h', 'Redose every 1.5 h', 'No routine redose']);
+});
+test('prophylaxis: the allergy alternative', () => {
+  const a = ans('cardiac', 'cabg', null, ALL);
+  eq([a.title, a.alternative, a.allergyHint], ['Alternative for β-lactam allergy', true, 'Penicillin allergy only? A cephalosporin may still be allowed.']);
+  eq([pl(a, 'clindamycin').dose, pl(a, 'clindamycin').redose], ['900 mg', 'Redose every 6 h']);
+  const v = pl(a, 'vancomycin'); eq([v.dose, v.redose, v.note], ['1,350 mg (15 mg/kg × 90 kg)', 'No routine redose', 'Start within 120 min of incision.']);
+  for (const s of pd.info.star) assert.ok(a.info.includes(s)); assert.ok(!ans('cardiac', 'cabg').info.includes(pd.info.star[0]));
+  assert.ok(!agents(a).includes('cefazolin')); eq(ans('cardiac', 'cabg').allergyHint, null); eq(ans('ophthalmic', 'ophthalmic', null, ALL).allergyHint, null);
+});
+test('prophylaxis: known MRSA adds one dose of vancomycin, never twice', () => {
+  const a = ans('cardiac', 'cabg', null, { mrsa: true });
+  eq([a.mrsaTitle, a.mrsa.agent, a.mrsa.redose, a.mrsa.dose, a.mrsaNote], ['Known MRSA colonization', 'vancomycin', 'Single preoperative dose', '1,350 mg (15 mg/kg × 90 kg)', null]);
+  const b = ans('cardiac', 'cabg', null, { betaLactamAllergy: true, mrsa: true });
+  eq([b.mrsa, b.mrsaTitle, b.mrsaNote], [null, 'Known MRSA colonization', 'Vancomycin is among the choices above. ' + pd.info.mrsa]); eq(agents(b).filter((x) => x === 'vancomycin').length, 1);
+});
+test('prophylaxis: combinations and optional slots', () => {
+  const a = ans('lowergi', 'colorectal', null, ALL), want = prc('lowergi', 'colorectal').variants[0].allergy, s = (r, k) => a.regimens[r].slots[k].lines;
+  eq(a.regimens.map((r) => r.slots.length), want.regimens.map((r) => r.slots.length)); eq(a.regimens.some(PX.isSingle), false);
+  eq(s(0, 0).map((l) => l.agent), ['clindamycin']); eq(s(0, 1).map((l) => l.agent), ['gentamicin', 'aztreonam', 'ciprofloxacin', 'levofloxacin']);
+  eq(s(0, 1).map((l) => l.caption), ['Aminoglycoside', null, 'Fluoroquinolone', 'Fluoroquinolone']);
+  eq(s(1, 0).map((l) => l.agent), ['metronidazole']); eq(s(1, 1).map((l) => l.agent), ['gentamicin', 'ciprofloxacin', 'levofloxacin']);
+  eq(pl(a, 'gentamicin').redose, 'No routine redose'); eq(a.notes, want.notes); eq(a.info.slice(0, a.notes.length), want.notes);
+  const u = ans('urologic', 'prosthesis'); eq(u.regimens.length, 2); eq(u.regimens[0].slots.map((x) => x.optional), [false, true]); eq(u.regimens[0].slots[1].lines.map((l) => l.agent), ['gentamicin', 'aztreonam']); eq(PX.isSingle(u.regimens[1]), true);
+  eq([[false, 1, true], [false, 2, true], [false, 1, false], [false, 4, false], [true, 1, false], [true, 2, false], [true, 1, true]].map((x) => PX.joinerWord(...x)), [null, 'one of', 'plus', 'plus one of', 'with or without', 'with or without one of', 'with or without']);
+});
+test('prophylaxis: none, outside and text results', () => {
+  const a = ans('biliary', 'lap', 'low', { mrsa: true }); eq([a.state, a.body, a.mrsa, a.timing, agents(a)], ['none', 'No prophylaxis recommended', null, null, []]); assert.ok(a.notes.length);
+  const h = ans('biliary', 'lap', 'high', { mrsa: true }); eq([h.state, h.regimens.length], ['regimens', 5]); assert.ok(h.mrsa);
+  const o = ans('gastroduodenal', 'no-entry', 'not-high', { mrsa: true }), vs = prc('gastroduodenal', 'no-entry').variants;
+  eq([o.state, o.title, o.body, o.mrsa, o.evidence, agents(o)], ['outside', "Not in the guideline's table", vs[vs.length - 1].outside, null, null, []]); eq(ans('gastroduodenal', 'no-entry', 'high').state, 'regimens');
+  const rec = prc('ophthalmic', 'ophthalmic').variants[0].recommended.text, t = ans('ophthalmic', 'ophthalmic'); eq([t.state, t.body, agents(t)], ['text', rec, []]);
+  const n = ans('ophthalmic', 'ophthalmic', null, ALL); eq([n.state, n.body, n.notes.length], ['text', 'No alternative agent listed', 1]);
+  assert.ok(n.notes[0].startsWith("The guideline's table lists no alternative agent for ophthalmic procedures.") && n.notes[0].includes(rec)); assert.ok(n.info.some((x) => x.endsWith('None')));
+  eq(ans('ophthalmic', 'ophthalmic', null, { betaLactamAllergy: true, mrsa: true }).mrsa, null);
+  eq(ans('lowergi', 'appendectomy').state, 'question'); eq(ans('lowergi', 'appendectomy', 'uncomplicated').regimens.length, 3);
+  const c = ans('lowergi', 'appendectomy', 'complicated'); eq(c.state, 'outside'); assert.ok(c.body.includes('uncomplicated appendicitis'));
+});
+test('prophylaxis: an agent without a dose here says so', () => {
+  const a = ans('transplant', 'liver'), c = pl(a, 'cefotaxime');
+  eq([c.name, c.noDose, c.dose, c.redose], ['Cefotaxime', 'Dose not in this app', null, null]); assert.ok(pl(a, 'piperacillin-tazobactam').dose);
+});
+test('prophylaxis: without a weight the doses read as the written rule', () => {
+  const a = ans('cardiac', 'cabg', null, ALL, adult(null)); eq([pl(a, 'vancomycin').dose, pl(a, 'vancomycin').needs], ['15 mg/kg', 'Weight needed']);
+  eq(pl(ans('cardiac', 'cabg', null, null, adult(null)), 'cefazolin').dose, '2 g; 3 g if ≥120 kg');
+});
+test('prophylaxis: a weight outside 35–200 kg works out no number', () => {
+  const w = (kg, o) => ans('cardiac', 'cabg', null, o, { weightKg: kg });
+  eq(pt.weightFlag, [35, 200]);
+  const slip = w(9, ALL); eq([pl(slip, 'vancomycin').dose, pl(slip, 'vancomycin').needs], ['15 mg/kg', 'Check the weight']);
+  eq(slip.weightLine, '9 kg is outside 35–200 kg: check the weight. Doses are shown as written, not worked out for this weight.');
+  eq(pl(w(9), 'cefazolin').dose, '2 g; 3 g if ≥120 kg'); assert.ok(w(28).weightLine);
+  assert.ok(w(400, ALL).weightLine.startsWith('400 kg is outside 35–200 kg'));
+  for (const kg of [35, 90, 200]) { const a = w(kg, ALL), v = pl(a, 'vancomycin'); eq([a.weightLine, v.needs], [null, null]); assert.ok(v.dose.endsWith(`(15 mg/kg × ${kg} kg)`), v.dose); }
+  eq(pl(w(125), 'cefazolin').dose, '3 g'); eq(w(null, ALL).weightLine, null);
+  for (const kg of [1e20, Number.MAX_VALUE, 100000]) { eq(pl(w(kg, ALL), 'vancomycin').dose, '15 mg/kg'); assert.ok(w(kg, ALL).weightLine.includes('check the weight')); }
+  assert.ok(w(1e20, ALL).weightLine.startsWith('This weight is outside 35–200 kg')); assert.ok(w(99999, ALL).weightLine.startsWith('99,999 kg is outside'));
+});
+test('prophylaxis: every line has exactly the dose of the antibiotic list', () => {
+  let checked = 0;
+  eachVariant((g, p, v) => { for (const al of [false, true]) for (const kg of [62, 90, 125, null]) {
+    const rec = adult(kg), a = PX.answer(px(g.id, p.id, v.id, { betaLactamAllergy: al, mrsa: true }), rec, pd, pt);
+    for (const l of PX.allLines(a)) { const def = pt.antibiotics.find((x) => x.id === l.agent); if (def) { const want = PX.dose(def, rec); eq([l.dose, l.needs, l.note], [want.text, want.needs, def.note ?? null], p.id + ' ' + l.agent); checked++; } else eq(l.dose, null); }
+  } });
+  assert.ok(checked > 500);
+});
+test('prophylaxis: a child gets no dose and no redose', () => {
+  const a = ans('cardiac', 'cabg', null, { betaLactamAllergy: true, mrsa: true }, { weightKg: 28, ageYears: 8 });
+  eq([a.childLine, a.weightLine], ['Adult doses only: no dose is shown for a patient under 18.', null]);
+  for (const l of PX.allLines(a)) eq([l.dose, l.redose], [null, null], l.agent); eq(pl(a, 'clindamycin').name, 'Clindamycin');
+});
+test('prophylaxis: the explanations of a result, each once', () => {
+  const s = ans('cardiac', 'cabg', null, ALL); eq(s.info[0], pd.info.evidence); assert.ok(s.info.includes("As the guideline's table writes it: Clindamycin*, vancomycin*")); assert.ok(s.info.includes(pd.info.star[1]));
+  const f = ans('lowergi', 'colorectal', null, ALL); for (const x of [pd.info.classes, pd.classes.find((c) => c.id === 'aminoglycoside').note, ...pd.info.fluoroquinolone]) assert.ok(f.info.includes(x), x); assert.ok(!f.info.includes(pd.info.star[0]));
+  const m = ans('thoracic', 'open'); assert.ok(m.info.includes(pd.info.ampicillinSulbactam[0])); assert.ok(!m.info.includes(pd.info.classes));
+  assert.ok(ans('vascular', 'vascular').info.includes(grp('vascular').note)); assert.ok(!ans('cardiac', 'cabg').info.some((x) => x.startsWith('Prophylaxis is not routinely')));
+  const both = { text: 'x', kind: 'regimens', regimens: [{ slots: [{ any: ['ampicillin-sulbactam'] }] }, { slots: [{ any: ['class:fluoroquinolone'] }] }] };
+  const dd = Object.assign({}, pd, { groups: [{ id: 'g', name: 'G', procedures: [{ id: 'p', name: 'P', variants: [{ id: 'only', recommended: both, allergy: both }] }] }] }), i = PX.input(); PX.chooseGroup(i, 'g', dd);
+  eq(pd.info.fluoroquinolone[0], pd.info.ampicillinSulbactam[0]); eq(PX.answer(i, adult(), dd, pt).info.filter((x) => x === pd.info.fluoroquinolone[0]).length, 1);
+});
+test('prophylaxis: the not-named flag is the caution line, the other notes come first behind the info button', () => {
+  eq(NOT_NAMED.length, 1); let flagged = 0, plainRows = 0, checked = 0;
+  eachVariant((g, p, v) => { for (const al of [false, true]) { const r = al ? v.allergy : v.recommended; if (!r) continue; const notes = r.notes || [];
+    eq(!!r.flag, notes[0] === NOT_NAMED[0], p.id); if (r.flag) flagged++; else { plainRows++; assert.ok(!notes.includes(NOT_NAMED[0])); }
+    if (v.outside) continue; const a = ans(g.id, p.id, v.id, { betaLactamAllergy: al }), moved = notes.filter((n) => n !== r.flag);
+    eq([a.flag, a.notes, a.info.slice(0, moved.length)], [r.flag ?? null, moved, moved], p.id); eq(new Set(a.info).size, a.info.length); if (r.flag) assert.ok(!a.info.includes(r.flag)); checked++; } });
+  assert.ok(flagged > 100 && plainRows > 50 && checked > 200, [flagged, plainRows, checked].join());
+  const val = ans('cardiac', 'x-valve-replacement-surgical-avr-mvr-t'); eq([val.flag, val.evidence, agents(val), val.notes], [NOT_NAMED[0], 'Evidence A', agents(ans('cardiac', 'cabg')), []]);
+  eq([ans('cardiac', 'cabg').flag, ans('cardiac', 'valve-repair').flag], [null, null]); eq([1, 2, 5].map(PX.notesLink), ['1 guideline note', '2 guideline notes', '5 guideline notes']);
+  const nn = ans('orthopedic', 'x-ganglion-foot-neuroma-plantar-fascia'); eq([nn.state, nn.notes.length], ['none', 2]); const hr = ans('transplant', 'x-heart-retransplant'); eq([hr.state, hr.notes.length], ['regimens', 2]);
+});
+test('prophylaxis: every group ends with "Operation not listed"', () => {
+  for (const g of pd.groups) { const l = g.procedures[g.procedures.length - 1]; eq([l.id, l.name, l.variants.length, l.variants[0].recommended ?? null], ['not-listed', 'Operation not listed', 1, null], g.id);
+    for (const al of [false, true]) { const a = ans(g.id, 'not-listed', null, { betaLactamAllergy: al, mrsa: true }); eq([a.state, a.body, agents(a), a.mrsa, a.flag, a.evidence], ['outside', l.variants[0].outside, [], null, null, null]); } }
+});
+test('prophylaxis: named operations share the row they follow', () => {
+  const byRow = {}, without = [], display = [];
+  eachVariant((g, p, v) => { for (const r of [v.recommended, v.allergy]) if (r) { if (r.display) display.push(g.id + '/' + p.id); if (r.kind === 'none') eq([r.text, v.recommended.kind], ['None', 'none'], p.id); }
+    if (!v.table || !v.recommended) return; if (!v.evidence) return void without.push(`${g.id}/${p.id}/${v.id}`); const k = v.table.section + ' / ' + v.table.row; (byRow[k] = byRow[k] || new Set()).add([v.recommended.text, v.allergy && v.allergy.text, v.evidence].join(' | ')); });
+  for (const k of Object.keys(byRow)) eq(byRow[k].size, 1, k); assert.ok(Object.keys(byRow).length > 30);
+  eq(without, ['vascular/carotid/patch']); eq(display.sort(), ['ophthalmic/ophthalmic', 'ophthalmic/x-silicone-oil-removal']);
+  eq(agents(ans('cardiac', 'valve-repair')), agents(ans('cardiac', 'cabg'))); eq(ans('headneck', 'thyroid').state, 'none'); eq(ans('plastic', 'breast-cancer').state, 'regimens');
+  for (const [g, p, words] of [['cardiac', 'cath-tee', 'not routinely recommended for cardiac catheterization or transesophageal echocardiogram'], ['thoracic', 'chest-tube', 'not routinely recommended for chest tube insertion'], ['headneck', 'tonsil-fess', 'has not been shown to benefit'], ['cardiac', 'x-tavr-and-other-transcatheter-valve-p', 'Periop Signal note: the 2013 guideline does not address transcatheter valve procedures.']]) { const a = ans(g, p, null, { betaLactamAllergy: true, mrsa: true }); eq([a.state, agents(a), a.mrsa], ['outside', [], null], p); assert.ok(a.body.includes(words), a.body); }
+  const b = ans('gastroduodenal', 'bariatric'); assert.ok(b.notes.some((n) => n.includes('morbidly obese patients undergoing bariatric procedures'))); assert.ok(!b.notes.some((n) => n.includes('Pancreaticoduodenectomy')));
+});
+test('prophylaxis: carotid endarterectomy asks about a patch or graft', () => {
+  const p = prc('vascular', 'carotid'); eq([p.question, p.variants.map((v) => v.label)], ['Prosthetic patch or graft?', ['Patch or graft', 'No patch or graft']]); eq(ans('vascular', 'carotid').state, 'question');
+  const a = ans('vascular', 'carotid', 'patch'); eq([a.state, a.evidence, a.flag, agents(a), a.notes.length], ['regimens', null, null, ['cefazolin'], 1]); assert.ok(a.notes[0].includes('Periop Signal note: no evidence grade is shown for that reason.'));
+  eq(agents(ans('vascular', 'carotid', 'patch', ALL)).sort(), ['clindamycin', 'vancomycin']); const n = ans('vascular', 'carotid', 'none', { mrsa: true }); eq([n.state, n.mrsa], ['outside', null]); assert.ok(n.body.startsWith("The guideline's table has no antibiotic row for this"));
+});
+test('prophylaxis: an unanswered allergy is asked only when it changes the result', () => {
+  const un = { allergyUnanswered: true }; let asked = 0, passedRows = 0; const a = ans('cardiac', 'cabg', null, { allergyUnanswered: true, mrsa: true });
+  eq([a.state, a.title, a.body, agents(a), a.mrsa, a.mrsaNote, a.timing, a.evidence], ['allergyQuestion', 'Check the allergy first', PX.ALLERGY_BODY, [], null, null, null, null]); eq(ans('lowergi', 'appendectomy', null, un).state, 'question');
+  eachVariant((g, p, v) => { const no = ans(g.id, p.id, v.id), yes = ans(g.id, p.id, v.id, ALL), q = ans(g.id, p.id, v.id, un); if (no.state === 'regimens' || yes.state === 'regimens') { eq(q.state, 'allergyQuestion', p.id); asked++; } else { eq(q, no, p.id); passedRows++; } });
+  assert.ok(asked > 40 && passedRows > 5); const i = px('cardiac', 'cabg', null, un); PX.setAllergy(i, false); eq(PX.answer(i, adult(), pd, pt).title, 'Recommended');
+});
+
+// ---------- massive transfusion ----------
+const MT = R.mtp, md = bundle.mtp, T0 = 1800000000000, at = (s) => T0 + s * 1000;
+const mtpWith = (...taps) => { const s = MT.state(T0, md); for (const [p, sec, qty, detail] of taps) MT.add(s, p, qty ?? 1, detail ?? null, at(sec)); return s; };
+const prod = (id) => md.products.find((p) => p.id === id);
+test('MTP data and defaults', () => {
+  eq([md.reviewed, md.cryoPool.default, MT.state(T0, md).cryoPool, MT.state(T0, md).plateletUnits], ['2026-11-03', 5, 5, md.plateletUnits.default]);
+  eq([!!prod('fibrinogen').citrated, !!prod('cryo').citrated, !!prod('cellSaver').citrated], [false, true, false]);
+});
+test('MTP: a platelet dose reads 1:1:1', () => {
+  const s = mtpWith(...[0, 1, 2, 3, 4, 5].flatMap((i) => [['prbc', i], ['plasma', i]]), ['platelets', 10]);
+  eq(MT.ratio(s, md).text, '1 : 1 : 1'); s.plateletUnits = 4; eq(MT.ratio(s, md).text, '1 : 1 : 0.7'); eq(MT.ratio(MT.state(T0, md), md).text, null);
+  const w = mtpWith(['wholeBlood', 0], ['prbc', 0]), r = MT.ratio(w, md); eq([r.rbc, r.plasma], [2, 1]);
+});
+test('MTP: calcium with the first unit, then every four', () => {
+  const s = MT.state(T0, md), due = () => MT.calcium(s, md, null).due, add = (p, t, q, x) => MT.add(s, p, q ?? 1, x ?? null, at(t));
+  eq(due(), false); add('prbc', 1); eq(due(), true); add('calcium', 2, 1, 'chloride'); eq(due(), false);
+  add('plasma', 3); add('cryo', 4); add('fibrinogen', 5, 4); add('platelets', 6); eq([MT.calcium(s, md, null).since, due()], [3, false]);
+  const wb = add('wholeBlood', 7); eq(due(), true); MT.remove(s, wb.id); eq(due(), false);
+});
+test('MTP: a measured iCa decides', () => {
+  eq([1.05, 1.15, 0.85, null].map((v) => MT.ica(v, md)), ['give', 'normal', 'urgent', null]); eq([1.1, 0.9].map((v) => MT.ica(v, md)), ['normal', md.calcium.icaUrgent > 0.9 ? 'urgent' : 'give']);
+  const s = mtpWith(['prbc', 1], ['calcium', 2, 1, 'chloride'], ['plasma', 3], ['plasma', 4], ['plasma', 5], ['plasma', 6]), act = (v, t) => MT.calcium(s, md, v ? { value: v, time: at(t) } : null).action;
+  eq(act(), 'give'); eq(act(1.18, 6.5), 'none'); for (const i of [7, 8, 9, 10]) MT.add(s, 'prbc', 1, null, at(i));
+  eq([act(1.18, 6.5), act(1.02, 11), act(0.85, 11), act(1.25, 1.5)], ['check', 'give', 'urgent', 'give']);
+  const clock = () => '14:02'; eq(MT.calciumHeading(MT.calcium(s, md, { value: 0.85, time: at(11) }), clock), 'iCa 0.85 at 14:02: urgent'); eq(MT.calciumHeading(MT.calcium(mtpWith(['prbc', 1]), md, null), clock), 'Calcium with the first unit');
+  s.ica = 1; eq(MT.measured(s), null); s.icaTime = at(60); eq(MT.measured(s), { value: 1, time: at(60) });
+});
+test('MTP: viscoelastic prompts', () => {
+  const s = MT.state(T0, md), ids = (x) => MT.vhaPrompts(x, md).map((p) => p.id).sort(); eq(ids(s), []);
+  s.extemCa5 = 38; s.fibtem = 12; eq(ids(s), ['coagulopathy', 'platelets']); s.extemCa5 = 50; s.fibtem = 15; s.extemLi30 = 80; eq(ids(s), ['fibrinolysis']);
+  const t = MT.state(T0, md); t.vha = 'teg'; t.rtegMa = 60; t.tegFF = 18; t.rtegLy30 = 12; eq(ids(t), ['coagulopathy', 'fibrinolysis', 'platelets']); eq(MT.fibrinogenLow(t, md), true); eq(MT.fibrinogenLow(MT.state(T0, md), md), false);
+});
+test('MTP: labs after four RBC or thirty minutes', () => {
+  const s = mtpWith(['prbc', 0], ['prbc', 1], ['prbc', 2]), due = (t) => MT.labs(s, md, at(t)).due;
+  eq(due(600), false); MT.add(s, 'prbc', 1, null, at(4)); eq(due(600), true); MT.add(s, 'labs', 1, null, at(700)); eq([due(800), due(700 + 1800)], [false, true]); eq(MT.labsDueAt(s, md), at(700 + 1800));
+});
+test('a source label is not cut inside a bracket', () => {
+  eq(['JTS Damage Control Resuscitation CPG (2019, calcium update 2023)', 'Kcentra (4F-PCC), FDA label', 'Bratzler 2013, ASHP'].map(R.shortLabel), ['JTS Damage Control Resuscitation CPG', 'Kcentra (4F-PCC)', 'Bratzler 2013']);
+});
+test('MTP: cryo, 4F-PCC and TXA', () => {
+  const s = mtpWith(['cryo', 0]); near(MT.cryoFibrinogenGrams(s, md), 0.75, 0.001); s.cryoPool = 10; near(MT.cryoFibrinogenGrams(s, md), 1.5, 0.001); eq([MT.cryoUnits(3, md), MT.cryoUnits(4, md)], [20, 27]); eq([0.75, 1.5, 3].map(MT.grams), ['0.75', '1.5', '3']);
+  eq(MT.pcc(1.8, 80, md), null); eq(MT.pcc(3, null, md), null); eq(MT.pcc(3, 80, md).iu, 2000); eq(MT.pcc(6, 80, md).iuPerKg, 35); eq([MT.pcc(7, 120, md).iu, MT.pcc(7, 120, md).capped], [5000, true]);
+  s.injury = T0; eq([MT.txaLate(s, md, at(2 * 3600)), MT.txaLate(s, md, at(3.5 * 3600))], [false, true]); s.txaContext = 'obstetric'; eq(MT.txaLate(s, md, at(3.5 * 3600)), false);
+});
+test('MTP: a stored tally reads back the same; a damaged one keeps what it can', () => {
+  const s = mtpWith(['prbc', 0], ['calcium', 1, 1, 'chloride']); s.ica = 1.05; s.icaTime = at(2);
+  const back = MT.decode(JSON.parse(JSON.stringify(s)), at(9)), bare = (x) => Object.assign({}, x, { entries: x.entries.map((e) => [e.time, e.product, e.qty, e.detail]) }); eq(bare(back), bare(s));
+  for (const x of [null, undefined, 'x', 3, []]) eq(MT.decode(x, 5), null);
+  const d = MT.decode({ started: 'no', entries: [{ product: 'prbc', time: 4 }, { time: 1 }, null], ica: 'x', cryoPool: null }, 9); eq([d.started, d.entries.length, d.entries[0].qty, d.ica, d.cryoPool], [9, 1, 1, null, 5]);
+});
+
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

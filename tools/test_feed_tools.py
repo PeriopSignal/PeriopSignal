@@ -156,7 +156,7 @@ class Publish(unittest.TestCase):
         for d in ("tools", "src"):
             shutil.copytree(os.path.join(ROOT, d), os.path.join(self.clone, d), ignore=shutil.ignore_patterns("__pycache__"))
         os.makedirs(os.path.join(self.clone, "log"))
-        for f in (".gitignore", "posts.json", "latest.json", "feed.xml", "index.html", "manifest.webmanifest", "log/pmc-pending.txt"):
+        for f in (".gitignore", "posts.json", "reference.json", "latest.json", "feed.xml", "index.html", "manifest.webmanifest", "log/pmc-pending.txt"):
             shutil.copy(os.path.join(ROOT, f), os.path.join(self.clone, f))
         self.put("inbox.txt", "# Inbox\n10.1/wanted\n")
         self.sh("git", "init", "-q", "--bare", "-b", "main", self.remote)

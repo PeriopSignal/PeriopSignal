@@ -203,7 +203,7 @@ def main():
     title = build_index(a.base_url)
     if a.artifact_out:
         with open(a.artifact_out, "w", encoding="utf-8") as fh:
-            fh.write(inline_includes(read("src/page.html")))
+            fh.write(with_config(inline_includes(read("src/page.html"))))
     build_manifest()
     n = build_rss(a.base_url)
     if a.latest:

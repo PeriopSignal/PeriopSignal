@@ -55,6 +55,14 @@
     probe: svg('<path d="M9 3h6l1 9H8z"/><path d="M8 12h8l-1.2 3.2a1.6 1.6 0 0 1-1.5 1H10.7a1.6 1.6 0 0 1-1.5-1z"/><path d="M12 16v5"/>', 1.9),
     spine: svg('<rect x="9" y="2.5" width="6" height="3.6" rx="1.2"/><rect x="9" y="8" width="6" height="3.6" rx="1.2"/><rect x="9" y="13.5" width="6" height="3.6" rx="1.2"/><path d="M12 19v3M7 4.3h2M15 4.3h2M7 9.8h2M15 9.8h2M7 15.3h2M15 15.3h2"/>', 1.8),
     ob: svg('<circle cx="11" cy="4.3" r="2.1"/><path d="M9.6 8.2h2.6c2.9 0 4.8 2.6 4 5.4l-.4 1.4a3.2 3.2 0 0 1-3.1 2.3H12V21.5"/><path d="M9.6 8.2 8.7 13.5l1.4 3.4v4.6"/>', 1.9),
+    tally: svg('<path d="M12 3.2s5.2 5.6 5.2 9.7a5.2 5.2 0 0 1-10.4 0c0-4.1 5.2-9.7 5.2-9.7z"/><path d="M9.7 13h4.6M12 10.7v4.6M4 21h16"/>'),
+    probeEcho: svg('<path d="M12 4 4.5 16.2a13.5 13.5 0 0 0 15 0z"/><path d="M8.7 13.4a6.4 6.4 0 0 0 6.6 0M10.3 10.4a3.2 3.2 0 0 0 3.4 0M12 20.5v.5"/>'),
+    pump: svg('<circle cx="12" cy="13.5" r="6.5"/><path d="M12 13.5V9.6M12 13.5l3.4 2M12 13.5l-3.4 2M12 7V3M7.4 8.9 4 5.5"/>'),
+    shield: svg('<path d="M12 3l7 2.6v5.6c0 4.5-2.9 7.9-7 9.8-4.1-1.9-7-5.3-7-9.8V5.6z"/><path d="M12 8.5v6M9 11.5h6"/>'),
+    phone: svg('<path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', 2),
+    clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 2.1),
+    minus: svg('<path d="M5 12h14"/>', 2.3),
+    chevD: svg('<path d="M5 9l7 7 7-7"/>', 2.2),
     flask: svg('<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9.5V3"/><path d="M7.2 15h9.6"/>', 2),
   };
 
@@ -73,12 +81,12 @@
 
   // ---------- catalog: folders and tools ----------
   const FOLDERS = [
-    { id: 'emergency', title: 'Emergency', icon: 'bolt', tint: 'var(--accent)', items: ['tool-acls', 'tool-ob', 'card-asra-last', 'card-mhaus-mh', 'tool-airway'],
+    { id: 'emergency', title: 'Emergency', icon: 'bolt', tint: 'var(--accent)', items: ['tool-acls', 'tool-ob', 'card-asra-last', 'card-mhaus-mh', 'tool-airway', 'tool-mtp'],
       note: 'ACLS starts its code clock when it opens. The checklists take the patient’s weight at the top and work out the doses; the weight clears when you leave.' },
     // Preoperative and general anesthesia calculators in one list, from the preoperative visit to recovery.
-    { id: 'preoperative', title: 'Preoperative & General', icon: 'clipboard', tint: 'var(--accent-2)', items: ['tool-rcri', 'tool-ariscat', 'tool-stopbang', 'tool-apfel', 'tool-fasting', 'tool-ponv', 'tool-abg', 'tool-aldrete'] },
+    { id: 'preoperative', title: 'Preoperative & General', icon: 'clipboard', tint: 'var(--accent-2)', items: ['tool-rcri', 'tool-ariscat', 'tool-stopbang', 'tool-apfel', 'tool-fasting', 'tool-prophylaxis', 'tool-ponv', 'tool-abg', 'tool-aldrete'] },
     { id: 'regional', title: 'Regional', icon: 'syringe', tint: 'var(--t-regional-fg)', items: ['tool-regional-finder', 'tool-blocks', 'tool-neuraxial-guide', 'tool-neuraxial', 'tool-local'] },
-    { id: 'cardiothoracic', title: 'Cardiothoracic', icon: 'heart', tint: 'var(--t-cardiacSurgery-fg)', items: ['tool-valves', 'tool-intervention', 'tool-chamber', 'tool-diastolic'] },
+    { id: 'cardiothoracic', title: 'Cardiothoracic', icon: 'heart', tint: 'var(--t-cardiacSurgery-fg)', items: ['tool-valves', 'tool-intervention', 'tool-chamber', 'tool-diastolic', 'tool-tee', 'tool-mcs'] },
     { id: 'medications', title: 'Medications & Hematology', icon: 'ivbag', tint: 'var(--new)', items: ['tool-infusions'] },
     { id: 'pediatrics', title: 'Pediatrics', icon: 'child', tint: 'var(--t-pediatric-fg)', items: ['tool-peds'] },
   ];
@@ -89,16 +97,18 @@
     'card-asra-last': T('Local Anesthetic Toxicity', 'Checklist with lipid doses for the weight', 'vial', ['last', 'lipid', 'toxicity', 'local anesthetic'], (h) => mountQuickref(h, 'asra-last'), { quickref: 'asra-last' }),
     'card-mhaus-mh': T('Malignant Hyperthermia', 'Checklist with dantrolene for the weight', 'thermo', ['mh', 'dantrolene', 'hyperthermia', 'ryanodex'], (h) => mountQuickref(h, 'mhaus-mh'), { quickref: 'mhaus-mh' }),
     'tool-airway': T('Difficult Airway', 'Assessment in, plan and checklists out', 'wind', ['airway', 'intubat', 'laryngoscop', 'cricothyr', 'cannot ventilate', 'cicv', 'awake', 'videolaryngoscope', 'supraglottic', 'lma'], mountAirway),
+    'tool-mtp': T('Massive Transfusion', 'Tally, ratio, calcium and lab prompts', 'tally', ['mtp', 'massive transfusion', 'transfusion', 'hemorrhage', 'haemorrhage', 'bleeding', 'trauma', 'blood product', 'ratio', '1:1:1', 'calcium', 'ionized calcium', 'cryo', 'fibrinogen', 'txa', 'tranexamic', 'pcc', 'kcentra', 'whole blood', 'damage control'], (h) => window.PSMtp ? window.PSMtp.mount(h, ctxFor('tool-mtp')) : notReady(h), { section: 'mtp' }),
     'tool-rcri': T('RCRI', 'Cardiac risk for non-cardiac surgery', 'heartPulse', [], (h) => mountScore(h, 'rcri'), { score: 'rcri' }),
     'tool-ariscat': T('ARISCAT', 'Postoperative pulmonary complications', 'lungs', [], (h) => mountScore(h, 'ariscat'), { score: 'ariscat' }),
     'tool-stopbang': T('STOP-BANG', 'Sleep apnea screening', 'zzz', [], (h) => mountScore(h, 'stopbang'), { score: 'stopbang' }),
     'tool-apfel': T('APFEL PONV Score', 'Adult risk of nausea and vomiting after surgery', 'pills', ['apfel', 'ponv risk', 'ponv score', 'nausea risk'], (h) => mountScore(h, 'apfel'), { score: 'apfel' }),
     'tool-fasting': T('Fasting', 'Last intake in, earliest start out', 'cup', ['npo', 'fasting', 'fast', 'clear liquid', 'breast milk', 'formula', 'meal', 'gum', 'aspiration'], mountFasting),
+    'tool-prophylaxis': T('Surgical Antibiotic Prophylaxis', 'Surgery and allergy in, agent, dose and redose out', 'shield', ['antibiotic', 'antibiotics', 'prophylaxis', 'surgical prophylaxis', 'ssi', 'surgical site infection', 'cefazolin', 'redose', 'allergy', 'beta-lactam', 'mrsa', 'vancomycin', 'ashp'], (h) => window.PSProphylaxis ? window.PSProphylaxis.mount(h, ctxFor('tool-prophylaxis')) : notReady(h), { section: 'prophylaxis' }),
     'tool-abg': T('ABG Interpretation', 'Primary disorder, compensation, mixed disorders', 'flask', ['abg', 'blood gas', 'arterial blood gas', 'acid', 'base', 'acid-base', 'acidosis', 'alkalosis', 'acidemia', 'alkalemia', 'ph', 'paco2', 'pco2', 'hco3', 'bicarbonate', 'compensation', 'winter', 'respiratory acidosis', 'metabolic acidosis', 'respiratory alkalosis', 'metabolic alkalosis', 'mixed disorder', 'henderson'], (h) => window.PSAbg ? window.PSAbg.mount(h, ctxFor('tool-abg')) : notReady(h)),
     'tool-ponv': T('PONV', 'APFEL score, how many agents, rescue', 'pills', ['ponv', 'nausea', 'vomiting', 'antiemetic', 'apfel', 'ondansetron', 'dexamethasone', 'droperidol', 'amisulpride', 'aprepitant', 'scopolamine', 'palonosetron', 'granisetron', 'promethazine', 'rescue', 'prophylaxis'], mountPONV),
     'tool-aldrete': T('Modified Aldrete', 'Ready to leave recovery?', 'bed', [], (h) => mountScore(h, 'aldrete'), { score: 'aldrete' }),
-    'tool-regional-finder': T('Regional Technique Finder', 'Mark the incision, get neuraxial and block options', 'person', ['regional', 'block', 'nerve block', 'incision', 'which block', 'technique', 'dermatome', 'surgery', 'analgesia', 'neuraxial', 'spinal', 'epidural', 'peripheral'], (h) => window.PSRegional ? window.PSRegional.mountFinder(h, ctxFor('tool-regional-finder')) : notReady(h)),
-    'tool-blocks': T('Peripheral Nerve Blocks', 'Technique, volume and schematic for each block', 'probe', ['nysora', 'block', 'nerve block', 'peripheral', 'ultrasound', 'interscalene', 'supraclavicular', 'infraclavicular', 'axillary', 'femoral', 'fascia iliaca', 'adductor canal', 'saphenous', 'popliteal', 'sciatic', 'peng', 'ipack', 'ankle', 'tap', 'transversus abdominis', 'rectus sheath', 'quadratus lumborum', 'erector spinae', 'esp', 'ilioinguinal', 'pecs', 'serratus', 'pifb', 'pecto-intercostal', 'parasternal', 'sternotomy', 'paravertebral', 'intercostal', 'cervical plexus', 'suprascapular', 'wrist'], (h) => window.PSRegional ? window.PSRegional.mountBlocks(h, ctxFor('tool-blocks')) : notReady(h)),
+    'tool-regional-finder': T('Regional Technique Finder', 'Mark the operative area, get neuraxial and block options', 'person', ['regional', 'block', 'nerve block', 'incision', 'which block', 'technique', 'dermatome', 'surgery', 'analgesia', 'neuraxial', 'spinal', 'epidural', 'peripheral'], (h) => window.PSRegional ? window.PSRegional.mountFinder(h, ctxFor('tool-regional-finder')) : notReady(h)),
+    'tool-blocks': T('Peripheral Nerve Blocks', 'Placement, ultrasound view and volumes by block', 'probe', ['nysora', 'block', 'nerve block', 'peripheral', 'ultrasound', 'interscalene', 'supraclavicular', 'infraclavicular', 'axillary', 'femoral', 'fascia iliaca', 'adductor canal', 'saphenous', 'popliteal', 'sciatic', 'peng', 'ipack', 'ankle', 'tap', 'transversus abdominis', 'rectus sheath', 'quadratus lumborum', 'erector spinae', 'esp', 'ilioinguinal', 'pecs', 'serratus', 'pifb', 'pecto-intercostal', 'parasternal', 'sternotomy', 'paravertebral', 'intercostal', 'cervical plexus', 'suprascapular', 'wrist'], (h) => window.PSRegional ? window.PSRegional.mountBlocks(h, ctxFor('tool-blocks')) : notReady(h)),
     'tool-neuraxial-guide': T('Neuraxial Guide', 'Level, technique and dose by procedure', 'spine', ['nysora', 'neuraxial', 'spinal', 'epidural', 'cse', 'combined spinal', 'intrathecal', 'bupivacaine', 'hyperbaric', 'chloroprocaine', 'dermatome', 'level', 't4', 't10', 'saddle', 'cesarean', 'c-section', 'hip', 'knee', 'tuffier', 'test dose', 'loss of resistance'], (h) => window.PSRegional ? window.PSRegional.mountNeuraxial(h, ctxFor('tool-neuraxial-guide')) : notReady(h)),
     'tool-neuraxial': T('Blocks on Anticoagulants', 'Drug and last dose in, earliest block out', 'drop', ['anticoag', 'neuraxial', 'epidural', 'spinal', 'block', 'heparin', 'enoxaparin', 'lmwh', 'warfarin', 'apixaban', 'rivaroxaban', 'edoxaban', 'dabigatran', 'doac', 'fondaparinux', 'clopidogrel', 'prasugrel', 'ticagrelor', 'aspirin', 'thrombolytic', 'asra'], mountNeuraxial),
     'tool-local': T('Local Anesthetic Doses', 'One agent or a mixture, with Exparel', 'syringe', ['local anesthetic', 'local anaesthetic', 'max dose', 'maximum dose', 'exparel', 'liposomal', 'mixture', 'toxicity', 'mg/kg'], mountLocal),
@@ -106,17 +116,28 @@
     'tool-intervention': T('AHA/ACC Valve Intervention', 'Repair or replace? Prompted questions', 'heartCircle', ['cardiothoracic', 'cardiac', 'valve', 'valvular', 'stenosis', 'regurgitation', 'aortic', 'mitral', 'tricuspid', 'tavi', 'tavr', 'savr', 'avr', 'teer', 'mitraclip', 'pmbc', 'commissurotomy', 'repair', 'replacement', 'prosthesis', 'mechanical', 'bioprosthe', 'acc', 'aha'], mountIntervention),
     'tool-chamber': T('ASE Chamber Quantification', 'Sizes and function against the ASE cutoffs', 'ruler', ['cardiothoracic', 'cardiac', 'echo', 'tee', 'ase', 'chamber', 'quantification', 'dilated', 'dilation', 'lvidd', 'lvedd', 'lvesd', 'lv size', 'lv mass', 'hypertrophy', 'wall thickness', 'rwt', 'ejection fraction', 'lvef', 'la volume', 'lavi', 'atrial', 'rv', 'right ventricle', 'tapse', 'fac', 'basal', 'tricuspid annulus', 'mitral annulus', 'annulus', 'annuli', 'annular dilatation', 'aorta', 'aortic root', 'sinus', 'sinuses of valsalva', 'ivc', 'ra pressure', 'right atrium', 'rvot', 'strain', 'rimp', 'tei', 's prime'], (h) => window.PSEcho ? window.PSEcho.mountChamber(h, ctxFor('tool-chamber')) : notReady(h)),
     'tool-diastolic': T('ASE Diastolic Function', 'Grade and filling pressure, step by step', 'inflow', ['cardiothoracic', 'cardiac', 'echo', 'tee', 'ase', 'diastolic', 'diastology', 'dysfunction', 'filling pressure', 'lap', 'e/e', 'e/a', 'tr velocity', 'la strain', 'lars', 'pulmonary vein', 'hfpef', 'relaxation', 'restrictive'], (h) => window.PSEcho ? window.PSEcho.mountDiastolic(h, ctxFor('tool-diastolic')) : notReady(h)),
+    'tool-tee': T('TEE Companion', 'Views, what to check pre and post bypass, what changed', 'probeEcho', ['cardiothoracic', 'cardiac', 'tee', 'transesophageal', 'echo', 'views', 'probe', 'midesophageal', 'transgastric', 'pre-bypass', 'post-bypass', 'cpb', 'rwma', 'sam', 'paravalvular', 'dvi', 'cabg', 'mitral repair', 'avr'], (h) => window.PSCardiac ? window.PSCardiac.mountTee(h, ctxFor('tool-tee')) : notReady(h), { section: 'tee' }),
+    'tool-mcs': T('Mechanical Support', 'LVAD, Impella, ECMO, IABP, ProtekDuo: questions and numbers', 'pump', ['cardiothoracic', 'cardiac', 'mcs', 'mechanical support', 'lvad', 'heartmate', 'vad', 'impella', 'ecmo', 'ecls', 'va ecmo', 'vv ecmo', 'iabp', 'balloon pump', 'protekduo', 'rvad', 'purge', 'suction event', 'pulsatility'], (h) => window.PSCardiac ? window.PSCardiac.mountMcs(h, ctxFor('tool-mcs')) : notReady(h), { section: 'mcs' }),
     'tool-infusions': T('Medications & Hematology', 'Drips, single doses, blood products and factors', 'ivbag', ['infusion', 'drip', 'pressor', 'vasopressor', 'inotrope', 'vasodilator', 'hemodynamic', 'bolus', 'mcg/kg/min', 'hematolog', 'coagulation', 'factor', 'pcc', 'antifibrinolytic', 'transfus', 'blood product', 'red cell', 'rbc', 'prbc', 'ffp', 'plasma', 'platelet', 'cryo', 'sedation', 'antiarrhythmic'], mountInfusions),
     'tool-peds': T('Pediatric Doses', 'Doses, tube sizes, fluids and blood volume', 'scale', ['pediatric', 'peds', 'child', 'weight', 'dose', 'dosing', 'ett', 'tube', 'lma', 'fluid', 'blood volume', 'mabl'], mountPeds),
   };
   // Quick references opened from a tool (not in a folder of their own).
-  const CARD_TITLES = { 'asra-anticoagulation': 'ASRA Anticoagulation Table', 'asa-fasting': 'ASA Fasting', 'asa-difficult-airway': 'ASA Difficult Airway', 'ase-valve-severity': 'ASE Grading Tables', 'acc-aha-valve-intervention': 'ACC/AHA Valve Tables', 'ponv-consensus': 'PONV Consensus' };
+  const CARD_TITLES = { 'asra-anticoagulation': 'ASRA Anticoagulation Table', 'asa-fasting': 'ASA Fasting', 'asa-difficult-airway': 'ASA Difficult Airway', 'ase-valve-severity': 'ASE Grading Tables', 'acc-aha-valve-intervention': 'ACC/AHA Valve Tables', 'ponv-consensus': 'PONV Consensus', 'ashp-surgical-prophylaxis': 'Surgical Antibiotic Prophylaxis' };
+  // A tool whose content is a reference.json section with a "reviewed" date shows only once the loaded file carries that date.
+  const PROPH_CARD = 'card-ashp-surgical-prophylaxis';
+  const available = (id) => {
+    const t = TOOLS[id];
+    if (!t || !t.section) return true;
+    return R.sectionReady(bundle, t.section) && (t.section !== 'prophylaxis' || R.proph.usable(bundle.prophylaxis));
+  };
+  /** A folder's tools as shown now. Without the prophylaxis calculator its quick reference stands in its place. */
+  const itemsOf = (f) => f.items.map((id) => available(id) ? id : id === 'tool-prophylaxis' && quickref('ashp-surgical-prophylaxis') ? PROPH_CARD : null).filter(Boolean);
   const folderOf = (id) => FOLDERS.find((f) => f.items.includes(id)) || null;
   const toolMeta = (id) => {
     if (TOOLS[id]) return TOOLS[id];
     if (id.startsWith('card-')) {
       const q = id.slice(5), ref = quickref(q);
-      return T(ref ? R.titleCase(ref.title) : (CARD_TITLES[q] || 'Quick reference'), ref ? (ref.short || ref.society) : '', 'table', [], (h) => mountQuickref(h, q), { quickref: q });
+      return T(ref ? R.titleCase(ref.title) : (CARD_TITLES[q] || 'Quick reference'), id === PROPH_CARD ? 'Recommended and β-lactam allergy agents by surgery' : ref ? (ref.short || ref.society) : '', 'table', [], (h) => mountQuickref(h, q), { quickref: q });
     }
     return null;
   };
@@ -129,7 +150,7 @@
     has(id) { return this.list.includes(id); },
     toggle(id) {
       if (this.has(id)) this.list = this.list.filter((x) => x !== id); else this.list.push(id);
-      LS.set('ps.ref.favorites', this.list);
+      LS.set('ps.ref.favorites', this.list); F.changed();
       F.toast(this.has(id) ? 'Added to favorites' : 'Removed from favorites');
     },
   };
@@ -222,9 +243,9 @@
       ${empty ? `<p class="wp">${esc(prompt || 'Enter the weight to calculate the doses.')}</p>` : ''}
     </div>`;
   }
-  function compactWeight(id, text) {
+  function compactWeight(id, text, badge) {
     const empty = R.num(text) === null;
-    return `<label class="r-cweight${empty ? '' : ' ok'}" for="${id}">${I.scale}<span class="cwl">Weight</span><input id="${id}" data-a="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(text)}" aria-label="Patient weight in kilograms"><span class="unit">kg</span>${empty ? '<span class="r-badge">For totals</span>' : '<span class="r-cleared">Clears when you leave</span>'}</label>`;
+    return `<label class="r-cweight${empty ? '' : ' ok'}" for="${id}">${I.scale}<span class="cwl">Weight</span><input id="${id}" data-a="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(text)}" aria-label="Patient weight in kilograms"><span class="unit">kg</span>${empty ? `<span class="r-badge">${esc(badge || 'For totals')}</span>` : '<span class="r-cleared">Clears when you leave</span>'}</label>`;
   }
   const seg = (a, options, value, label) => `<div class="r-seg" role="group" aria-label="${esc(label || '')}">${options.map(([v, l]) => `<button type="button" data-a="${a}" data-v="${esc(v)}" aria-pressed="${String(v) === String(value)}">${esc(l)}</button>`).join('')}</div>`;
   const switchRow = (a, on, title, detail, opts) => `<button type="button" class="r-switchrow" role="switch" aria-checked="${!!on}" data-a="${a}"${opts && opts.k ? ` data-k="${esc(opts.k)}"` : ''}${opts && opts.tint ? ` style="--tint:${opts.tint}"` : ''}><span class="st"><span class="sl">${esc(title)}${opts && opts.points ? ` <span class="pts">+${opts.points}</span>` : ''}</span>${detail ? `<span class="sd">${esc(detail)}</span>` : ''}</span><span class="r-switch" aria-hidden="true"></span></button>`;
@@ -259,10 +280,25 @@
   const lowerFirst = (s) => (!s ? s : (s.length > 1 && /\p{Lu}/u.test(s[1]) ? s : s[0].toLowerCase() + s.slice(1)));
   const loading = (what) => `<p class="r-muted">${bundleFailed ? 'The reference file did not load. Check the connection and reload.' : 'Loading ' + esc(what) + '…'}</p>`;
   function notReady(host) { host.innerHTML = `<p class="r-muted">This tool is still loading. Reload the page if it does not appear.</p>`; }
+  /** Chips for one choice; options are [id, label]. */
+  const chips = (a, options, selected, label) => `<div class="r-pills r-choices" role="group" aria-label="${esc(label || '')}">${options.map(([v, l]) => `<button type="button" class="r-pill" data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === selected}">${esc(l)}</button>`).join('')}</div>`;
+  /** An ⓘ that opens the text under it (action "info"); the tool keeps which are open in a Set. */
+  const infoBtn = (open, k, label) => `<button type="button" class="r-info" data-a="info" data-k="${esc(k)}" aria-expanded="${open.has(k)}" aria-label="${esc(label)}">${I.info}</button>`;
+  const infoBox = (open, k, paragraphs, title) => open.has(k) ? `<div class="r-infobox" data-key="info-${esc(k)}">${title ? `<strong>${esc(title)}</strong>` : ''}${paragraphs.filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : '';
+  const toggleIn = (set, k) => { if (set.has(k)) set.delete(k); else set.add(k); };
+  const TAG = { verify: 'var(--accent)', cited: 'var(--accent-2)', checked: 'var(--new)', plain: 'var(--fg-3)' };
+  /** A small tag that says how firm a number is, linked to its source where it has one. */
+  const evTag = (text, url) => { const c = `class="r-evtag" style="--c:${TAG[R.tagTone(text)]}"`; return url ? `<a ${c} href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(text)}: opens the source">${esc(text)} ↗</a>` : `<span ${c}>${esc(text)}</span>`; };
+  /** Rows of [item, value, flag]. */
+  const flagTable = (rows) => `<div class="r-card flush r-flagrows">${rows.map((r) => `<div class="fr"><p><strong>${esc(r[0] || '')}</strong>${r[2] ? evTag(r[2]) : ''}</p>${r[1] ? `<span>${esc(r[1])}</span>` : ''}</div>`).join('')}</div>`;
+  /** Short source links ("Hahn 2013 ↗"); the full label is the link's title. */
+  const sourceChips = (list) => list.length ? `<div class="r-srcs">${eyebrow('Sources')}<div class="r-pills">${list.map((s) => `<a class="r-srcchip" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.label)}" aria-label="${esc(s.label)}">${esc(R.shortLabel(s.label))} ↗</a>`).join('')}</div></div>` : '';
+  /** What a tool of a reviewed section shows before its content is there: null when it may show. */
+  const sectionGate = (id) => available(id) ? null : bundle ? '<p class="r-muted">This tool is not in this copy of the reference file yet.</p>' : loading('the reference');
   /** Re-render once the bundle arrives (tools that need reference.json). */
   function whenBundle(update) { if (!bundle) loadBundle().then(() => update()); }
   // Context handed to tools that live in other files (the echo tools).
-  function ctxFor(id) { return { R, F, I, esc, view, eyebrow, numIn, seg, switchRow, radioRow, pills, resultCard, caution, footnote, ghostLink, takeList, factTable, refTable, sourceLine, weightField, checkRow, progress, bundle: () => bundle, loadBundle, toolId: id }; }
+  function ctxFor(id) { return { R, F, I, esc, view, eyebrow, numIn, seg, switchRow, radioRow, pills, resultCard, caution, footnote, ghostLink, takeList, factTable, refTable, sourceLine, weightField, checkRow, progress, compactWeight, whenBundle, monthYear, fmtClock, toLocalInput, fromLocalInput, chips, infoBtn, infoBox, toggleIn, evTag, flagTable, sourceChips, sectionGate: () => sectionGate(id), hasTool: available, bundle: () => bundle, loadBundle, toolId: id }; }
 
   // ---------- quick reference card ----------
   function mountQuickref(host, id) {
@@ -284,8 +320,7 @@
           if (w === null) text = R.fmt(d.perKg) + (d.perKgHigh ? '–' + R.fmt(d.perKgHigh) : '') + ' ' + d.unit + '/kg';
           else if (d.aboveKg && w > d.aboveKg && d.aboveText) text = d.aboveText;
           else text = R.peds.doseText(d.perKg, d.perKgHigh ?? null, d.unit, w, null, d.max ?? null).text;
-          let vials = '';
-          if (w !== null && d.vialSize) { let mg = d.perKg * w; if (d.max) mg = Math.min(mg, d.max); vials = Math.ceil(mg / d.vialSize) + ' × ' + (d.vialName || 'vial'); }
+          const vials = R.vialText(d, w);
           h += `<div class="dr"><div class="dl"><span>${esc(d.label)}</span>${d.note ? `<small>${esc(d.note)}</small>` : ''}</div><div class="dv"><span class="${w === null ? 'muted' : ''}">${esc(text)}</span>${vials ? `<small style="color:${tint}">${esc(vials)}</small>` : ''}</div></div>`;
         }
         h += `</div></section>`;
@@ -327,7 +362,7 @@
       let h = `<div class="r-stack">`;
       h += resultCard(tone, `<div class="r-rowtop">${eyebrow(def.name)}${empty ? '' : `<button type="button" class="r-link" data-a="reset">${I.reset} Reset</button>`}</div>
         <div class="r-big"><span class="n">${score}</span><span class="of">of ${max}</span><button type="button" class="r-ghost sm" data-a="copy">${I.copy}Copy</button></div>
-        ${band ? `<div class="r-band"><span class="dot" style="background:${tone}"></span><strong>${esc(band.label)}</strong></div><p class="r-detail">${esc(band.detail)}</p>` : ''}`);
+        ${band ? `<div class="r-band"><span class="dot" style="background:${tone}"></span><strong>${esc(band.label)}</strong></div><p class="r-detail">${esc(band.detail)}</p>` : ''}${def.next ? `<div class="r-btns">${ghostLink('#tool-' + def.next.tool, I.chevR, def.next.label)}</div>` : ''}`);
       h += `<section class="r-card flush">${def.items.map((it) => scoreItem(it, sel)).join('')}</section>`;
       h += `<section class="r-sec">${eyebrow('Interpretation')}<div class="r-card flush">${def.bands.map((b) => {
         const on = score >= b.lo && score <= b.hi;
@@ -775,21 +810,28 @@
 
   // ---------- ASE valve severity ----------
   function mountValves(host) {
-    const st = { lesion: 'as', texts: {}, signs: new Set() };
+    const st = { lesion: 'as', texts: {}, signs: new Set(), height: '', weight: '' };
     view(host, () => {
       const lesion = R.valveLesions.find((l) => l.id === st.lesion), params = R.valveParams(st.lesion);
       const numbers = {}; for (const [k, v] of Object.entries(st.texts)) { const n = R.num(v); if (n !== null) numbers[k] = n; }
       const input = { numbers, signs: st.signs }, empty = !Object.keys(numbers).length && !st.signs.size;
-      const r = R.valveRead(st.lesion, input);
+      // An empty field of aortic stenosis is filled from the LVOT and VTI values (never a typed one); the reading grades the value shown.
+      const occupied = Object.keys(st.texts).filter((k) => (st.texts[k] || '').trim());
+      const bsa = R.bsa(R.num(st.height), R.num(st.weight)), calc = R.valveCalculate(st.lesion, numbers, occupied, { bsa });
+      const r = R.valveRead(st.lesion, R.valveGraded(input, calc));
       const tone = r.overall ? GRADE_COLOR[r.overall] : (empty ? 'var(--fg-3)' : 'var(--accent-2)');
-      let h = `<div class="r-stack"><div class="r-pickrow">${seg('lesion', R.valveLesions.map((l) => [l.id, l.short]), st.lesion, 'Lesion')}${empty ? '' : `<button type="button" class="r-iconbtn" data-a="clear" aria-label="Clear the measurements">${I.reset}</button>`}</div>`;
+      let h = `<div class="r-stack"><div class="r-pickrow">${seg('lesion', R.valveLesions.map((l) => [l.id, l.short]), st.lesion, 'Lesion')}${empty && !st.height && !st.weight ? '' : `<button type="button" class="r-iconbtn" data-a="clear" aria-label="Clear the measurements">${I.reset}</button>`}</div>`;
       h += resultCard(tone, `${eyebrow(lesion.name, tone)}<p class="r-headline big${empty ? ' muted' : ''}">${esc(R.titleCase(r.headline))}</p><p class="r-detail">${esc(r.explanation)}</p>
         ${r.lines.length ? `<div class="r-chips">${r.lines.map((l) => `<span>${l.grade ? `<i style="background:${GRADE_COLOR[l.grade]}"></i>` : ''}${esc(l.label)}: ${esc(l.text)}</span>`).join('')}</div>` : ''}
         ${r.cautions.map(caution).join('')}`);
       h += `<section class="r-sec">${eyebrow('Measurements')}<div class="r-card flush">${params.filter((p) => p.kind !== 'sign').map((p) => {
-        const v = R.num(st.texts[p.id]), g = v === null ? null : R.valveGrade(p, v);
-        return `<div class="r-meas"><label class="mt" for="v-${st.lesion}-${p.id}"><span>${esc(p.label)}</span>${p.hint ? `<small>${esc(p.hint)}</small>` : ''}</label>${g ? `<i class="gd" style="background:${GRADE_COLOR[g]}" title="${R.gradeLabel(g)}"></i>` : '<i class="gd"></i>'}${numIn('v-' + st.lesion + '-' + p.id, st.texts[p.id], 'num', { k: p.id, label: p.label })}<span class="mu">${esc(p.unit)}</span></div>`;
-      }).join('')}</div></section>`;
+        const c = occupied.includes(p.id) ? null : calc.values[p.id] || null;
+        const v = c ? c.value : R.num(st.texts[p.id]), g = v === null ? null : R.valveGrade(p, v);
+        return `<div class="r-meas${c ? ' calc' : ''}">${p.id === 'lvotd' ? '<p class="ml">Optional: the empty fields above are calculated from these.</p>' : ''}<label class="mt" for="v-${st.lesion}-${p.id}"><span>${esc(p.label)}</span>${p.hint ? `<small>${esc(p.hint)}</small>` : ''}${c ? `<small class="mc">${esc(c.caption)}</small>` : ''}</label>${g ? `<i class="gd" style="background:${GRADE_COLOR[g]}" title="${R.gradeLabel(g)}"></i>` : '<i class="gd"></i>'}${numIn('v-' + st.lesion + '-' + p.id, st.texts[p.id], 'num', { k: p.id, label: c ? `${p.label}: ${c.text}, ${c.caption}` : p.label, ph: c ? c.text : undefined })}<span class="mu">${esc(p.unit)}</span></div>`;
+      }).join('')}</div>${calc.notes.map((n) => `<p class="r-small">${esc(n)}</p>`).join('')}`;
+      if (st.lesion === 'as') h += `<div class="r-pair"><label class="r-field" for="v-height"><span>Height (cm)</span>${numIn('v-height', st.height, 'height', { label: 'Height in centimetres', wide: true })}</label><label class="r-field" for="v-weight"><span>Weight (kg)</span>${numIn('v-weight', st.weight, 'weight', { label: 'Weight in kilograms', wide: true })}</label></div>
+        <p class="r-small">${bsa ? (calc.values.avai || calc.values.svi ? `Indexed values use BSA <strong>${R.fixed(bsa, 2)} m²</strong> from this height and weight.` : `BSA <strong>${R.fixed(bsa, 2)} m²</strong> from this height and weight.`) : 'Optional: height and weight give the body surface area for the indexed values.'}</p>`;
+      h += `</section>`;
       const signs = params.filter((p) => p.kind === 'sign');
       if (signs.length) h += `<section class="r-sec">${eyebrow('Signs')}<div class="r-card flush">${signs.map((p) => {
         const on = st.signs.has(p.id);
@@ -799,7 +841,9 @@
       return h + `</div>`;
     }, {
       lesion(el) { st.lesion = el.dataset.v; st.texts = {}; st.signs = new Set(); },
-      clear() { st.texts = {}; st.signs = new Set(); },
+      clear() { st.texts = {}; st.signs = new Set(); st.height = ''; st.weight = ''; },
+      height(el) { st.height = el.value; },
+      weight(el) { st.weight = el.value; },
       num(el) { st.texts[el.dataset.k] = el.value; },
       sign(el) { const k = el.dataset.k; if (st.signs.has(k)) st.signs.delete(k); else st.signs.add(k); },
     });
@@ -847,7 +891,7 @@
   function searchHTML(q) {
     const s = q.toLowerCase();
     const tools = [];
-    for (const f of FOLDERS) for (const id of f.items) {
+    for (const f of FOLDERS) for (const id of itemsOf(f)) {
       const t = toolMeta(id);
       if (!t) continue;
       let hit = (t.title + ' ' + t.blurb).toLowerCase().includes(s) || t.keywords.some((k) => k.includes(s) || s.includes(k));
@@ -859,7 +903,7 @@
       }
       if (hit) tools.push(id);
     }
-    const refs = (bundle ? bundle.quickrefs : []).filter((r) => refSearchText(r).includes(s));
+    const refs = (bundle ? bundle.quickrefs : []).filter((r) => !(r.id === 'ashp-surgical-prophylaxis' && available('tool-prophylaxis')) && refSearchText(r).includes(s));
     const posts = F.posts().filter((p) => (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ')).toLowerCase().includes(s));
     if (!tools.length && !refs.length && !posts.length) return `<div class="r-empty"><strong>Nothing matches “${esc(q)}”</strong><span>Try a drug, a score, a society or a procedure.</span></div>`;
     let h = '';
@@ -880,6 +924,11 @@
     const on = favs.has(id);
     return `<div class="r-tile"><a class="r-tilelink" href="#${id}"><span class="ti">${I[t.icon] || I.table}</span><span class="tt">${esc(t.title)}</span><span class="tb">${esc(t.blurb)}</span></a><button type="button" class="r-star" data-fav="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}">${on ? I.starFill : I.star}</button></div>`;
   }
+  // The tools opened last, newest first, in this browser only (RecentTools in the app). Emergency tools have the first row already.
+  const recents = {
+    list: () => { const v = LS.get('ps.ref.recents', []); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; },
+    opened(id) { const f = folderOf(id); if (f && f.id === 'emergency') return; LS.set('ps.ref.recents', [id, ...this.list().filter((x) => x !== id)].slice(0, 8)); },
+  };
   let homeQuery = '';
   function homeHTML() {
     let h = `<div class="r-stack"><label class="r-searchbox" for="ref-q">${I.search}<input id="ref-q" type="search" autocomplete="off" placeholder="Drug, score, society, procedure" value="${esc(homeQuery)}" aria-label="Search the reference"></label><div id="ref-home-body">${homeBody()}</div></div>`;
@@ -888,19 +937,21 @@
   function homeBody() {
     if (homeQuery.trim()) return searchHTML(homeQuery.trim());
     let h = '';
-    const favList = favs.list.filter((id) => toolMeta(id));
+    const favList = favs.list.filter((id) => toolMeta(id) && available(id));
+    const recentList = recents.list().filter((id) => toolMeta(id) && available(id) && !favList.includes(id)).slice(0, 4);
     if (favList.length) h += `<section class="r-sec">${eyebrow('Favorites')}<div class="r-tiles">${favList.map(tile).join('')}</div></section>`;
+    if (recentList.length) h += `<section class="r-sec">${eyebrow('Recent')}<div class="r-chiprow">${recentList.map((id) => { const t = toolMeta(id); return `<a class="r-recent" href="#${id}">${I[t.icon] || I.table}<span>${esc(t.title)}</span></a>`; }).join('')}</div></section>`;
     h += `<section class="r-sec"><nav class="r-card flush r-folders" aria-label="Reference folders">${FOLDERS.map((f) => {
-      const one = f.items.length === 1, t1 = one ? toolMeta(f.items[0]) : null;
-      const summary = one ? t1.blurb : f.items.map((id) => (toolMeta(id) || {}).title).join(' · ');
-      return `<a class="r-folder" href="#${one ? f.items[0] : 'folder-' + f.id}" style="--tint:${f.tint}"><span class="fi">${I[f.icon]}</span><span class="ft"><span class="fn">${esc(f.title)}</span><span class="fs">${esc(summary)}</span></span>${one ? '' : `<span class="fc">${f.items.length}</span>`}${I.chevR}</a>`;
+      const items = itemsOf(f), one = f.items.length === 1, t1 = one ? toolMeta(f.items[0]) : null;
+      const summary = one ? t1.blurb : items.map((id) => (toolMeta(id) || {}).title).join(' · ');
+      return `<a class="r-folder" href="#${one ? f.items[0] : 'folder-' + f.id}" style="--tint:${f.tint}"><span class="fi">${I[f.icon]}</span><span class="ft"><span class="fn">${esc(f.title)}</span><span class="fs">${esc(summary)}</span></span>${one ? '' : `<span class="fc">${items.length}</span>`}${I.chevR}</a>`;
     }).join('')}</nav>`;
-    h += footnote('Calculators ask for what they need and give the answer; the condensed references cite their society document and link to it. A reference aid for licensed clinicians: it does not replace clinical judgment or your institution\'s protocols, and it has not been reviewed or cleared by the FDA. Confirm against the source before acting. Favorites are kept on this device.');
+    h += footnote('Calculators ask for what they need and give the answer; the condensed references cite their society document and link to it. A reference aid for licensed clinicians: it does not replace clinical judgment or your institution\'s protocols, and it has not been reviewed or cleared by the FDA. Confirm against the source before acting. Favorites are kept in this browser' + ((window.PSConfig || {}).account ? ', and in your account when you sign in' : '') + '.');
     if (bundle && bundle.updated) h += `<p class="r-eyebrow small">Content reviewed ${esc(monthYear(bundle.updated))}</p>`;
     return h + `</section>`;
   }
   function folderHTML(f) {
-    return `<div class="r-stack"><div class="r-tiles">${f.items.map(tile).join('')}</div>${footnote('Tap the star on a tool to keep it in your favorites at the top of Reference.')}${f.note ? footnote(f.note) : ''}</div>`;
+    return `<div class="r-stack"><div class="r-tiles">${itemsOf(f).map(tile).join('')}</div>${footnote('Tap the star on a tool to keep it in your favorites at the top of Reference.')}${f.note ? footnote(f.note) : ''}</div>`;
   }
 
   // ---------- router and page chrome ----------
@@ -997,6 +1048,7 @@
       return;
     }
     refEl.innerHTML = `<div class="r-page">${headHTML(h, t.title, { fav: true })}<div class="r-tool" id="ref-tool"></div></div>`;
+    recents.opened(h);
     try { cleanup = t.mount($('#ref-tool')) || null; }
     catch (e) { $('#ref-tool').innerHTML = `<p class="r-muted">This tool hit an error: ${esc(e && e.message)}. Reload the page to try again.</p>`; }
     // A quick reference's title arrives with the bundle.
@@ -1038,6 +1090,16 @@
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
   F.onPosts(() => { if (current === 'reference' && homeQuery.trim()) { const b = $('#ref-home-body'); if (b) b.innerHTML = homeBody(); } });
+  // Favorites that came with a sync (account.js); one this site has no tool for is kept and not shown.
+  F.onFavorites((ids) => {
+    favs.list = ids.slice();
+    if (current === 'reference' && !homeQuery.trim()) $('#ref-home-body').innerHTML = homeBody();
+    else if (current) refEl.querySelectorAll('[data-fav]').forEach((b) => {
+      const on = favs.has(b.dataset.fav), s = b.querySelector('svg');
+      if ((b.getAttribute('aria-pressed') === 'true') === on) return;
+      b.setAttribute('aria-pressed', String(on)); if (s) s.outerHTML = on ? I.starFill : I.star;
+    });
+  });
   window.PSRefUI = { go, toolMeta, ctxFor };
   route();
   // Warm the cache once the feed has painted, so the tab opens instantly.
