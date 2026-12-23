@@ -135,6 +135,13 @@ struct PatientCaseBook: Codable, Equatable {
         }
     }
 
+    /// Changes the record of a case that is not on screen (a button on its timer's notification).
+    mutating func setRecord(_ r: PatientRecord, for id: UUID, now: Date) {
+        guard let i = cases.firstIndex(where: { $0.id == id }) else { return }
+        cases[i].record = r
+        cases[i].updated = now
+    }
+
     /// One case with nothing in it: there is nothing to keep, so the file is removed.
     var isEmpty: Bool { cases.count == 1 && cases[0].isBlank }
     /// My Patient's row of case chips earns its place with two cases or more, or a room or phone on the current one;

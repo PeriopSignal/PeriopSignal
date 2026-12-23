@@ -124,11 +124,7 @@ final class PatientStore {
         } else {
             r.updated = now
             history.willChange(old, case: q.caseID, discrete: true, now: now)
-            updateBook { b in
-                guard let i = b.cases.firstIndex(where: { $0.id == q.caseID }) else { return }
-                b.cases[i].record = r
-                b.cases[i].updated = now
-            }
+            updateBook { $0.setRecord(r, for: q.caseID, now: now) }
         }
         return outcome
     }
