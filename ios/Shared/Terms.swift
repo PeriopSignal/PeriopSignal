@@ -51,7 +51,7 @@ enum Terms {
 
     /// What leaves the phone, and where it goes.
     static let privacy: [(title: String, body: String)] = [
-        ("No account, ads or tracking", "There is no sign-in, no advertising and no analytics."),
+        ("No account needed, no ads or tracking", "There is no advertising and no analytics. Where a sign-in is offered it is optional: it keeps your saved posts, notes, read marks and starred tools in step with the website, on Google's Firebase service, together with the email address your sign-in shares. It is used for nothing else. My Patient, the case log and the archive are never part of it. You can delete the account in More."),
         ("Feed & audio", "Posts, the reference content and recordings are downloaded from the Periop Signal website and its GitHub repository."),
         ("Saved posts, notes & read status", "Saved posts, your notes on papers and read status sync through your own iCloud account (Apple's key-value storage); the author cannot see them."),
         ("Alerts", "If you turn alerts on, Google's Firebase Cloud Messaging holds a device token and the topics you follow, used only to send the morning alert."),

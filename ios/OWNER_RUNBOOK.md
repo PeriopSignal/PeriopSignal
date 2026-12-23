@@ -70,6 +70,20 @@ Without this, the app still alerts through background refresh (iOS decides the t
 - **More tab**: saved posts (moved here from the tab bar), your topics (the feed gets a *For you* filter and alerts only cover those topics), earliest alert time, quiet weekends, Sunday digest, theme, text size, listening speed.
 - Spotlight on the iPhone finds posts by trial name, drug or journal.
 
+### Added in 1.14
+
+| What | Where | Note |
+|---|---|---|
+| Emergency tools in one tap | Widgets, Control Center, Siri and Shortcuts | ACLS, MTP, LAST, MH |
+| *Given now* / *Remind in 10 min* | Case-timer alerts | *Given now* records what the button in the app records |
+| Case starters | Empty patient, then *Start the usual timers* | Draft: hidden in TestFlight until `caseStarters.reviewed` in `reference.json` has a date |
+| Papers for this case | Bottom of Preoperative | At most three, matched to the operation |
+| Case log | More → Case log | Off until turned on; no patient details; not backed up |
+| Notes on a paper | Any deep dive | 280 characters |
+| Report a problem | Share menu and tools' ⋯ menu | Hidden until `contact.email` in `reference.json` is set |
+| iPad | List beside the page | Once released, iPad support cannot be removed, and the App Store page needs iPad screenshots |
+| Sign-in | More → Account, and the website | Off until set up: `docs/ACCOUNTS.md` |
+
 ### Clinical sign-off for the 1.9 tools (case timers, MTP, TEE companion, mechanical support)
 
 Their numbers are in `reference.json` under `caseTimers`, `mtp`, `tee` and `mcs`, each drafted with its primary sources in the [1.9 clinical review doc](https://claude.ai/artifact/2hHaheME7LbUiVxjss9n3v). While a section's `"reviewed"` is `null` it is a draft: TestFlight and App Store builds hide that tool (debug and CI screenshot builds show it with a "Draft" banner). To release one after signing it off in the doc, set its `"reviewed"` to the sign-off date (`"2026-11-10"`), bump `updated`, and merge: phones pick it up at their next launch, with no app update. Setting it back to `null` hides the tool again.

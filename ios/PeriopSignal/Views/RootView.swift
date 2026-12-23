@@ -64,6 +64,7 @@ struct RootView: View {
             // The app-switcher cover: its own modifier, so this chain stays small enough for the compiler to type-check.
             .modifier(PrivacyCoverWatch())
             .modifier(EmergencyWatch(gated: needsTerms))
+            .modifier(AccountWatch())
             .onChange(of: router.showWelcome) { _, _ in offerTour() }
             .onChange(of: termsAccepted) { _, _ in offerTour() }
             .onChange(of: router.selectedTab) { _, _ in offerTour() }

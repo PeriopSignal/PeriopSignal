@@ -31,6 +31,7 @@ struct MoreView: View {
                         brand
                         savedRow
                         caseLogRow
+                        AccountCard()
                         topicsCard(p: $p)
                         alertsCard(p: $p)
                         readingCard
@@ -49,6 +50,8 @@ struct MoreView: View {
                             try? await Task.sleep(nanoseconds: 1_500_000_000)
                             proxy.scrollTo("mypatient", anchor: .top)
                         }
+                        // -ps.more.open caselog opens the page.
+                        if LaunchSeed.string("ps.more.open") == "caselog" { path.append(MoreRoute.caseLog) }
                         #endif
                     }
                 }
@@ -301,7 +304,7 @@ struct MoreView: View {
             HStack(spacing: 10) {
                 Button { webLink = WebLink(url: FeedLoader.siteURL) } label: { Label("Website", systemImage: "safari") }
                     .buttonStyle(GhostButtonStyle())
-                ShareLink(item: FeedLoader.siteURL, message: Text("Periop Signal: the practice-changing papers in anesthesiology and critical care, every morning.")) {
+                ShareLink(item: FeedLoader.siteURL, message: Text("Periop Signal: the practice-changing papers in anesthesiology and critical care.")) {
                     Label("Share Periop Signal", systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(GhostButtonStyle())

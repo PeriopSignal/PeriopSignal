@@ -19,6 +19,10 @@ The Xcode project is generated from `project.yml` with [XcodeGen](https://github
 
 Two layers. Background refresh posts a local notification when it finds new posts (no server), held until the reader's chosen time, skipped on quiet weekends, with a Sunday digest. When `GoogleService-Info.plist` is placed next to `Info.plist` and the Firebase package is added to `project.yml`, the app also subscribes to FCM topics: `new-posts` (readers following everything), `t-<topic>` for each chosen topic, and `weekly-digest`. The publishing workflow (`notify.yml`) sends one message per topic with a shared collapse id, so a reader gets one notification per update.
 
-## Feed fields the app uses beyond the website
+## Optional feed fields
 
-`glance` (design, population, outcome, result), `title` and `citation` (from Crossref). All optional; `tools/validate_posts.py` checks them.
+`glance` (design, population, outcome, result), `title` and `citation` (from Crossref). The app and the website both show them; `tools/validate_posts.py` checks them.
+
+## Account (1.14)
+
+`Shared/AccountSync.swift` holds the sync rules and `PeriopSignal/Store/AccountStore.swift` the sign-in and requests, without the Firebase SDK. Nothing shows until `reference.json` has an `account` section; see `docs/ACCOUNTS.md`.

@@ -44,6 +44,9 @@ final class FavoritesStore {
         return out
     }
 
+    /// The list as another of the reader's devices has it (AccountStore).
+    func replace(_ new: [String]) { if new != keys { keys = new; persist() } }
+
     /// First launch: union of what iCloud and this device know (so nothing starred is lost).
     private func load() {
         let cloud = kv.array(forKey: key) as? [String]

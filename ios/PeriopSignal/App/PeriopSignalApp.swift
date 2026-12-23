@@ -8,12 +8,13 @@ struct PeriopSignalApp: App {
     @State private var preferences: Preferences
     @State private var store: PostStore
     @State private var speech: SpeechPlayer
-    @State private var saved = SavedStore()
-    @State private var read = ReadStore()
+    @State private var saved: SavedStore
+    @State private var read: ReadStore
+    @State private var account: AccountStore
     @State private var router = Router()
     @State private var refs: ReferenceStore
-    @State private var paperNotes = PaperNotes()
-    @State private var favorites = FavoritesStore()
+    @State private var paperNotes: PaperNotes
+    @State private var favorites: FavoritesStore
     @State private var patient: PatientStore
     @State private var inbox = PatientInbox()
     @Environment(\.scenePhase) private var scenePhase
@@ -46,6 +47,9 @@ struct PeriopSignalApp: App {
         player.rate = Float(prefs.speechRate)
         player.preferences = prefs
         _speech = State(initialValue: player)
+        let s = SavedStore(), r = ReadStore(), f = FavoritesStore(), n = PaperNotes()
+        _saved = State(initialValue: s); _read = State(initialValue: r); _favorites = State(initialValue: f); _paperNotes = State(initialValue: n)
+        _account = State(initialValue: AccountStore(saved: s, read: r, favorites: f, notes: n))
         // Made here, not on first use: a button on a timer's notification can start the app with nothing on screen.
         let references = ReferenceStore(), cases = PatientStore()
         _refs = State(initialValue: references)
@@ -68,6 +72,7 @@ struct PeriopSignalApp: App {
                 .environment(patient)
                 .environment(patient.log)
                 .environment(paperNotes)
+                .environment(account)
                 .environment(inbox)
                 .preferredColorScheme(launchAppearance.colorScheme)
                 .tint(PS.accent)

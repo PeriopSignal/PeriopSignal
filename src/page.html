@@ -7,6 +7,7 @@
 <style>
 /* Layout concept: "Night shift". One 620px timeline column over a deep blue-black ground with a soft glow at the top; serif headlines, glowing cards, coral for landmark signals, soft blue for actions. Dark by default, light on request. */
 :root {
+  --page: 660px;
   --bg: #0A0E14;
   --bg-glow-1: rgba(122, 170, 255, .16);
   --bg-glow-2: rgba(242, 99, 79, .10);
@@ -115,7 +116,7 @@ a { color: var(--accent-2); }
 /* ---------- masthead ---------- */
 .intro { background-image: linear-gradient(90deg, var(--accent), var(--accent-2)); background-size: 100% 2px; background-repeat: no-repeat; }
 .intro-inner {
-  max-width: 660px; margin: 0 auto;
+  max-width: var(--page); margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 16px 4px;
 }
@@ -125,7 +126,7 @@ a { color: var(--accent-2); }
   border-bottom: 1px solid var(--line);
 }
 .masthead-inner {
-  max-width: 660px; margin: 0 auto;
+  max-width: var(--page); margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0;
 }
@@ -352,7 +353,7 @@ a { color: var(--accent-2); }
 .pill-btn.listen:hover { border-color: var(--accent); }
 .pill-btn.listen svg { width: 11px; height: 11px; }
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--mast-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
-.player-inner { max-width: 660px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.player-inner { max-width: var(--page); margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
 .pl-play { grid-row: span 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); }
 .pl-play svg { width: 18px; height: 18px; }
 .pl-text { min-width: 0; display: grid; gap: 1px; }
@@ -369,6 +370,58 @@ body.has-player .fab { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 body.has-player .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 
+.toggle[hidden], .sheet[hidden] { display: none; }
+.view-ref .today-wrap { display: none; }
+/* ---------- what each paper shows ---------- */
+.glance-line { margin: 0; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: var(--fg-3); }
+.glance-line b { font-weight: 500; color: var(--fg-2); }
+.glance { margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); border-block: 1px solid var(--line); }
+.glance dt, .glance dd { margin: 0; padding: 8px 0; }
+.glance dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); padding-top: 11px; }
+.glance dd { font-size: 14px; overflow-wrap: anywhere; }
+.glance .last { font-weight: 600; }
+.glance dt + dd + dt, .glance dt + dd + dt + dd { border-top: 1px solid var(--line); }
+.basis { font-size: 12.5px; color: var(--fg-3); }
+.paper-title { margin: 6px 0 0; font-style: italic; font-size: 13.5px; color: var(--fg-3); }
+.dot-unread { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); display: inline-block; flex: none; }
+.my-note { width: 100%; min-height: 42px; resize: none; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); padding: 10px 13px; font: inherit; font-size: 14.5px; line-height: 1.4; field-sizing: content; }
+.my-note::placeholder { color: var(--fg-3); }
+.note-line { margin: 0; font-size: 13px; color: var(--fg-2); padding-left: 10px; border-left: 2px solid var(--accent-2); overflow-wrap: anywhere; }
+.rel { display: grid; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.rel button { text-align: left; padding: 11px 13px; display: grid; gap: 3px; }
+.rel button + button { border-top: 1px solid var(--line); }
+.rel button:hover { background: var(--surface-2); }
+.rel .rt { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.rel .rs { font-size: 12px; color: var(--fg-3); }
+.acc-btns { display: grid; gap: 10px; max-width: 320px; margin: 14px 0; }
+.btn.acc { height: 46px; font-size: 15px; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; border-color: #747775; }
+.btn.acc.apple { background: #000; color: #fff; border-color: #000; }
+:root:not([data-theme="light"]) .btn.acc.apple { background: #fff; color: #000; border-color: #fff; }
+.btn.acc svg { width: 19px; height: 19px; }
+
+/* ---------- desktop: the list on the left, the paper beside it ---------- */
+.dock-empty { display: none; }
+@media (min-width: 1100px) {
+  :root { --page: 1240px; --side: max(0px, calc(50% - 620px)); --list: 540px; }
+  .masthead-inner { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 24px; align-items: center; }
+  .masthead .rail, .masthead .sub-row { grid-column: 1 / -1; }
+  .search-row, .search-row.open { display: block; padding-block: 10px 8px; }
+  #btn-search { display: none; }
+  .today-wrap, .feed { margin-left: var(--side); margin-right: 0; max-width: calc(var(--list) + 16px); padding-right: 0; }
+  body:not(.view-ref) .sheet, .dock-empty {
+    position: fixed; left: calc(var(--side) + var(--list) + 40px); right: calc(var(--side) + 16px); width: auto; bottom: 0; top: calc(var(--dock-top, 190px) + 14px);
+  }
+  body:not(.view-ref) .sheet { z-index: 15; max-height: none; transform: none; transition: none; border-radius: 18px 18px 0 0; box-shadow: var(--card-shadow); }
+  body:not(.view-ref) .sheet .handle { display: none; }
+  body:not(.view-ref) .sheet-bar { padding-top: 12px; }
+  body:not(.view-ref) .scrim { display: none; }
+  body:not(.view-ref) .dock-empty { display: grid; place-items: center; color: var(--fg-3); font-size: 15px; border: 1px dashed var(--line-2); border-bottom: 0; border-radius: 18px 18px 0 0; }
+  body.has-player .sheet, body.has-player .dock-empty { bottom: 74px !important; }
+  .tagline-row { max-width: none; }
+  .post.is-current { border-color: var(--accent-2); }
+  .fab { right: auto; left: calc(var(--side) + var(--list) - 34px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sheet, .scrim, .toast, .fab, .chip, .post, .btn { transition: none; }
   .skeleton::after, .brand p .live::before { animation: none; }
@@ -383,11 +436,11 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <div class="brand">
         <h1><span class="w1">Periop</span> <span class="w2">Signal</span></h1>
         <p class="byline"><span class="label">Creator:</span> Benjamin Mori, MD</p>
-        <p id="tagline">Cardiothoracic, critical care and trauma anesthesia research, curated daily</p>
+        <p id="tagline">Cardiothoracic, critical care and trauma anesthesia research</p>
       </div>
       <div class="logo" aria-hidden="true"><svg viewBox="0 0 72 60"><path d="M6.00 16.50h3.50c0.80 -1.7 2.20 -1.7 3.00 0h2.50l1.00 1.3 l1.50 -9.8 l1.50 11.6 l1.00 -3.1h2.50c1.20 -3.4 3.40 -3.4 4.60 0h9.00M36.00 16.50h3.50c0.80 -1.7 2.20 -1.7 3.00 0h2.50l1.00 1.3 l1.50 -9.8 l1.50 11.6 l1.00 -3.1h2.50c1.20 -3.4 3.40 -3.4 4.60 0h9.00" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.00 36.00c1.20 0 2.60 -9.5 4.60 -9.5c1.40 0 2.20 4.8 3.80 5.6c0.50 -0.9 1.30 -0.9 1.90 -0.2c3.50 2.4 11.00 4.1 19.70 4.1M36.00 36.00c1.20 0 2.60 -9.5 4.60 -9.5c1.40 0 2.20 4.8 3.80 5.6c0.50 -0.9 1.30 -0.9 1.90 -0.2c3.50 2.4 11.00 4.1 19.70 4.1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.00 51.00c1.80 -4.4 4.20 -4.4 6.00 0c1.20 -1.8 2.40 -1.8 3.60 0h2.40c2.00 -3.2 4.40 -3.2 6.40 0h11.60M36.00 51.00c1.80 -4.4 4.20 -4.4 6.00 0c1.20 -1.8 2.40 -1.8 3.60 0h2.40c2.00 -3.2 4.40 -3.2 6.40 0h11.60" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
-    <p class="tagline-row"><strong>The practice-changing papers</strong> in anesthesiology and critical care, from 60 journals every morning.</p>
+    <p class="tagline-row"><strong>The practice-changing papers</strong> in anesthesiology and critical care, chosen from 60 journals.</p>
     <div class="hint" id="hint" hidden><span>New here? Tap a topic to filter (tap it again to hide it), a headline for the deep dive, and the bookmark to save a post for later.</span><button id="hint-close">Got it</button></div>
   </div>
 </section>
@@ -409,6 +462,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         </button>
         <button class="toggle sq" id="btn-saved" aria-label="Show saved posts" aria-pressed="false" title="Saved posts">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        </button>
+        <button class="toggle sq" id="btn-account" aria-label="Your account" aria-pressed="false" title="Account" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
         </button>
         <button class="toggle sq" id="btn-about" aria-label="About this feed" title="About">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
@@ -438,6 +494,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
+<div class="dock-empty" id="dock-empty" aria-hidden="true">Choose a paper</div>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
   <div class="handle"></div>
@@ -466,6 +523,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+window.PSConfig = /*PS_CONFIG*/{};
 (function () {
   'use strict';
   const TOPICS = [
@@ -487,6 +545,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     hidden: new Set(LS.get('ps.hiddenTopics', [])),
     landmark: false, savedOnly: false, recent: false, q: '',
     saved: new Set(LS.get('ps.saved', [])),
+    read: new Set(LS.get('ps.read', [])), notes: Object.assign({}, LS.get('ps.paperNotes', {})),
     lastVisit: LS.get('ps.lastVisit', null), newIds: new Set(), current: null
   };
 
@@ -539,6 +598,29 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   const topicStyle = (t) => `style="--t-fg:var(--t-${t}-fg);--t-bg:var(--t-${t}-bg)"`;
   const signal = (n) => `<span class="signal" data-level="${n}" title="${n === 3 ? 'Landmark' : n === 2 ? 'Important' : 'Notable'}" aria-label="Signal ${n} of 3"><i></i><i></i><i></i></span>`;
 
+  // ---------- read marks and notes (the app's rules: ReadStore.swift, PaperNotes.swift) ----------
+  const dayString = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return dayString(d); };
+  if (!LS.get('ps.readBaseline', null)) LS.set('ps.readBaseline', daysAgo(3));
+  const readBaseline = LS.get('ps.readBaseline', daysAgo(3)), unreadSince = daysAgo(14);
+  const isUnread = (p) => !state.read.has(p.id) && p.addedAt > readBaseline && p.addedAt >= unreadSince;
+  const changeWatchers = [];
+  const changed = () => changeWatchers.forEach((cb) => cb());
+  const cardOf = (id) => feed.querySelector(`.post[data-id="${CSS.escape(id)}"]`);
+  const redrawCard = (id) => { const el = cardOf(id), p = state.posts.find((x) => x.id === id); if (el && p) { const cur = el.classList.contains('is-current'); el.outerHTML = card(p); if (cur) cardOf(id).classList.add('is-current'); } };
+  function markRead(p) {
+    if (state.read.has(p.id)) return;
+    const dot = isUnread(p);
+    state.read.add(p.id); LS.set('ps.read', [...state.read]); changed();
+    if (dot) redrawCard(p.id);
+  }
+  function setNote(id, text) {
+    const t = text.replace(/\s*\n\s*/g, ' ').trim().slice(0, 280);
+    if (t === (state.notes[id] || '')) return;
+    if (t) state.notes[id] = t; else delete state.notes[id];
+    LS.set('ps.paperNotes', state.notes); changed(); redrawCard(id);
+  }
+
   // ---------- filters ----------
   function applyFilters() {
     const q = state.q.trim().toLowerCase();
@@ -546,10 +628,10 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       if (state.topics.size && !p.topics.some(t => state.topics.has(t))) return false;
       if (state.hidden.size && p.topics.some(t => state.hidden.has(t))) return false;
       if (state.landmark && p.impact < 3) return false;
-      if (state.savedOnly && !state.saved.has(p.id)) return false;
+      if (state.savedOnly && !state.saved.has(p.id) && !state.notes[p.id]) return false;
       if (state.recent && p.date < state.weekAgo) return false;
       if (q) {
-        const hay = (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ') + ' ' + p.topics.map(t => TOPIC_NAME[t]).join(' ')).toLowerCase();
+        const hay = (p.headline + ' ' + p.summary + ' ' + p.trialName + ' ' + p.journal + ' ' + p.kind + ' ' + p.takeHome.join(' ') + ' ' + (p.title || '') + ' ' + (state.notes[p.id] || '') + ' ' + p.topics.map(t => TOPIC_NAME[t]).join(' ')).toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
@@ -615,6 +697,8 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   });
 
   // ---------- cards ----------
+  const glanceRows = (p) => { const g = p.glance || {}; return [['Design', g.design], ['Population', g.n], ['Outcome', g.outcome], ['Result', g.result]].filter((x) => x[1]); };
+  const glanceLine = (p) => { const g = glanceRows(p); return g.length ? `<p class="glance-line">${g.map(([l, v]) => (l === 'Design' || l === 'Result' ? '<b>' + esc(v) + '</b>' : esc(v))).join(' &nbsp;·&nbsp; ')}</p>` : ''; };
   function card(p) {
     const primary = p.topics[0] || 'general';
     const isNew = state.newIds.has(p.id), saved = state.saved.has(p.id);
@@ -622,7 +706,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <div class="post-head">
         <div class="avatar" ${topicStyle(primary)} aria-hidden="true">${esc(p.jshort)}</div>
         <div class="who">
-          <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}" title="${esc(fmtDate(p.date, true))}${p.dateApprox ? ' (approximate)' : ''}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date))}</time>${isNew ? '<span class="pill new">New</span>' : ''}</div>
+          <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}" title="${esc(fmtDate(p.date, true))}${p.dateApprox ? ' (approximate)' : ''}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date))}</time>${isNew ? '<span class="pill new">New</span>' : ''}${isUnread(p) ? '<span class="dot-unread" role="img" aria-label="Not read" title="Not read"></span>' : ''}</div>
           <div class="who-sub">${signal(p.impact)}${p.impact === 3 ? '<span class="pill landmark">Landmark</span>' : ''}${p.trialName ? `<span class="trial">${esc(p.trialName)}</span>` : ''}</div>
         </div>
         <button class="save" data-act="save" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save post'}">${saved ? icon.bookmarkFill : icon.bookmark}</button>
@@ -630,6 +714,8 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       <h2 class="headline"><button data-act="open">${esc(p.headline)}</button></h2>
       <p class="summary">${esc(p.summary)}</p>
       <ul class="takehome"${p.takeHomeBy === 'authors' ? ' title="The authors\u2019 key points"' : ''}>${p.takeHome.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+      ${glanceLine(p)}
+      ${state.notes[p.id] ? `<p class="note-line">${esc(state.notes[p.id])}</p>` : ''}
       <div class="post-foot">
         <div class="topics">${p.topics.map(t => `<span class="tag" ${topicStyle(t)}>${esc(TOPIC_NAME[t] || t)}</span>`).join('')}</div>
         <div class="actions">
@@ -658,7 +744,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     feed.insertAdjacentHTML('beforeend', html);
     state.shown = end;
     if (state.shown >= list.length && list.length) {
-      feed.insertAdjacentHTML('beforeend', `<div class="end"><strong>That's everything since October 2025</strong>New posts land each morning.</div>`);
+      feed.insertAdjacentHTML('beforeend', `<div class="end"><strong>That's everything since October 2025</strong></div>`);
     }
     sentinelEl.hidden = state.shown >= list.length;
   }
@@ -672,7 +758,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   function toggleSave(p, btn) {
     const now = !state.saved.has(p.id);
     if (now) state.saved.add(p.id); else state.saved.delete(p.id);
-    LS.set('ps.saved', [...state.saved]);
+    LS.set('ps.saved', [...state.saved]); changed();
     document.querySelectorAll(`.post[data-id="${CSS.escape(p.id)}"] .save`).forEach(b => { b.setAttribute('aria-pressed', String(now)); b.innerHTML = now ? icon.bookmarkFill : icon.bookmark; b.setAttribute('aria-label', now ? 'Remove from saved' : 'Save post'); });
     if (btn && btn.closest('.sheet')) { btn.setAttribute('aria-pressed', String(now)); btn.innerHTML = (now ? icon.bookmarkFill : icon.bookmark) + (now ? ' Saved' : ' Save'); }
     toast(now ? 'Saved to your list' : 'Removed from saved');
@@ -685,8 +771,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     const items = p.authorLimitations || [];
     const basis = p.authorBasis || '';
     if (items.length) {
-      const src = basis ? `<p class="authors-basis">Taken from the ${esc(basis)}.</p>` : '';
-      return `<div><p class="section-label">Limitations · stated by the authors</p><ul class="authors limits">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul>${src}</div>`;
+      return `<div><p class="section-label">Limitations · stated by the authors</p><ul class="authors limits">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`;
     }
     if (RESEARCH_KINDS.has(p.kind)) {
       const why = basis === 'abstract' ? 'the full text was not accessible; the abstract does not state them' : 'the source text was not accessible when this post was written';
@@ -694,7 +779,30 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
     }
     return '';
   }
+  // What the post was written from, and the footer that is true for each (PostBasis in the app).
+  const BASIS = { 'full text': 'Written from the full text', 'abstract': 'Written from the abstract', 'summary page': 'Written from the publisher\u2019s summary page' };
+  const STOP = new Set('the and for with after before during versus from that this than into over under does not did are was were has have patients surgery trial study years year adults new first more less risk rate use per cardiac anesthesia anaesthesia care high low'.split(' '));
+  const keywords = (s) => new Set(String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w)));
+  /** Up to three papers that belong with this one: the app's scoring (PostStore.related). */
+  function related(p) {
+    const words = keywords(p.headline), trial = (p.trialName || '').trim().toLowerCase(), half = daysAgo(180);
+    return state.posts.filter((o) => o.id !== p.id).map((o) => {
+      let s = trial && (o.trialName || '').toLowerCase() === trial ? 10 : 0;
+      s += o.topics.filter((t) => p.topics.includes(t)).length * 2;
+      if (o.journal === p.journal) s += 1;
+      if (o.kind === p.kind) s += 0.5;
+      if (o.impact >= 3) s += 0.5;
+      for (const w of keywords(o.headline)) if (words.has(w)) s += 1.5;
+      if (o.date >= half) s += 0.5;
+      return [o, s];
+    }).filter((x) => x[1] >= 2).sort((a, b) => b[1] - a[1] || b[0].date.localeCompare(a[0].date)).slice(0, 3).map((x) => x[0]);
+  }
+  function reportURL(item, id) {
+    const to = (window.PSConfig.contact || {}).email; if (!to) return '';
+    return 'mailto:' + to + '?subject=' + encodeURIComponent('Periop Signal: ' + item) + '&body=' + encodeURIComponent('What is wrong:\n\n\nWhat it should say, and the source:\n\n\n(No patient details, please.)\n\n' + item + '\n' + id + '\nWebsite');
+  }
   function openSheet(p) {
+    flushNote();
     state.current = p;
     const saved = state.saved.has(p.id);
     $('#sheet-kicker').textContent = 'Deep dive';
@@ -704,9 +812,10 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <div class="who">
           <div class="who-line"><span class="journal">${esc(p.journal)}</span><span class="dot">·</span><span>${esc(p.kind)}</span><span class="dot">·</span><time datetime="${esc(p.date)}">${p.dateApprox ? '~' : ''}${esc(fmtDate(p.date, true))}</time></div>
           <div class="who-sub">${signal(p.impact)}${p.impact === 3 ? '<span class="pill landmark">Landmark</span>' : ''}${p.trialName ? `<span class="trial">${esc(p.trialName)}</span>` : ''}${p.firstAuthor ? `<span>${esc(p.firstAuthor)} et al.</span>` : ''}</div>
+          ${BASIS[p.authorBasis] ? `<div class="basis">${BASIS[p.authorBasis]}</div>` : ''}
         </div>
       </div>
-      <h2 id="sheet-title">${esc(p.headline)}</h2>
+      <div><h2 id="sheet-title">${esc(p.headline)}</h2>${p.title && p.title.toLowerCase() !== p.headline.toLowerCase() ? `<p class="paper-title">${esc(p.title)}</p>` : ''}</div>
       <div class="sheet-actions">
         <a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">${icon.ext} Open paper</a>
         <button class="btn" data-sheet="save" aria-pressed="${saved}">${saved ? icon.bookmarkFill + ' Saved' : icon.bookmark + ' Save'}</button>
@@ -715,7 +824,9 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <button class="btn" data-sheet="listen">${icon.headphones} Listen${p.audio && p.audio.seconds ? ' · ' + Math.max(1, Math.round(p.audio.seconds / 60)) + ' min' : ''}</button>
         <button class="btn" data-sheet="cite" aria-expanded="false" aria-controls="cite-row">${icon.quote} Cite</button>
       </div>
-      <div class="cite-row" id="cite-row" hidden><span class="cl">Copy as</span><button class="btn" data-sheet="cite-ama">AMA</button><button class="btn" data-sheet="cite-bib">BibTeX</button><button class="btn" data-sheet="cite-ris">RIS</button>${postDOI(p) ? '<button class="btn" data-sheet="cite-doi">DOI</button>' : ''}</div>
+      <div class="cite-row" id="cite-row" hidden><span class="cl">Copy as</span><button class="btn" data-sheet="cite-ama">AMA</button><button class="btn" data-sheet="cite-bib">BibTeX</button><button class="btn" data-sheet="cite-ris">RIS file</button>${postDOI(p) ? '<button class="btn" data-sheet="cite-doi">DOI</button>' : ''}</div>
+      <textarea class="my-note" id="my-note" rows="1" maxlength="280" placeholder="Add a note to yourself" aria-label="My note on this paper">${esc(state.notes[p.id] || '')}</textarea>
+      ${glanceRows(p).length ? `<div><p class="section-label">At a glance</p><dl class="glance">${glanceRows(p).map(([l, v]) => `<dt>${l}</dt><dd${l === 'Result' ? ' class="last"' : ''}>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
       <div>
         <p class="section-label">${p.takeHomeBy === 'authors' ? 'Take-home · the authors\u2019 key points' : 'Take-home'}</p>
         <ul class="takehome">${p.takeHome.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -726,8 +837,13 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       </div>
       ${authorsBlock(p, 'limits')}
       <div class="topics">${p.topics.map(t => `<span class="tag" ${topicStyle(t)}>${esc(TOPIC_NAME[t] || t)}</span>`).join('')}</div>
-      <p class="note">Overview written by Claude from the paper, abstract and society pages, then checked against the source link. Confirm details against the paper before changing practice. Added to the feed ${esc(fmtDate(p.addedAt, true))}.</p>`;
+      ${related(p).length ? `<div><p class="section-label">Related</p><div class="rel">${related(p).map((o) => `<button data-related="${esc(o.id)}"><span class="rt">${esc(o.headline)}</span><span class="rs">${esc(o.journal)} · ${esc(fmtDate(o.date))}</span></button>`).join('')}</div></div>` : ''}
+      ${reportURL(p.headline, p.id) ? `<div><a class="btn" href="${esc(reportURL(p.headline, p.id))}">Report a problem</a></div>` : ''}
+      <p class="note">Overview written by Claude from the source named above${BASIS[p.authorBasis] ? ' (the line under the journal says what was read)' : ''}, then checked against the source link. Confirm details against the paper before changing practice. Added to the feed ${esc(fmtDate(p.addedAt, true))}.</p>`;
     showSheet();
+    markRead(p);
+    document.querySelectorAll('.post.is-current').forEach((x) => x.classList.remove('is-current'));
+    const mine = cardOf(p.id); if (mine) mine.classList.add('is-current');
     if (!inRefView()) { try { history.replaceState(null, '', '#' + p.id); } catch (e) {} }
   }
   function openAbout() {
@@ -740,7 +856,7 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
         <p>A curated research feed for cardiothoracic anesthesiology, mechanical circulatory support, perioperative echocardiography, trauma anesthesia, critical care, and the big stories across anesthesiology. Each post is a short summary with take-home points, a direct link to the paper, and a longer AI-written overview.</p>
         <p class="section-label">How posts are chosen</p>
         <ul>
-          <li>Each morning Claude scans the major journals, society guideline pages, FDA notices and meeting coverage for the previous few days.</li>
+          <li>On each update Claude scans the major journals, society guideline pages, FDA notices and meeting coverage for the previous few days.</li>
           <li>Only items that could change practice or that every subspecialist will be discussing are added: landmark trials, guidelines and consensus statements, regulatory actions, major registry reports.</li>
           <li>Case reports, small single-center series, narrative reviews and incremental studies are left out.</li>
           <li>Every link points at the paper, guideline or notice itself. Summaries are written from the abstract and the source pages.</li>
@@ -755,12 +871,12 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
           <li>Keep scrolling for older posts. Posts added since your last visit are marked <strong>New</strong>.</li>
           <li>The sun/moon button switches between dark and light; your choice is remembered on this device.</li>
           <li><strong>Listen</strong> plays the recorded overview of a post, or of everything new since your last visit.</li>
-          <li>The <strong>question of the day</strong> sits above the feed; each deep dive with a question has it under <strong>Test yourself</strong>.</li>
-          <li><strong>Cite</strong> in a deep dive copies the reference as AMA, BibTeX, RIS or the DOI.</li>
+          <li><strong>My note</strong> in a deep dive keeps a line for yourself in this browser.</li>
+          <li><strong>Cite</strong> in a deep dive copies the reference as AMA, BibTeX or the DOI, or saves an RIS file for a reference manager.</li>
         </ul>
         <p class="section-label">Reference</p>
         <ul>
-          <li>The <strong>Reference</strong> tab at the top holds the app’s calculators, emergency checklists, guided tools and condensed society references, in seven folders, with one search across them and the feed.</li>
+          <li>The <strong>Reference</strong> tab at the top holds the app’s calculators, emergency checklists, guided tools and condensed society references, in folders, with one search across them and the feed.</li>
           <li>Weights, ages, times and measurements you enter stay in the open tool and are cleared when you leave it; nothing about a patient is stored or sent.</li>
           <li>Star a tool to keep it at the top of Reference on this device.</li>
         </ul>
@@ -771,27 +887,59 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
       </div>`;
     showSheet();
   }
+  // On a wide window the paper is a pane beside the list, not a sheet over it.
+  const wide = matchMedia('(min-width: 1100px)');
+  const docked = () => wide.matches && !inRefView();
+  let hideTimer;
+  function settleSheet() {
+    const over = !docked();
+    scrim.classList.toggle('show', over && !sheet.hidden); document.body.style.overflow = over && !sheet.hidden ? 'hidden' : '';
+    sheet.setAttribute('aria-modal', String(over)); sheet.setAttribute('role', over ? 'dialog' : 'region');
+  }
   function showSheet() {
-    sheet.hidden = false; scrim.classList.add('show'); requestAnimationFrame(() => sheet.classList.add('show'));
-    sheet.querySelector('.sheet-body').scrollTop = 0; document.body.style.overflow = 'hidden';
-    setTimeout(() => $('#sheet-close').focus(), 50);
+    clearTimeout(hideTimer);
+    sheet.hidden = false; settleSheet(); void sheet.offsetHeight; sheet.classList.add('show');
+    sheet.querySelector('.sheet-body').scrollTop = 0;
+    if (!docked()) setTimeout(() => $('#sheet-close').focus(), 50);
   }
   function closeSheet() {
+    flushNote();
+    const pane = docked();
     sheet.classList.remove('show'); scrim.classList.remove('show'); document.body.style.overflow = '';
-    setTimeout(() => { sheet.hidden = true; }, 300);
+    if (pane) sheet.hidden = true; else hideTimer = setTimeout(() => { sheet.hidden = true; }, 300);
+    document.querySelectorAll('.post.is-current').forEach((x) => x.classList.remove('is-current'));
     if (state.current && !inRefView()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     state.current = null;
   }
+  wide.addEventListener('change', settleSheet);
+  const mast = $('.masthead');
+  let dockTop = 0;
+  function placeDock() { const y = Math.round(mast.getBoundingClientRect().bottom); if (y !== dockTop) { dockTop = y; document.documentElement.style.setProperty('--dock-top', y + 'px'); } }
+  window.addEventListener('scroll', placeDock, { passive: true }); window.addEventListener('resize', placeDock);
+  if (window.ResizeObserver) new ResizeObserver(placeDock).observe(mast);
+  placeDock();
+  let noteTimer;
+  function flushNote() { clearTimeout(noteTimer); const t = $('#my-note'); if (t && state.current) setNote(state.current.id, t.value); }
+  sheetContent.addEventListener('input', (e) => { if (e.target.id === 'my-note') { clearTimeout(noteTimer); noteTimer = setTimeout(flushNote, 700); } });
+  sheetContent.addEventListener('keydown', (e) => { if (e.target.id === 'my-note' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  sheetContent.addEventListener('focusout', (e) => { if (e.target.id === 'my-note') flushNote(); });
+  window.addEventListener('pagehide', flushNote);
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !inRefView() && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); if (!wide.matches && !$('#search-row').classList.contains('open')) $('#btn-search').click(); $('#q').focus(); } });
   $('#sheet-close').addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   sheetContent.addEventListener('click', (e) => {
+    const rel = e.target.closest('[data-related]');
+    if (rel) { const o = state.posts.find((x) => x.id === rel.dataset.related); if (o) openSheet(o); return; }
     const b = e.target.closest('[data-sheet]'); if (!b || !state.current) return;
     if (b.dataset.sheet === 'listen') player.play([state.current]);
     if (b.dataset.sheet === 'cite') { const row = $('#cite-row'); row.hidden = !row.hidden; b.setAttribute('aria-expanded', String(!row.hidden)); }
     if (b.dataset.sheet === 'cite-ama') copyText(amaCitation(state.current), state.current.citation ? 'AMA citation copied' : 'Web citation copied');
     if (b.dataset.sheet === 'cite-bib') copyText(bibtex(state.current), 'BibTeX copied');
-    if (b.dataset.sheet === 'cite-ris') copyText(risRecord(state.current), 'RIS record copied: paste it into your reference manager');
+    if (b.dataset.sheet === 'cite-ris') {
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob([risRecord(state.current)], { type: 'application/x-research-info-systems' }));
+      a.href = url; a.download = state.current.id + '.ris'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
     if (b.dataset.sheet === 'cite-doi') copyText(postDOI(state.current), 'DOI copied');
     if (b.dataset.sheet === 'save') toggleSave(state.current, b);
     if (b.dataset.sheet === 'copy') {
@@ -1075,11 +1223,26 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
   })();
 
   // ---------- shared with the reference tab (src/reference-ui.js) ----------
-  const postWatchers = [];
+  const postWatchers = [], favoriteWatchers = [];
+  const same = (list, set) => list.length === set.size && list.every((x) => set.has(x));
+  const redraw = () => { feed.querySelectorAll('.post').forEach((el) => redrawCard(el.dataset.id)); if (state.savedOnly) applyFilters(); };
   window.PSFeed = {
     esc, LS, toast, copyText, fmtDate, md, topicStyle,
     posts: () => state.posts,
     openPost: (p) => openSheet(p),
+    openPanel(kicker, html) { flushNote(); state.current = null; $('#sheet-kicker').textContent = kicker; sheetContent.innerHTML = html; showSheet(); },
+    closeSheet, reportURL, onChange: (cb) => changeWatchers.push(cb), changed,
+    savedIds: () => [...state.saved], readIds: () => [...state.read],
+    setSaved(ids) { if (same(ids, state.saved)) return; state.saved = new Set(ids); LS.set('ps.saved', ids); redraw(); },
+    setRead(ids) { if (same(ids, state.read)) return; state.read = new Set(ids); LS.set('ps.read', ids); redraw(); },
+    setNotes(n) {
+      const t = $('#my-note'), typing = t && document.activeElement === t;
+      if (JSON.stringify(n) === JSON.stringify(state.notes)) return;
+      state.notes = n; LS.set('ps.paperNotes', n); redraw();
+      if (t && !typing && state.current) t.value = n[state.current.id] || '';
+    },
+    setFavorites(ids) { if (JSON.stringify(ids) === JSON.stringify(LS.get('ps.ref.favorites', []))) return; LS.set('ps.ref.favorites', ids); favoriteWatchers.forEach((cb) => cb(ids)); },
+    onFavorites: (cb) => favoriteWatchers.push(cb),
     onPosts(cb) { postWatchers.push(cb); if (state.posts.length) cb(state.posts); },
   };
 
@@ -1120,3 +1283,4 @@ body.has-player .feed, body.has-player .ref { padding-bottom: 120px; }
 <script data-include="src/reference-regional.js"></script>
 <script data-include="src/reference-ob.js"></script>
 <script data-include="src/reference-ui.js"></script>
+<script data-include="src/account.js"></script>

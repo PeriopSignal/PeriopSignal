@@ -632,7 +632,7 @@ struct PatientView: View {
         medicationsSection
         riskSection
         summarySection
-        CasePapersCard()
+        CasePapersCard().id("casepapers")
     }
 
     /// The tab's own jump bar, which reads where it is (the pinned copy shows once it has gone under the top) and hides

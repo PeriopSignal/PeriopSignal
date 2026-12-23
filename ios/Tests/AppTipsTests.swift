@@ -15,7 +15,7 @@ final class AppTipsTests: XCTestCase {
     func testTheTourPointsAtTheThreeTabs() {
         XCTAssertEqual(TipSet.tour.steps.map(\.target), [TipTarget.feedTab, TipTarget.patientTab, TipTarget.referenceTab])
         XCTAssertEqual(TipSet.tour.steps.map(\.text), [
-            "New practice-changing papers land here every morning.",
+            "New practice-changing papers land here.",
             "Enter your patient once; the calculators and handoff fill in from it.",
             "Calculators, emergency checklists and echo grading live here.",
         ])

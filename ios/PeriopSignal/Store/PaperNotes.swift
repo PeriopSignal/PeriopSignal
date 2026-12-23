@@ -29,6 +29,13 @@ final class PaperNotes {
         let t = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.limit))
         guard t != self[id] else { return }
         notes[id] = t.isEmpty ? nil : t
+        persist()
+    }
+
+    /// The list as another of the reader's devices has it (AccountStore).
+    func replace(_ new: [String: String]) { if new != notes { notes = new; persist() } }
+
+    private func persist() {
         defaults.set(notes, forKey: key)
         kv.set(notes, forKey: key)
         kv.synchronize()

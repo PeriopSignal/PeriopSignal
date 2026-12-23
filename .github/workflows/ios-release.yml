@@ -90,6 +90,9 @@ jobs:
           echo "$PLIST_B64" | base64 -d > PeriopSignal/Resources/GoogleService-Info.plist
           python3 tools/add_firebase.py
 
+      - name: Sign in with Apple entitlement, when the account is set up
+        run: python3 ios/tools/add_apple_signin.py
+
       - name: Install XcodeGen and generate the project
         working-directory: ios
         run: |

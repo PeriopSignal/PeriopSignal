@@ -1485,6 +1485,37 @@ jobs:
           shot 1498-bypass115-handoff-dark 22 -ps.tab patient -ps.patient demo-115-bypass-two -ps.patient.tab summary -ps.handoff.from Bypass -ps.patient.scroll handoff -ps.patient.width 375 -ps.forceAppearance dark
           shot 1499-bypass115-handoff-open-light 22 -ps.tab patient -ps.patient demo-115-bypass-on -ps.patient.tab summary -ps.handoff.from Bypass -ps.patient.scroll handoff -ps.patient.width 375 -ps.forceAppearance light
           #
+          # 1.14
+          shot 1501-reference-recents-dark 14 -ps.tab reference -ps.recents.debug infusions,abg,valves -ps.forceAppearance dark
+          shot 1502-reference-recents-light 14 -ps.tab reference -ps.recents.debug infusions,abg,valves -ps.forceAppearance light
+          shot 1503-emergency-widgets 14 -ps.screen widget -ps.forceAppearance dark
+          shot 1504-case-starters-dark 20 -ps.tab patient -ps.patient empty -ps.patient.tab preop -ps.forceAppearance dark
+          shot 1505-case-starters-light 20 -ps.tab patient -ps.patient empty -ps.patient.tab preop -ps.forceAppearance light
+          shot 1506-case-papers-light 22 -ps.tab patient -ps.patient demo-cardiac -ps.patient.tab preop -ps.patient.scroll casepapers -ps.forceAppearance light
+          shot 1507-usual-timers-dark 22 -ps.tab patient -ps.patient demo-cardiac -ps.patient.tab intraop -ps.patient.scroll usualtimers -ps.forceAppearance dark
+          shot 1508-fluids-steps-light 18 -ps.tab patient -ps.patient demo -ps.patient.open intraop:fluids -ps.forceAppearance light
+          shot 1509-tube-chips-dark 18 -ps.tab patient -ps.patient empty -ps.patient.open intraop:airway -ps.forceAppearance dark
+          shot 1510-events-time-light 18 -ps.tab patient -ps.patient demo -ps.patient.open intraop:events -ps.forceAppearance light
+          shot 1511-more-account-dark 14 -ps.tab more -ps.account.debug 1 -ps.forceAppearance dark
+          shot 1512-more-account-light 14 -ps.tab more -ps.account.debug 1 -ps.forceAppearance light
+          shot 1513-case-log-light 14 -ps.tab more -ps.more.open caselog -ps.forceAppearance light
+          shot 1514-deepdive-note-dark 14 -ps.openPost "$LANDMARK" -ps.forceAppearance dark
+          # iPad: a second simulator, only for a run that asks for these (names with "ipad").
+          if [ -n "$ONLY" ] && echo "1520-ipad-feed 1521-ipad-reference 1522-ipad-tool 1523-ipad-patient 1524-ipad-more" | tr ' ' '\n' | grep -Eq "$ONLY"; then
+            PAD=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; f=[(rt,v["udid"]) for rt,l in d.items() if "iOS" in rt for v in l if v["name"].startswith("iPad")]; f.sort(); print(f[-1][1] if f else "")')
+            if [ -n "$PAD" ]; then
+              xcrun simctl shutdown "$UDID" || true
+              UDID="$PAD"
+              xcrun simctl boot "$UDID" || true
+              xcrun simctl bootstatus "$UDID" -b
+              xcrun simctl install "$UDID" "$APP"
+              shot 1520-ipad-feed 25 -ps.openPost "$LANDMARK" -ps.forceAppearance light
+              shot 1521-ipad-reference 20 -ps.tab reference -ps.forceAppearance dark
+              shot 1522-ipad-tool 20 -ps.ref infusions -ps.la.weight 70 -ps.forceAppearance light
+              shot 1523-ipad-patient 25 -ps.tab patient -ps.patient demo-cardiac -ps.patient.tab intraop -ps.forceAppearance light
+              shot 1524-ipad-more 20 -ps.tab more -ps.forceAppearance dark
+            else echo "::warning::no iPad simulator on this runner"; fi
+          fi
           ls -la build/shots
           for f in build/shots/*.png; do sips -Z 900 "$f" >/dev/null; done
 

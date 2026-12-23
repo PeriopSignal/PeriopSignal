@@ -71,6 +71,8 @@ targets:
         buildPhase: resources
       - path: ../reference.json
         buildPhase: resources
+      - path: ../tools/account-sync-cases.json
+        buildPhase: resources
     dependencies:
       - target: PeriopSignal
     settings:

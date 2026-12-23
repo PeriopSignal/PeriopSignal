@@ -73,6 +73,9 @@ final class ReadStore {
         if kept.count != ids.count { ids = kept; persist() }
     }
 
+    /// The list as another of the reader's devices has it (AccountStore).
+    func replace(_ new: Set<String>) { if new != ids { ids = new; persist() } }
+
     private func load() {
         let cloud = kv.array(forKey: Self.key) as? [String]
         let local = defaults.array(forKey: Self.key) as? [String]

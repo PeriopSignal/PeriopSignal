@@ -168,6 +168,15 @@ struct WidgetPreviewScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Widget preview").font(.system(size: 22, weight: .bold, design: .rounded)).foregroundStyle(PS.fg)
+                Text("Emergency").font(.caption).foregroundStyle(PS.fg3)
+                HStack(spacing: 12) {
+                    EmergencyToolWidgetView(tool: .acls)
+                        .padding(16).frame(width: 164, height: 164)
+                        .background(Color(hex: "111722"), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+                    EmergencyGridWidgetView()
+                        .padding(12).frame(width: 190, height: 164)
+                        .background(Color(hex: "111722"), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+                }
                 Text("Small").font(.caption).foregroundStyle(PS.fg3)
                 PeriopSignalWidgetEntryView(entry: entry, family: .systemSmall)
                     .padding(16)

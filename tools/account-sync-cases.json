@@ -1,0 +1,27 @@
+{
+  "now": 1800000000000,
+  "stamp": [
+    {"name": "new, changed and removed items get the time; the rest keep theirs",
+     "known": {"s:a": [1, 5], "s:b": [1, 6], "n:a": ["old", 7]}, "here": {"s:a": 1, "n:a": "new", "r:c": 1},
+     "out": {"s:a": [1, 5], "s:b": [0, 1800000000000], "n:a": ["new", 1800000000000], "r:c": [1, 1800000000000]}},
+    {"name": "a removed note is an empty one", "known": {"n:a": ["x", 7]}, "here": {}, "out": {"n:a": ["", 1800000000000]}}
+  ],
+  "merge": [
+    {"name": "the later one wins, removals included",
+     "a": {"s:a": [1, 1799999999000], "s:b": [1, 1799999990000]}, "b": {"s:a": [0, 1799999999500], "s:b": [0, 1799999980000]},
+     "out": {"s:a": [0, 1799999999500], "s:b": [1, 1799999990000]}},
+    {"name": "a removal older than 180 days is dropped", "a": {"s:a": [0, 1000]}, "b": {}, "out": {}},
+    {"name": "at the same time the same one wins on both sides", "a": {"n:a": ["a", 1799999999000]}, "b": {"n:a": ["b", 1799999999000]}, "out": {"n:a": ["b", 1799999999000]}}
+  ],
+  "join": [
+    {"name": "a first sync loses nothing",
+     "remote": {"s:a": [1, 5], "s:b": [0, 6], "n:a": ["there", 7]}, "here": {"s:b": 1, "s:c": 1, "n:a": "here"},
+     "out": {"s:a": [1, 5], "s:b": [1, 1800000000000], "s:c": [1, 1800000000000], "n:a": ["there · here", 1800000000000]}}
+  ],
+  "during": [
+    {"name": "what was changed while a sync ran is kept",
+     "items": {"s:a": [1, 5], "s:b": [1, 6]}, "before": {"s:a": 1}, "after": {"s:c": 1},
+     "out": {"s:a": [0, 1800000000000], "s:b": [1, 6], "s:c": [1, 1800000000000]}}
+  ],
+  "keys": [["tool-acls", "acls"], ["tool-rcri", "score:rcri"], ["card-mhaus-mh", "quickref:mhaus-mh"], ["tool-ob", "ob"], ["tool-regional-finder", "regional-finder"]]
+}

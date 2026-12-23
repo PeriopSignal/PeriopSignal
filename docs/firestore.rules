@@ -1,0 +1,13 @@
+rules_version = '2';
+// One document per reader, for that reader only. Paste into Firebase → Firestore Database → Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is string
+        && request.resource.data.items.size() < 300000;
+    }
+  }
+}
