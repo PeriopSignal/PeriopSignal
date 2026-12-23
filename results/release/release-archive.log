@@ -1,6 +1,8 @@
 note: Using codesigning identity override: 
-/Users/runner/work/PeriopSignal/PeriopSignal/ios/Shared/CaseTimers.swift:1183:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'NumberFormatter', consider removing it
+/Users/runner/work/PeriopSignal/PeriopSignal/ios/Shared/CaseTimers.swift:1187:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'NumberFormatter', consider removing it
+/Users/runner/work/PeriopSignal/PeriopSignal/ios/PeriopSignal/App/EmergencyShortcuts.swift:41:10: warning: non-Sendable parameter type 'UIApplicationShortcutItem' cannot be sent from caller of protocol requirement 'windowScene(_:performActionFor:)' into main actor-isolated implementation; this is an error in the Swift 6 language mode
 /Users/runner/work/PeriopSignal/PeriopSignal/ios/PeriopSignal/Views/PatientLabsView.swift:430:68: warning: main actor-isolated static property 'listKey' can not be referenced from a nonisolated context
+/Users/runner/work/PeriopSignal/PeriopSignal/ios/PeriopSignal/App/PeriopSignalApp.swift:254:24: warning: no 'async' operations occur within 'await' expression
 /Users/runner/work/PeriopSignal/PeriopSignal/ios/PeriopSignal/Store/SpeechPlayer.swift:416:37: warning: call to main actor-isolated static method 'parse' in a synchronous nonisolated context
 /Users/runner/work/PeriopSignal/PeriopSignal/ios/PeriopSignal/Views/SurgicalProphylaxisView.swift:987:13: warning: 'init(isActive:destination:label:)' was deprecated in iOS 16.0: use NavigationLink(value:label:), or navigationDestination(isPresented:destination:), inside a NavigationStack or NavigationSplitView
 ** ARCHIVE SUCCEEDED **
