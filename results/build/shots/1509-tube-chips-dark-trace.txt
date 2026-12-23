@@ -1,9 +1,9 @@
 Timestamp               Ty Process[PID:TID]
-2026-12-23 21:04:20.173 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] root appear tab=preop
-2026-12-23 21:04:21.382 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] PatientView appear
-2026-12-23 21:04:27.826 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] open begin editor(PeriopSignal.PatientEditor.intraopPart("airway"))
-2026-12-23 21:04:29.414 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] push (pushed before: false)
-2026-12-23 21:04:29.524 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] path 0 -> 1
-2026-12-23 21:04:30.343 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] page appear intraopPart("airway")
-2026-12-23 21:04:32.215 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] root disappear
-2026-12-23 21:04:33.242 Df PeriopSignal[60718:25090] [org.periopsignal.app:shots] ready
+2026-12-23 21:49:46.956 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] root appear tab=preop
+2026-12-23 21:49:47.594 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] PatientView appear
+2026-12-23 21:49:52.624 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] open begin editor(PeriopSignal.PatientEditor.intraopPart("airway"))
+2026-12-23 21:49:54.891 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] push (pushed before: false)
+2026-12-23 21:49:54.967 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] path 0 -> 1
+2026-12-23 21:49:55.630 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] page appear intraopPart("airway")
+2026-12-23 21:49:56.927 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] root disappear
+2026-12-23 21:49:57.976 Df PeriopSignal[51216:1fdde] [org.periopsignal.app:shots] ready

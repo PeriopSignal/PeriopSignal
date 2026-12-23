@@ -1,9 +1,0 @@
-Timestamp               Ty Process[PID:TID]
-2026-12-23 21:03:47.237 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] root appear tab=preop
-2026-12-23 21:03:47.476 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] PatientView appear
-2026-12-23 21:03:53.368 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] open begin editor(PeriopSignal.PatientEditor.intraopPart("fluids"))
-2026-12-23 21:03:57.688 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] push (pushed before: false)
-2026-12-23 21:03:57.927 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] path 0 -> 1
-2026-12-23 21:03:59.080 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] page appear intraopPart("fluids")
-2026-12-23 21:04:01.519 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] root disappear
-2026-12-23 21:04:02.559 Df PeriopSignal[59064:241a5] [org.periopsignal.app:shots] ready
