@@ -9,7 +9,7 @@ struct PeriopSignalApp: App {
     @State private var store: PostStore
     @State private var speech: SpeechPlayer
     @State private var saved: SavedStore
-    @State private var read: ReadStore
+    @State private var readMarks: ReadStore
     @State private var account: AccountStore
     @State private var router = Router()
     @State private var refs: ReferenceStore
@@ -48,7 +48,7 @@ struct PeriopSignalApp: App {
         player.preferences = prefs
         _speech = State(initialValue: player)
         let s = SavedStore(), r = ReadStore(), f = FavoritesStore(), n = PaperNotes()
-        _saved = State(initialValue: s); _read = State(initialValue: r); _favorites = State(initialValue: f); _paperNotes = State(initialValue: n)
+        _saved = State(initialValue: s); _readMarks = State(initialValue: r); _favorites = State(initialValue: f); _paperNotes = State(initialValue: n)
         _account = State(initialValue: AccountStore(saved: s, read: r, favorites: f, notes: n))
         // Made here, not on first use: a button on a timer's notification can start the app with nothing on screen.
         let references = ReferenceStore(), cases = PatientStore()
@@ -63,7 +63,7 @@ struct PeriopSignalApp: App {
             RootView()
                 .environment(store)
                 .environment(saved)
-                .environment(read)
+                .environment(readMarks)
                 .environment(speech)
                 .environment(preferences)
                 .environment(router)
