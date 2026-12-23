@@ -18,6 +18,8 @@ struct QuickAddBar: View {
     /// The study of the page the bar sits on (1.12 follow-up, Ben, Nov 18): "EF 35, mod MR, RV nl" typed on the Echo page is the echo, with no
     /// cue. Nil on the tabs and on every page that is not one of the studies'.
     var study: CardioStudy? = nil
+    /// Goes up when the page asks for the keyboard here (the pinned +).
+    var focusRequest = 0
     private var tab: QuickAddTab { place.tab }
     private var compact: Bool { place.compact }
 
@@ -89,6 +91,7 @@ struct QuickAddBar: View {
             withAnimation(.snappy) { added = nil }
         }
         .onChange(of: text) { old, new in handle(old, new) }
+        .onChange(of: focusRequest) { _, _ in focused = true }
         .sheet(item: $sheet) { seed in
             PatientNoteSheet(initialText: seed.text, tab: tab, lowerPatient: place.patientLine, cardio: !place.handoff && !place.surgicalHistory, cardioPage: study) { n, before in
                 withAnimation(.snappy) {

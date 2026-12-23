@@ -58,6 +58,8 @@ struct AbxEntryRow: View {
         other ? IntraopAntibiotic.courseID(typedName, in: refs.caseTimers) : drug
     }
 
+    @FocusState private var doseFocused: Bool
+
     private var existing: AntibioticCourse? { courseID.isEmpty ? nil : record.timers.course(courseID) }
     private var child: Bool { CaseTimerEngine.isChild(record) }
 
@@ -128,6 +130,8 @@ struct AbxEntryRow: View {
         Haptics.light()
         drug = id
         if !canRemind { reminder = false }
+        // The next thing to type. The dose itself is never filled in.
+        if id != IntraopAntibiotic.otherName { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { doseFocused = true } }
     }
 
     private var doseRow: some View {
@@ -136,6 +140,7 @@ struct AbxEntryRow: View {
                 Text("Dose").font(PS.sys(size: 14, weight: .semibold)).foregroundStyle(PS.fg)
                 Spacer(minLength: 6)
                 TextField("Optional", text: $dose)
+                    .focused($doseFocused)
                     .font(PS.sys(size: 14.5)).foregroundStyle(PS.fg)
                     .multilineTextAlignment(.trailing)
                     .autocorrectionDisabled()

@@ -13,6 +13,10 @@ final class CaseTimerNotifier {
     static let shared = CaseTimerNotifier()
     static let prefix = "ps.timer."
 
+    /// The app's stores, for the buttons on a notification (set at launch, before anything is on screen).
+    weak var store: PatientStore?
+    weak var refs: ReferenceStore?
+
     private var signature = ""
     private var asked = false
 
@@ -65,7 +69,8 @@ final class CaseTimerNotifier {
             content.body = item.reminder.detail
             content.sound = .default
             content.threadIdentifier = "ps.timers"
-            content.userInfo = ["tab": "patient"]
+            content.categoryIdentifier = CaseTimerActions.Category(item.reminder.kind).rawValue
+            content.userInfo = Self.userInfo(caseID: item.caseID, reminderID: item.reminder.id, due: due)
             // Time Sensitive (breaking through Focus) needs that capability on the App ID; until it is added, .active.
             content.interruptionLevel = .active
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: due.timeIntervalSince(now), repeats: false)
@@ -90,5 +95,109 @@ final class CaseTimerNotifier {
             _ = try? Activity.request(attributes: CaseTimerActivityAttributes(), content: content)
         }
         #endif
+    }
+}
+
+// MARK: - The buttons on a notification (1.14)
+
+extension CaseTimerNotifier {
+    private static let given = "ps.timer.action.given", sent = "ps.timer.action.sent"
+    private static let value = "ps.timer.action.value", later = "ps.timer.action.later"
+    private static let queueKey = "ps.timer.queue"
+
+    static func userInfo(caseID: UUID, reminderID: String, due: Date) -> [String: Any] {
+        ["tab": "patient", "timerCase": caseID.uuidString, "timerID": reminderID, "timerDue": due.timeIntervalSinceReferenceDate]
+    }
+
+    /// At launch: which buttons each kind of reminder has. Logging asks for the phone to be unlocked (the cases cannot be read
+    /// before, and a pocket cannot log a dose); being reminded again does not.
+    static func registerButtons() {
+        let unlock: UNNotificationActionOptions = [.authenticationRequired]
+        let later = UNNotificationAction(identifier: Self.later, title: "Remind in 10 min", options: [])
+        let given = UNNotificationAction(identifier: Self.given, title: "Given now", options: unlock)
+        let sent = UNNotificationAction(identifier: Self.sent, title: "Sent now", options: unlock)
+        let act = UNTextInputNotificationAction(identifier: Self.value, title: "Log ACT", options: unlock,
+                                                textInputButtonTitle: "Log", textInputPlaceholder: "Seconds")
+        let glucose = UNTextInputNotificationAction(identifier: Self.value, title: "Log glucose", options: unlock,
+                                                    textInputButtonTitle: "Log", textInputPlaceholder: "mg/dL")
+        func category(_ c: CaseTimerActions.Category, _ first: UNNotificationAction) -> UNNotificationCategory {
+            UNNotificationCategory(identifier: c.rawValue, actions: [first, later], intentIdentifiers: [])
+        }
+        UNUserNotificationCenter.current().setNotificationCategories([
+            category(.given, given), category(.sent, sent), category(.act, act), category(.glucose, glucose),
+        ])
+    }
+
+    /// A tap on a timer's notification: what it asks for. nil: not one of these buttons (the notification itself was tapped).
+    static func request(action: String, text: String?, info: [AnyHashable: Any], now: Date = Date()) -> (request: CaseTimerRequest?, problem: String?)? {
+        guard let c = (info["timerCase"] as? String).flatMap(UUID.init(uuidString:)), let id = info["timerID"] as? String,
+              let due = info["timerDue"] as? Double else { return nil }
+        let kind: CaseTimerRequest.Kind
+        switch action {
+        case Self.given, Self.sent: kind = .done
+        case Self.later: kind = .later(minutes: CaseTimerActions.laterMinutes)
+        case Self.value:
+            guard let v = CaseTimerActions.number(text ?? "") else { return (nil, "“\(text ?? "")” is not a number.") }
+            kind = .value(v)
+        default: return nil
+        }
+        return (CaseTimerRequest(caseID: c, reminderID: id, due: Date(timeIntervalSinceReferenceDate: due), kind: kind, at: now), nil)
+    }
+
+    /// Carries a button out. The app may have been started in the background for it, with nothing on screen.
+    func perform(_ q: CaseTimerRequest, title: String) async {
+        guard let store, let data = refs?.caseTimers ?? CaseAntibiotics.current else { return }
+        switch store.apply(q, data: data) {
+        case .applied?:
+            store.flush()
+            sync(book: store.book, data: data)
+            await scheduling?.value
+        case .stale?:
+            break
+        case .refused(let why)?:
+            await tell("Not logged. " + why, title: title)
+        case nil:
+            // The phone is locked, so the cases cannot be read: kept, with the time of the tap, until the app opens.
+            queue(q)
+            if case .later(let minutes) = q.kind { await remindAgain(q, title: title, minutes: minutes) }
+            else { await tell("Not logged yet. Open Periop Signal to finish.", title: title) }
+        }
+    }
+
+    /// Buttons tapped while the cases could not be read (call once they can be).
+    func performQueued() {
+        guard let raw = UserDefaults.standard.data(forKey: Self.queueKey), let store, store.loaded,
+              let data = refs?.caseTimers ?? CaseAntibiotics.current else { return }
+        UserDefaults.standard.removeObject(forKey: Self.queueKey)
+        for q in (try? JSONDecoder().decode([CaseTimerRequest].self, from: raw)) ?? [] { _ = store.apply(q, data: data) }
+    }
+
+    private func queue(_ q: CaseTimerRequest) {
+        let old = UserDefaults.standard.data(forKey: Self.queueKey).flatMap { try? JSONDecoder().decode([CaseTimerRequest].self, from: $0) } ?? []
+        // A second tap on the same reminder replaces the first.
+        let list = old.filter { $0.caseID != q.caseID || $0.reminderID != q.reminderID } + [q]
+        UserDefaults.standard.set(try? JSONEncoder().encode(list), forKey: Self.queueKey)
+    }
+
+    private func remindAgain(_ q: CaseTimerRequest, title: String, minutes: Double) async {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.sound = .default
+        content.threadIdentifier = "ps.timers"
+        content.userInfo = Self.userInfo(caseID: q.caseID, reminderID: q.reminderID, due: q.due)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: minutes * 60, repeats: false)
+        try? await UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: Self.prefix + q.caseID.uuidString + "." + q.reminderID, content: content, trigger: trigger))
+    }
+
+    /// A dose the reader believes is logged must be: when it is not, it says so at once.
+    func tell(_ text: String, title: String) async {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = text
+        content.sound = .default
+        content.threadIdentifier = "ps.timers"
+        content.userInfo = ["tab": "patient"]
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "ps.timernote", content: content, trigger: nil))
     }
 }

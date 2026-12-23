@@ -336,9 +336,22 @@ struct IntraopAirwayCourse: View {
             }
             .padding(.horizontal, 14).padding(.vertical, 8)
             PatientTextField(label: "Tube", prompt: "e.g. 8.0 cuffed ETT (23 cm)", text: text(\.tube))
+            if !r.isChild, !PatientAirway.tubeIsLMA(r), !TubeEntry.isDoubleLumen(r.tube) {
+                tubeChips("Size", TubeEntry.sizes, on: TubeEntry.size(r.tube)) { TubeEntry.setting(size: $0, in: $1) }
+                tubeChips("Depth, cm", TubeEntry.depths, on: TubeEntry.depth(r.tube)) { TubeEntry.setting(depth: $0, in: $1) }
+            }
         }
         .padding(.leading, 6)
         .overlay(alignment: .leading) { Rectangle().fill(PS.line2).frame(width: 2).padding(.vertical, 6) }
+    }
+
+    /// One tap for the usual sizes and depths; anything else is typed above. Nothing is chosen beforehand.
+    private func tubeChips(_ label: String, _ options: [String], on: String?, _ set: @escaping (String, String) -> String) -> some View {
+        IntraopChoiceLine(label: label, options: options.map { (id: $0, label: $0) },
+                          selection: Binding(get: { on }, set: { v in
+                              guard let v else { return }
+                              patient.update(discrete: true) { $0.tube = set(v, $0.tube) }
+                          }))
     }
 
     @ViewBuilder private var lmaDetails: some View {
@@ -445,6 +458,27 @@ struct IntraopFluidsSection: View {
         Binding(get: { patient.record.fluids[id] }, set: { v in patient.update { $0.fluids[id] = v } })
     }
 
+    /// "+50 +100 +250": each tap adds to the total and is an Undo step of its own.
+    private func addRow(_ fl: PatientField, _ adds: [Double]) -> some View {
+        HStack(spacing: 8) {
+            Spacer(minLength: 0)
+            ForEach(adds, id: \.self) { q in
+                Button {
+                    Haptics.light()
+                    patient.update(discrete: true) { $0.fluids[fl.id] = BloodProducts.adding(q, to: $0.fluids[fl.id]) }
+                } label: {
+                    Text("+" + NumText.short(q)).font(PS.sys(size: 14.5, weight: .semibold)).foregroundStyle(PS.action)
+                        .frame(minWidth: 62, minHeight: 36)
+                        .background(PS.action.opacity(0.12), in: Capsule())
+                        .contentShape(Rectangle().inset(by: -4))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Add \(NumText.short(q)) \(fl.unit) of \(fl.label)")
+            }
+        }
+        .padding(.horizontal, 14).padding(.bottom, 10)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             BloodProductsGroup()
@@ -455,6 +489,7 @@ struct IntraopFluidsSection: View {
                         BloodStepperRow(label: fl.label, unit: fl.unit, step: step, limit: BloodProducts.fluidLimit, value: entry(fl.id))
                     } else {
                         PatientNumberField(label: fl.label, unit: fl.unit, value: entry(fl.id))
+                        if let adds = BloodProducts.outputAdds[fl.id] { addRow(fl, adds) }
                     }
                     if i < typed.count - 1 { Hairline().padding(.leading, 14) }
                 }

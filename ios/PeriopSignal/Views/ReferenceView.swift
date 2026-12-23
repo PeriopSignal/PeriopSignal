@@ -211,13 +211,15 @@ enum RefFolder: String, CaseIterable, Identifiable, Hashable {
 enum RefHomeSection: Hashable {
     /// The Emergency folder's row, alone in its own card.
     case emergency
+    /// The last tools opened, as one line of chips; listed once there are any.
+    case recents
     /// The starred tools; listed only while something is starred.
     case favorites
     /// The remaining folders, in `RefHomeSection.otherFolders` order.
     case folders
 
-    static func order(hasFavorites: Bool) -> [RefHomeSection] {
-        hasFavorites ? [.emergency, .favorites, .folders] : [.emergency, .folders]
+    static func order(hasFavorites: Bool, hasRecents: Bool = false) -> [RefHomeSection] {
+        [.emergency] + (hasRecents ? [.recents] : []) + (hasFavorites ? [.favorites] : []) + [.folders]
     }
 
     /// The folders under the favorites: every folder but Emergency, in the order the folders are declared.
@@ -285,6 +287,9 @@ struct ReferenceView: View {
     /// Passes a child's weight and age from the pediatric calculator to the local anesthetic one, once.
     @State private var handoff = PatientHandoff()
     @Environment(TipCenter.self) private var tips
+    @State private var recents = RecentTools()
+    /// The tool last shown and how deep in the path it was: the same one asked for again is brought back, not started over.
+    @State private var shown: (route: RefRoute, depth: Int)?
     /// The footer's ⓘ: how the tools work and when the content was reviewed (open in screenshots with -ps.evidence.open 1).
     @State private var footerInfo = LaunchSeed.bool("ps.evidence.open")
 
@@ -298,7 +303,7 @@ struct ReferenceView: View {
                     if searching {
                         ReferenceSearchResults(query: trimmed, path: $path) { ask = AskPrompt(question: trimmed) }
                     } else {
-                        ForEach(RefHomeSection.order(hasFavorites: !favorites.keys.isEmpty), id: \.self) { homeSection($0) }
+                        ForEach(RefHomeSection.order(hasFavorites: !favorites.keys.isEmpty, hasRecents: !recentItems.isEmpty), id: \.self) { homeSection($0) }
                         footer
                     }
                 }
@@ -320,6 +325,10 @@ struct ReferenceView: View {
                 destination(route).modifier(FavoriteToolbar(route: route))
                     // No tip ever shows on an emergency tool (a first open may be a real emergency).
                     .blocksTips(!TipSet.allowed(onRouteKey: route.key), id: "reference:" + route.key, in: tips)
+                    .onAppear {
+                        shown = (route, path.count)
+                        recents.opened(route)
+                    }
             }
             .navigationDestination(for: Post.self) { post in
                 DeepDiveView(post: post, onOpenPaper: { webLink = WebLink(url: $0) })
@@ -377,8 +386,37 @@ struct ReferenceView: View {
         guard let route = router.pendingRefRoute else { return }
         if case .quickref(let id) = route, refs.quickref(id) == nil { return }   // wait for the bundle
         router.pendingRefRoute = nil
+        // Asked for while it is open (a code is running, the checklist has ticks): it stays as it is.
+        if let s = shown, s.route == route, s.depth == path.count { return }
         path = NavigationPath()
         path.append(route)
+    }
+
+    // MARK: Recently used
+
+    /// Not the starred tools: they are just below.
+    private var recentItems: [RefItem] { recents.items(starred: favorites.keys) }
+
+    private var recentsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Eyebrow(text: "Recently used").padding(.leading, 2)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(recentItems) { item in
+                        Button { path.append(item.route) } label: {
+                            Label(item.title, systemImage: item.icon)
+                                .font(PS.sys(size: 14, weight: .medium)).foregroundStyle(PS.fg)
+                                .lineLimit(1)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: 44)
+                                .background(PS.surface, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .scrollClipDisabled()
+        }
     }
 
     // MARK: Favorites
@@ -400,6 +438,7 @@ struct ReferenceView: View {
     @ViewBuilder private func homeSection(_ section: RefHomeSection) -> some View {
         switch section {
         case .emergency: folderList([.emergency])
+        case .recents: recentsSection
         case .favorites: favoritesSection
         case .folders: folderList(RefHomeSection.otherFolders)
         }

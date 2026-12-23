@@ -11,9 +11,9 @@ struct PeriopSignalApp: App {
     @State private var saved = SavedStore()
     @State private var read = ReadStore()
     @State private var router = Router()
-    @State private var refs = ReferenceStore()
+    @State private var refs: ReferenceStore
     @State private var favorites = FavoritesStore()
-    @State private var patient = PatientStore()
+    @State private var patient: PatientStore
     @State private var inbox = PatientInbox()
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("ps.appearance") private var appearance: Appearance = .dark
@@ -45,6 +45,12 @@ struct PeriopSignalApp: App {
         player.rate = Float(prefs.speechRate)
         player.preferences = prefs
         _speech = State(initialValue: player)
+        // Made here, not on first use: a button on a timer's notification can start the app with nothing on screen.
+        let references = ReferenceStore(), cases = PatientStore()
+        _refs = State(initialValue: references)
+        _patient = State(initialValue: cases)
+        CaseTimerNotifier.shared.store = cases
+        CaseTimerNotifier.shared.refs = references
     }
 
     var body: some Scene {
@@ -72,6 +78,12 @@ struct PeriopSignalApp: App {
                 }
                 .onReceive(NotificationCenter.default.publisher(for: AppDelegate.openPostNotification)) { note in
                     if let id = note.userInfo?["postID"] as? String { router.open(postID: id) }
+                    else if let id = (note.userInfo?["timerCase"] as? String).flatMap(UUID.init(uuidString:)), patient.cases.contains(where: { $0.id == id }) {
+                        // A case timer: that case's timers, where it is logged.
+                        patient.selectCase(id)
+                        router.selectedTab = .reference
+                        router.pendingRefRoute = .caseTimers
+                    }
                     else if let tab = note.userInfo?["tab"] as? String {
                         if tab == "saved" { router.showSaved() }
                         else if let t = Router.Tab(rawValue: tab == "guidelines" ? "reference" : tab) { router.selectedTab = t }
@@ -80,6 +92,7 @@ struct PeriopSignalApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
                         patient.refresh()
+                        CaseTimerNotifier.shared.performQueued()
                         CaseTimerNotifier.shared.sync(book: patient.book, data: refs.caseTimers)
                         Task { await store.refreshIfStale() }
                         Task { await refs.refreshIfStale() }
@@ -148,6 +161,14 @@ final class Router {
         openSaved = true
     }
 
+    /// An emergency tool asked for from outside the app (EmergencyWatch).
+    func open(_ tool: EmergencyTool) {
+        guard let route = RefRoute(key: tool.routeKey) else { return }
+        showWelcome = false
+        selectedTab = .reference
+        pendingRefRoute = route
+    }
+
     func open(postID: String) {
         selectedTab = .feed
         pendingPostID = postID
@@ -160,6 +181,9 @@ final class Router {
         case "post":
             if let id = parts.first { open(postID: id) }
         case "saved": showSaved()
+        case "emergency":
+            // periopsignal://emergency/acls: the widgets.
+            EmergencyRequest.shared.tool = parts.first.flatMap { EmergencyTool(rawValue: $0) }
         case "patient", "mypatient": selectedTab = .patient
         case "guidelines", "reference": selectedTab = .reference
         case "calculator", "score", "tool":
@@ -185,12 +209,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         PushBridge.configure()
         UNUserNotificationCenter.current().delegate = self
+        CaseTimerNotifier.registerButtons()
         NotificationManager.shared.registerBackgroundTask()
         NotificationManager.shared.scheduleRefresh()
         if NotificationManager.shared.enabled {
             application.registerForRemoteNotifications()
         }
         return true
+    }
+
+    /// The actions under the app's icon: one it was opened with comes here, one chosen later goes to the scene's delegate.
+    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        HomeQuickAction.open(options.shortcutItem)
+        let c = UISceneConfiguration(name: nil, sessionRole: session.role)
+        if session.role == .windowApplication { c.delegateClass = QuickActionSceneDelegate.self }
+        return c
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -209,10 +242,18 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let info = response.notification.request.content.userInfo
+        let title = response.notification.request.content.title
+        if let asked = await CaseTimerNotifier.request(action: response.actionIdentifier, text: (response as? UNTextInputNotificationResponse)?.userText, info: info) {
+            if let q = asked.request { await CaseTimerNotifier.shared.perform(q, title: title) }
+            else if let problem = asked.problem { await CaseTimerNotifier.shared.tell("Not logged. " + problem, title: title) }
+            return
+        }
         if let id = info["postID"] as? String {
             NotificationCenter.default.post(name: Self.openPostNotification, object: nil, userInfo: ["postID": id])
         } else if let tab = info["tab"] as? String {
-            NotificationCenter.default.post(name: Self.openPostNotification, object: nil, userInfo: ["tab": tab])
+            var u: [String: String] = ["tab": tab]
+            if let c = info["timerCase"] as? String { u["timerCase"] = c }
+            NotificationCenter.default.post(name: Self.openPostNotification, object: nil, userInfo: u)
         }
     }
 }

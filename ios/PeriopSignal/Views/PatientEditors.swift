@@ -673,6 +673,12 @@ struct PatientEditorView: View {
             toggleRow("No notable events", nil, bind(\.noEvents))
             if !r.noEvents {
                 PatientTextField(label: "What happened", prompt: "Hypotension, arrhythmia, bronchospasm, bleeding…", text: bind(\.events))
+                Button {
+                    Haptics.light()
+                    patient.update(discrete: true) { $0.events = EventEntry.stamped($0.events, now: Date()) }
+                } label: { Label("Add the time now", systemImage: "clock") }
+                    .buttonStyle(GhostButtonStyle())
+                    .padding(.horizontal, 14).padding(.bottom, 12)
             }
         }
         // 1.11 (P1-10): how the airway is left (airwayAtEnd) is recorded once, in the Airway Course's "At handoff" row (and

@@ -107,6 +107,29 @@ final class PatientStore {
         scheduleSave()
     }
 
+    /// A button on a case timer's notification, for whichever case it belongs to; an Undo step in that case. nil: the cases
+    /// cannot be read (the phone is locked).
+    func apply(_ q: CaseTimerRequest, data: CaseTimerData, now: Date = Date()) -> CaseTimerActions.Outcome? {
+        if !loaded { reload() }
+        guard loaded else { return nil }
+        guard let old = book.cases.first(where: { $0.id == q.caseID })?.record else { return .stale }
+        var r = old
+        let outcome = CaseTimerActions.apply(q, to: &r, data: data)
+        guard outcome == .applied, r != old else { return outcome }
+        if q.caseID == book.currentID {
+            update(discrete: true, now: now) { $0 = r }
+        } else {
+            r.updated = now
+            history.willChange(old, case: q.caseID, discrete: true, now: now)
+            updateBook { b in
+                guard let i = b.cases.firstIndex(where: { $0.id == q.caseID }) else { return }
+                b.cases[i].record = r
+                b.cases[i].updated = now
+            }
+        }
+        return outcome
+    }
+
     /// The next change is a step of its own: for a chip, toggle or stepper that writes through a binding. It lapses
     /// after a second if no change follows (a control that edits something other than the patient).
     func markDiscrete(now: Date = Date()) {

@@ -61,6 +61,8 @@ struct PatientPinnedRow: View {
     @Environment(PatientStore.self) private var patient
     var tab: PatientTab
     var select: (PatientTab) -> Void
+    /// To the quick-add bar, with the keyboard up (1.14): from anywhere on the tab, one tap to type.
+    var add: (() -> Void)? = nil
 
     private let tabIcon: CGFloat = 12.5
 
@@ -71,11 +73,27 @@ struct PatientPinnedRow: View {
         ViewThatFits(in: .horizontal) {
             // Icon and word on each tab button, while the cases keep at least 84 pt (the chips scroll sideways): a 375-pt phone
             // has 335 pt between the gutters, and the three buttons take about 225 of them.
-            HStack(spacing: 8) { cases(ideal: several ? 176 : 84); tabs(words: !several, currentWord: true).fixedSize() }
+            HStack(spacing: 8) { addButton; cases(ideal: several ? 176 : 84); tabs(words: !several, currentWord: true).fixedSize() }
+            // Beside the + on a narrow phone: the word stays on the tab showing only.
+            HStack(spacing: 8) { addButton; cases(ideal: 84); tabs(words: false, currentWord: true).fixedSize() }
             // A large text size: the icons alone (VoiceOver still says the full names).
-            HStack(spacing: 8) { cases(ideal: 84); tabs(words: false).fixedSize() }
+            HStack(spacing: 8) { addButton; cases(ideal: 84); tabs(words: false).fixedSize() }
         }
         .frame(height: PatientPinned.rowHeight)
+    }
+
+    @ViewBuilder private var addButton: some View {
+        if let add {
+            Button { Haptics.light(); add() } label: {
+                Image(systemName: "plus").font(PS.sys(size: 15, weight: .bold)).foregroundStyle(PS.accentFg)
+                    .frame(width: 34, height: 34)
+                    .background(PS.action, in: Circle())
+                    .contentShape(Rectangle().inset(by: -5))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Quick add")
+            .accessibilityHint("Goes to the quick-add line with the keyboard up")
+        }
     }
 
     // MARK: Cases
