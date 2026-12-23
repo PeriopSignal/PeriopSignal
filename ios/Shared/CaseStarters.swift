@@ -3,7 +3,7 @@ import Foundation
 // Case starters (1.14): one tap for a usual operation. A starter adds the operation (which fills the planned anesthetic and
 // the risk inputs, as choosing it does) and what the heparin is for. Its timers start with a second tap, in the room, so a
 // case set up the evening before does not send a reminder in the night. No drug, dose or line is written.
-// The list is in reference.json ("caseStarters") and is hidden in the released app until it carries "reviewed".
+// The list is in reference.json ("caseStarters"), approved 2026-12-23; without "reviewed" the released app hides it.
 
 struct CaseStarterData: Codable, Hashable {
     struct Check: Codable, Hashable { var id: String; var minutes: Double }

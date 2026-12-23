@@ -77,10 +77,30 @@ final class F114CaseTests: XCTestCase {
 
     // MARK: Case starters
 
-    func testEveryStarterIsWholeAndHiddenUntilReviewed() throws {
+    func testEveryStarterIsWholeAndMatchesTheApprovedList() throws {
         let b = try bundle()
         let d = try XCTUnwrap(b.caseStarters), t = try XCTUnwrap(b.caseTimers)
-        XCTAssertNil(d.reviewed, "Ben has not approved the list")
+        // The list as approved on 2026-12-23. A change to it needs a new approval, and a new date.
+        XCTAssertEqual(d.reviewed, "2026-12-23")
+        XCTAssertEqual(d.starters.map { s in
+            s.name + "|" + (s.heparin ?? "") + "|" + s.checks.map { $0.id + " " + NumText.short($0.minutes) }.joined(separator: ", ")
+        }, [
+            "CABG on pump|bypass|abg 30, glucose 30",
+            "Off-pump CABG|offpump|abg 60, glucose 60",
+            "AVR|bypass|abg 30, glucose 30",
+            "MVR|bypass|abg 30, glucose 30",
+            "LVAD|bypass|abg 30, glucose 30",
+            "Heart transplant|bypass|abg 30, glucose 30",
+            "TAVR|tavr|",
+            "Lung transplant||abg 60, glucose 60",
+            "Liver transplant||abg 60, glucose 60, coag 60",
+            "Open AAA|vascular|abg 60",
+            "Carotid|vascular|",
+            "VATS lobectomy||",
+            "Cesarean||",
+        ])
+        DraftGate.update(from: b)
+        XCTAssertFalse(DraftGate.isDraft("caseStarters"), "shown in the released app")
         for s in d.starters {
             var r = PatientRecord()
             CaseStarters.apply(s, to: &r, timers: t)

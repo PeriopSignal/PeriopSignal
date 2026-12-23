@@ -24,7 +24,7 @@ final class CaseTimersTests: XCTestCase {
         XCTAssertEqual(d.reviewed, "2026-11-03", "signed off in the review doc")
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "reference", withExtension: "json"))
         DraftGate.update(from: try ReferenceLoader.decode(try Data(contentsOf: url)))
-        XCTAssertEqual(DraftGate.released, ["caseTimers", "mtp", "mcs", "tee"])
+        XCTAssertEqual(DraftGate.released, ["caseTimers", "mtp", "mcs", "tee", "caseStarters"])
         XCTAssertFalse(DraftGate.isDraft("caseTimers"))
         XCTAssertFalse(d.sources.isEmpty)
         for s in d.sources { XCTAssertTrue(s.url.hasPrefix("https://"), s.id) }

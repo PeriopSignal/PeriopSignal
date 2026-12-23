@@ -76,7 +76,7 @@ Without this, the app still alerts through background refresh (iOS decides the t
 |---|---|---|
 | Emergency tools in one tap | Widgets, Control Center, Siri and Shortcuts | ACLS, MTP, LAST, MH |
 | *Given now* / *Remind in 10 min* | Case-timer alerts | *Given now* records what the button in the app records |
-| Case starters | Empty patient, then *Start the usual timers* | Draft: hidden in TestFlight until `caseStarters.reviewed` in `reference.json` has a date |
+| Case starters | Empty patient, then *Start the usual timers* | Approved 2026-12-23. A change to the list needs a new approval and a new date in `caseStarters.reviewed` |
 | Papers for this case | Bottom of Preoperative | At most three, matched to the operation |
 | Case log | More → Case log | Off until turned on; no patient details; not backed up |
 | Notes on a paper | Any deep dive | 280 characters |
