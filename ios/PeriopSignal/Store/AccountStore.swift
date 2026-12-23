@@ -55,7 +55,9 @@ final class AccountStore {
         func ids(_ kind: String) -> [String] { p.keys.filter { $0.hasPrefix(kind) }.map { String($0.dropFirst(2)) } }
         saved.replace(Set(ids("s:")))
         read.replace(Set(ids("r:")))
-        let starred = ids("f:").sorted { (p["f:" + $0]?.time ?? 0, $0) < (p["f:" + $1]?.time ?? 0, $1) }
+        let starred = p.filter { $0.key.hasPrefix("f:") }.sorted { a, b in
+            a.value.time == b.value.time ? a.key < b.key : a.value.time < b.value.time
+        }.map { String($0.key.dropFirst(2)) }
         // The order on this phone stays; a tool starred elsewhere goes to the end.
         favorites.replace(favorites.keys.filter(starred.contains) + starred.filter { !favorites.keys.contains($0) })
         var n: [String: String] = [:]

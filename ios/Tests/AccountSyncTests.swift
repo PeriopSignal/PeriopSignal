@@ -51,7 +51,9 @@ final class AccountSyncTests: XCTestCase {
 
     func testThereIsNoSignInUntilItIsSetUp() throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "reference", withExtension: "json"))
-        XCTAssertNil(try JSONDecoder().decode(ReferenceBundle.self, from: Data(contentsOf: url)).account)
+        // Null until docs/ACCOUNTS.md is done; then it has to be complete.
+        if let set = try JSONDecoder().decode(ReferenceBundle.self, from: Data(contentsOf: url)).account { XCTAssertTrue(set.usable) }
+        XCTAssertFalse(AccountConfig(apiKey: "", projectId: "p", apple: true).usable)
         XCTAssertFalse(AccountConfig(apiKey: "k", projectId: "p", apple: nil, googleClientID: "g").usable, "Google is not offered without Apple")
     }
 
