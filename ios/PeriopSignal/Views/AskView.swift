@@ -166,6 +166,13 @@ struct AskView: View {
         #if DEBUG
         if let preset { applyPreset(preset); return }
         #endif
+        // Opened right at launch: the quick references and the proxy's address are read from the reference file first.
+        var waits = 0
+        while refs.bundle == nil, waits < 30, !Task.isCancelled {
+            waits += 1
+            try? await Task.sleep(nanoseconds: 100_000_000)
+        }
+        guard !Task.isCancelled else { return }
         let chosen = force ?? AskEngine.backend(endpoint: refs.askEndpoint, preferOnDevice: prefs.askOnDevice)
         backend = chosen
         // Cut to what this route can take, so the list below is exactly what the model is given (also when the route changes).

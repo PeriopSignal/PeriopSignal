@@ -52,6 +52,9 @@ final class PatientBoxes {
 
     // MARK: Reading
 
+    /// Set to fold; it does while it holds a value (`isCollapsed`, for a caller that has the box's summary already).
+    func isFolded(_ box: PatientBox) -> Bool { enabled && state.collapsed.contains(box) }
+
     func isCollapsed(_ box: PatientBox, _ r: PatientRecord) -> Bool { enabled && state.isCollapsed(box, r) }
 
     // MARK: Events
@@ -179,7 +182,7 @@ struct PatientBoxCard<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             // Where the tab scrolls to keep this box where it is when the ones above it fold.
             Color.clear.frame(height: 0).id(PatientBoxes.pinID(box))
-            if boxes.isCollapsed(box, r) {
+            if boxes.isFolded(box), summary.holdsValue {
                 PatientBoxSummaryCard(title: box.title, lines: summary.lines, showsTitle: !box.repeatsSectionTitle) { boxes.touch(box, patient.record) }
             } else {
                 // A tap anywhere in the box, on top of what the tap does there, counts as working in this box.

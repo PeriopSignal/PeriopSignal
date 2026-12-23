@@ -28,6 +28,8 @@ final class CaseTimerNotifier {
         }
     }
 
+    private var scheduling: Task<Void, Never>?
+
     func sync(book: PatientCaseBook, data: CaseTimerData?, now: Date = Date()) {
         // No data yet (it is still loading at launch): the reminders already set stand until it is there.
         guard PatientTips.launch == .normal, let data else { return }
@@ -40,7 +42,14 @@ final class CaseTimerNotifier {
         guard sig != signature else { return }
         signature = sig
         let timed = items.filter { $0.reminder.due != nil }
-        Task { await schedule(timed, now: now) }
+        // One at a time, the newest last: two at once could each put back a reminder the other had just removed.
+        let previous = scheduling
+        previous?.cancel()
+        scheduling = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
+            await schedule(timed, now: now)
+        }
         updateActivity(timed)
     }
 
@@ -49,6 +58,7 @@ final class CaseTimerNotifier {
         let old = await c.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefix) }
         c.removePendingNotificationRequests(withIdentifiers: old)
         for item in items {
+            if Task.isCancelled { return }   // a newer list replaces this one
             guard let due = item.reminder.due, due.timeIntervalSince(now) > 5 else { continue }
             let content = UNMutableNotificationContent()
             content.title = item.caseLabel + " · " + item.reminder.title + " due"

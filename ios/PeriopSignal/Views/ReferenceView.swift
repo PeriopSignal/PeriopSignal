@@ -426,6 +426,7 @@ struct ReferenceView: View {
 /// the top, as the other wrapping rows (`QuickRefRow`, `GuidelineRow`) do, so the wrapped text keeps the row's full width and the
 /// chevron never sits in the middle of a three-line summary.
 struct RefFolderRow: View {
+    @Environment(ReferenceStore.self) private var refs
     var folder: RefFolder
 
     private var count: some View {
@@ -452,6 +453,8 @@ struct RefFolderRow: View {
     }
 
     var body: some View {
+        // Which tools a folder holds depends on the reference file, which is read just after launch.
+        let _ = refs.bundle != nil
         Group {
             if folder.summaryLineLimit == nil {
                 HStack(alignment: .top, spacing: 14) {
@@ -492,6 +495,7 @@ struct FolderView: View {
     @Binding var path: NavigationPath
 
     var body: some View {
+        let _ = refs.bundle != nil   // as in RefFolderRow
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 TileGrid(items: folder.items) { item in

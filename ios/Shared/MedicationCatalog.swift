@@ -502,7 +502,8 @@ extension MedicationCatalog {
     /// The list in the order it is shown and told: antibiotics, cardiovascular, then the rest, each group in the order
     /// entered.
     static func ordered(_ meds: [PatientMed]) -> [PatientMed] {
-        MedGroup.allCases.flatMap { g in meds.filter { group(of: $0) == g } }
+        let tagged = meds.map { (group: group(of: $0), med: $0) }
+        return MedGroup.allCases.flatMap { g in tagged.filter { $0.group == g }.map(\.med) }
     }
 }
 

@@ -202,8 +202,7 @@ struct FeedHeader: View {
     var onSearch: () -> Void
 
     private var dateText: String {
-        let f = DateFormatter(); f.locale = Locale(identifier: "en_US"); f.dateFormat = "EEEE, MMMM d"
-        return f.string(from: Date())
+        Date().formatted(Date.FormatStyle(locale: Locale(identifier: "en_US")).weekday(.wide).month(.wide).day())
     }
 
     var body: some View {

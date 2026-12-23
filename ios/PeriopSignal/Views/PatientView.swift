@@ -59,6 +59,8 @@ struct PatientView: View {
     @State private var noteResult: NoteResult?
     /// A patient from a colleague was just opened (true when it replaced another, which Undo brings back).
     @State private var received: Bool?
+    /// The case the received patient is in: the banner shows on that case only.
+    @State private var receivedIn: UUID?
     /// The jump bar has scrolled under the top of the tab, so its pinned copy shows.
     @State private var jumpPinned = false
     /// 1.12 (note 10): the case row and the tab control have scrolled under the bar, so the slim pinned row shows.
@@ -115,12 +117,17 @@ struct PatientView: View {
                         }
                         .background(tabsReader)
                         if let n = noteResult { noteBanner(n) }
-                        if let replaced = received { receivedBanner(replaced) }
-                        switch tab {
-                        case .preop: preop(proxy)
-                        case .intraop: intraop(proxy)
-                        case .summary: summary
+                        if let replaced = received, receivedIn == patient.currentCase.id { receivedBanner(replaced) }
+                        // Built anew for each case and patient: a line typed but not added, or a handoff block open for
+                        // editing, never carries over to the next patient and gets filed there.
+                        VStack(alignment: .leading, spacing: 16) {
+                            switch tab {
+                            case .preop: preop(proxy)
+                            case .intraop: intraop(proxy)
+                            case .summary: summary
+                            }
                         }
+                        .caseScoped()
                         EvidenceNote("Kept on this phone, with no name or record number, until you clear it. Not backed up; it leaves the phone only if you send it.", title: "Kept on this phone")
                             .padding(.horizontal, 2)
                     }
@@ -230,6 +237,7 @@ struct PatientView: View {
                         withAnimation(.snappy) {
                             noteResult = nil
                             received = replaced
+                            receivedIn = patient.currentCase.id
                         }
                     }
                     .environment(patient)

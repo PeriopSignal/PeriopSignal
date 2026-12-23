@@ -251,8 +251,6 @@ final class PostStore {
         return posts.filter { $0.addedAt == d }.sorted { ($0.impact, $0.date) > ($1.impact, $1.date) }
     }
 
-    var latestBatchIsToday: Bool { latestBatchDate == PSDate.today }
-
     /// Counts for the Sunday / Monday "this week" line.
     var weekSummary: (posts: Int, landmark: Int, topTopics: [(String, Int)]) {
         let week = addedThisWeek

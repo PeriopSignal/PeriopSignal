@@ -135,7 +135,7 @@ struct AirwayGuideView: View {
             if plan == .awake {
                 Text("Difficult intubation is suspected together with " + awakeReasons + ".").font(PS.sys(size: 13.5)).foregroundStyle(PS.fg2).fixedSize(horizontal: false, vertical: true)
             }
-            checklistBlock(steps, key: "plan", title: "Plan Checklist", tint: tone)
+            checklistBlock(steps, key: "plan-\(plan)", title: "Plan Checklist", tint: tone)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -174,7 +174,11 @@ struct AirwayGuideView: View {
                 HStack(spacing: 10) {
                     Button {
                         Haptics.light()
-                        withAnimation(.snappy) { attempts += 1 }
+                        withAnimation(.snappy) {
+                            attempts += 1
+                            // The list is gone through again before every attempt.
+                            done = done.filter { !$0.hasPrefix("room-") }
+                        }
                     } label: { Text("Attempt failed") }.buttonStyle(CapsuleButtonStyle(prominent: true))
                     Button {
                         Haptics.light()

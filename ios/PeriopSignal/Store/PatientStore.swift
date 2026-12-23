@@ -123,8 +123,11 @@ final class PatientStore {
     /// Steps back one change in the current case.
     func undo() {
         if !loaded { reload() }
+        let otherPatient = history.topIsOtherPatient(book.currentID)
         guard let previous = history.pop(book.currentID) else { syncUndo(); return }
         record = previous
+        // The patient before a Clear or a received one is back: an open calculator fills for them again.
+        if otherPatient { patientEpoch += 1 }
         cleared = nil
         replaced = nil
         syncUndo()
@@ -147,7 +150,7 @@ final class PatientStore {
         if !loaded { reload() }
         var r = incoming
         r.updated = Date()
-        history.willChange(record, case: book.currentID, discrete: true)
+        history.willChange(record, case: book.currentID, discrete: true, otherPatient: true)
         replaced = record.isEmpty ? nil : record
         cleared = nil
         record = r
@@ -169,7 +172,7 @@ final class PatientStore {
     func clear() {
         guard !record.isEmpty else { return }
         saveTask?.cancel()
-        history.willChange(record, case: book.currentID, discrete: true)
+        history.willChange(record, case: book.currentID, discrete: true, otherPatient: true)
         cleared = record
         replaced = nil
         record = PatientRecord()

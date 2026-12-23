@@ -236,8 +236,9 @@ struct BriefPanel: View {
     @State private var copied = false
 
     private var record: PatientRecord { patient.record }
-    private var all: [SummaryBlock] { PatientBriefs.blocks(kind, record) }
-    private var shown: [SummaryBlock] {
+    /// Works through the whole record: `body` asks once and hands the blocks on.
+    private var generated: [SummaryBlock] { PatientBriefs.blocks(kind, record) }
+    private func shown(_ all: [SummaryBlock]) -> [SummaryBlock] {
         guard !startAt.isEmpty, let i = all.firstIndex(where: { ($0.label ?? "").lowercased().hasPrefix(startAt.lowercased()) }) else { return all }
         return Array(all[i...])
     }
@@ -254,7 +255,7 @@ struct BriefPanel: View {
 
     /// Share (1.12, Ben): the menu offers "Share as picture" first (the summary as it looks, ONE white picture at phone width), then PDF and
     /// Text only (the text and its footer, as Share sent before). Copy stays plain text.
-    private var shareMenu: some View {
+    private func shareMenu(_ all: [SummaryBlock]) -> some View {
         Menu {
             ForEach(BriefShareFormat.allCases, id: \.self) { f in
                 Button { share(f) } label: { Label(f.title, systemImage: f.icon) }
@@ -274,6 +275,7 @@ struct BriefPanel: View {
 
     /// Draws the summary in the chosen form and opens the share sheet with it (rendering runs on the main actor).
     private func share(_ format: BriefShareFormat) {
+        let all = generated
         let ctx = BriefPages.Context(record: record, refs: refs, patient: patient, figure: refs.bundle?.regional?.figure)
         switch format {
         case .image:
@@ -286,6 +288,8 @@ struct BriefPanel: View {
     }
 
     var body: some View {
+        let all = generated
+        let shown = self.shown(all)
         VStack(alignment: .leading, spacing: 12) {
             if !Self.regenerateOnTitleLine(kind) {
                 HStack(alignment: .firstTextBaseline) {
@@ -315,7 +319,7 @@ struct BriefPanel: View {
                 .font(PS.sys(size: 12)).foregroundStyle(PS.fg3).fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 2)
             HStack(spacing: 10) {
-                shareMenu
+                shareMenu(all)
                 Button { HandoffShare.copy(blocks: all); copied.toggle() } label: {
                     Label("Copy", systemImage: "doc.on.doc").frame(maxWidth: .infinity)
                 }

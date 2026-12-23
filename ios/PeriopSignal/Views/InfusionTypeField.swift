@@ -17,7 +17,7 @@ struct InfusionTypeField: View {
     static let placeholder = "Type a drip, e.g. norepi 0.05"
 
     private var reading: InfusionEntry.Reading { InfusionEntry.read(text, choices: choices) }
-    private var addable: [InfusionEntry.Item] { reading.items.filter { !dropped.contains($0.id) && canAdd($0) } }
+    private func addable(_ r: InfusionEntry.Reading) -> [InfusionEntry.Item] { r.items.filter { !dropped.contains($0.id) && canAdd($0) } }
 
     private func canAdd(_ it: InfusionEntry.Item) -> Bool {
         if case .recorded = InfusionEntry.status(it, in: patient.record[keyPath: list]) { return false }
@@ -26,6 +26,7 @@ struct InfusionTypeField: View {
 
     var body: some View {
         let r = reading
+        let adds = addable(r).count
         let suggestions = InfusionEntry.suggestions(text)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
@@ -41,10 +42,10 @@ struct InfusionTypeField: View {
                     .submitLabel(.done)
                     .onSubmit(add)
                     .accessibilityLabel("Type a drip")
-                if !addable.isEmpty {
-                    Button(action: add) { Text("Add \(addable.count)") }
+                if adds > 0 {
+                    Button(action: add) { Text("Add \(adds)") }
                         .buttonStyle(CapsuleButtonStyle.patientAction())
-                        .accessibilityLabel("Add \(addable.count) infusion\(addable.count == 1 ? "" : "s")")
+                        .accessibilityLabel("Add \(adds) infusion\(adds == 1 ? "" : "s")")
                 } else if !text.isEmpty {
                     Button { withAnimation(.snappy) { clear() } } label: {
                         Image(systemName: "xmark.circle.fill").font(PS.sys(size: 17)).foregroundStyle(PS.fg3)
@@ -101,7 +102,7 @@ struct InfusionTypeField: View {
 
     /// Files the chips shown and not left out, as one step in the store's Undo history.
     private func add() {
-        let items = addable
+        let items = addable(reading)
         guard !items.isEmpty else { return Haptics.light() }
         patient.update(discrete: true) { InfusionEntry.apply(items, to: &$0[keyPath: list]) }
         Haptics.success()
