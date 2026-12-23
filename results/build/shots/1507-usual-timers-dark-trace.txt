@@ -1,0 +1,6 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-23 21:03:16.083 Df PeriopSignal[58199:238f7] [org.periopsignal.app:shots] root appear tab=intraop
+2026-12-23 21:03:16.135 Df PeriopSignal[58199:238f7] [org.periopsignal.app:shots] PatientView appear
+2026-12-23 21:03:17.640 Df PeriopSignal[58199:238f7] [org.periopsignal.app:shots] scroll begin usualtimers key=-
+2026-12-23 21:03:21.987 Df PeriopSignal[58199:238f7] [org.periopsignal.app:shots] scroll settled after 4 s
+2026-12-23 21:03:21.987 Df PeriopSignal[58199:238f7] [org.periopsignal.app:shots] ready
