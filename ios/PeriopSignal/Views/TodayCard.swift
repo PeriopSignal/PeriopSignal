@@ -60,7 +60,7 @@ struct TodayHero: View {
     }
 
     /// Listening time: the recordings' real length where they exist, ~165 words a minute otherwise.
-    private static func minutes(_ posts: [Post]) -> Int {
+    @MainActor private static func minutes(_ posts: [Post]) -> Int {
         max(1, Int((posts.reduce(0) { $0 + SpeechPlayer.seconds(for: $1) } / 60).rounded()))
     }
 }
