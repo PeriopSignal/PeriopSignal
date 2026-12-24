@@ -250,9 +250,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let info = response.notification.request.content.userInfo
-        let title = response.notification.request.content.title
+        let title = response.notification.request.content.title, category = response.notification.request.content.categoryIdentifier
         if let asked = await CaseTimerNotifier.request(action: response.actionIdentifier, text: (response as? UNTextInputNotificationResponse)?.userText, info: info) {
-            if let q = asked.request { await CaseTimerNotifier.shared.perform(q, title: title) }
+            if let q = asked.request { await CaseTimerNotifier.shared.perform(q, title: title, category: category) }
             else if let problem = asked.problem { await CaseTimerNotifier.shared.tell("Not logged. " + problem, title: title) }
             return
         }
