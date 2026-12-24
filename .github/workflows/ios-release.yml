@@ -153,7 +153,7 @@ jobs:
               if [ -n "${{ inputs.group }}" ]; then echo; echo "The *TestFlight group* job below waits for that, submits the build for beta review and adds it to the **${{ inputs.group }}** group."; fi
               if [ -f ios/build/export/DistributionSummary.plist ]; then
                 echo; echo "Entitlements signed into the upload:"; echo '```'
-                plutil -convert xml1 -o - ios/build/export/DistributionSummary.plist | grep -E "aps-environment|ubiquity-kvstore|application-identifier|<string>(production|development)</string>" | head -20
+                plutil -convert xml1 -o - ios/build/export/DistributionSummary.plist | grep -E "aps-environment|applesignin|ubiquity-kvstore|application-identifier|<string>(production|development)</string>" | head -20
                 echo '```'
               fi
             elif [ "${{ steps.secrets.outputs.ready }}" != "true" ]; then
@@ -181,7 +181,8 @@ jobs:
           git config user.name "periop-signal-ci"
           git config user.email "ci@periopsignal.invalid"
           if git fetch origin "$RESULTS_BRANCH" 2>/dev/null; then
-            git checkout -B "$RESULTS_BRANCH" "origin/$RESULTS_BRANCH"
+            # -f: earlier steps change tracked files (the entitlements), which would stop the switch.
+            git checkout -f -B "$RESULTS_BRANCH" "origin/$RESULTS_BRANCH"
           else
             git checkout --orphan "$RESULTS_BRANCH"
             git rm -rf --cached . >/dev/null 2>&1 || true
