@@ -153,7 +153,7 @@
         <div class="sheet-actions"><button class="btn" data-acc="sync">Sync now</button><button class="btn" data-acc="out">Sign out</button><button class="btn" data-acc="delete">Delete account</button></div>`;
     } else {
       el.innerHTML = `<p>Your saved papers, notes, read marks and starred tools, on this site and in the app. Use the same button on both.</p>
-        <div class="acc-btns">${C.apple ? `<button class="btn acc apple" data-acc="apple.com">${MARK.apple} Sign in with Apple</button>` : ''}<button class="btn acc" data-acc="google.com">${MARK.google} Sign in with Google</button></div>
+        <div class="acc-btns">${C.appleSignIn ? `<button class="btn acc apple" data-acc="apple.com">${MARK.apple} Sign in with Apple</button>` : ''}<button class="btn acc" data-acc="google.com">${MARK.google} Sign in with Google</button></div>
         <p class="authors-basis" role="status">${F.esc(last)}</p>`;
     }
   }

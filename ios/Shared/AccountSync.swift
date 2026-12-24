@@ -10,11 +10,12 @@ struct AccountConfig: Codable, Hashable {
     var projectId: String
     var authDomain: String?
     /// Sign in with Apple is set up (docs/ACCOUNTS.md). Google is offered only beside it (App Review guideline 4.8).
-    var apple: Bool?
+    /// Called "apple" in 1.14.0, which is not signed for it and downloads this file too: "apple" must stay out of it.
+    var appleSignIn: Bool?
     /// The iOS client ID of the same Google project.
     var googleClientID: String?
 
-    var usable: Bool { !apiKey.isEmpty && !projectId.isEmpty && apple == true }
+    var usable: Bool { !apiKey.isEmpty && !projectId.isEmpty && appleSignIn == true }
 }
 
 enum AccountSync {

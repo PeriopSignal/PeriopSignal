@@ -62,7 +62,7 @@ struct AccountWatch: ViewModifier {
             .onChange(of: refs.bundle?.account, initial: true) { _, c in
                 #if DEBUG
                 // Screenshot runs: -ps.account.debug 1 shows the card without an account set up.
-                if LaunchSeed.bool("ps.account.debug") { account.config = AccountConfig(apiKey: "debug", projectId: "debug", apple: true, googleClientID: "debug"); return }
+                if LaunchSeed.bool("ps.account.debug") { account.config = AccountConfig(apiKey: "debug", projectId: "debug", appleSignIn: true, googleClientID: "debug"); return }
                 #endif
                 account.config = c
                 Task { await account.sync() }
