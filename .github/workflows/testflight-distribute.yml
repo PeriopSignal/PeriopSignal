@@ -53,32 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Wait for processing, submit for beta review, add to the group
+      - name: Read how the build was signed (diagnosis on this branch only)
         run: |
           pip3 install --quiet --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install --quiet pyjwt cryptography
-          set -o pipefail
-          python3 ios/tools/asc_distribute.py --version "$VERSION" --build "$BUILD" --group "$GROUP" --notes "$NOTES" 2>&1 | tee distribute.log
-
-      - name: Summary
-        if: always()
-        run: |
-          {
-            echo "## TestFlight $VERSION (build $BUILD) → $GROUP"
-            echo; echo '```'
-            grep -v "; waiting$" distribute.log 2>/dev/null || echo "(no log)"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Keep the result on the ci-results branch
-        if: always()
-        run: |
-          git config user.name "periop-signal-ci"
-          git config user.email "ci@periopsignal.invalid"
-          W="$RUNNER_TEMP/ci-results"
-          if git fetch -q origin ci-results 2>/dev/null; then git worktree add -q "$W" origin/ci-results; else git worktree add -q --detach "$W" && git -C "$W" checkout -q --orphan ci-results && git -C "$W" rm -rfq --cached . >/dev/null 2>&1 || true; fi
-          mkdir -p "$W/results/release"
-          cp distribute.log "$W/results/release/distribute.log" 2>/dev/null || echo "(no log)" > "$W/results/release/distribute.log"
-          echo "version=$VERSION build=$BUILD group=$GROUP status=${{ job.status }}" > "$W/results/release/DISTRIBUTE_STATUS"
-          git -C "$W" add -f results/release && git -C "$W" commit -q -m "TestFlight distribution of $VERSION ($BUILD)" || true
-          git -C "$W" push -q origin HEAD:ci-results || { git -C "$W" fetch -q origin ci-results && git -C "$W" rebase -q origin/ci-results && git -C "$W" push -q origin HEAD:ci-results; } || true
-          git worktree remove --force "$W" || true
+          cd ios/tools && python3 asc_signing.py $BUILD
