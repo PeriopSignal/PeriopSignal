@@ -16,6 +16,10 @@ on:
       notes:
         description: "What to test (shown to testers); blank = a generic line"
         default: ""
+      upload:
+        description: "Off = build, sign and check only; nothing goes to App Store Connect"
+        type: boolean
+        default: true
 
 concurrency:
   group: ios-release
@@ -112,9 +116,41 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive 2>&1 | tee build/archive.log | grep -E "error:|ARCHIVE|BUILD" | tail -40
 
+      - name: Record the entitlements in the archive
+        if: steps.secrets.outputs.ready == 'true'
+        run: ios/tools/sign_archive.sh ios/build/PeriopSignal.xcarchive
+
+      - name: Sign, and check the entitlements before anything is uploaded
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: ios
+        run: |
+          set -o pipefail
+          cat > build/CheckOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${DEVELOPMENT_TEAM}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build/PeriopSignal.xcarchive \
+            -exportOptionsPlist build/CheckOptions.plist \
+            -exportPath build/check \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee build/check.log | grep -vE "^\s*$" | tail -30
+          tools/sign_archive.sh --check build/check/*.ipa
+
       - name: Export and upload to App Store Connect
         id: export
-        if: steps.secrets.outputs.ready == 'true'
+        if: steps.secrets.outputs.ready == 'true' && inputs.upload
         working-directory: ios
         run: |
           set -o pipefail
@@ -153,7 +189,7 @@ jobs:
               if [ -n "${{ inputs.group }}" ]; then echo; echo "The *TestFlight group* job below waits for that, submits the build for beta review and adds it to the **${{ inputs.group }}** group."; fi
               if [ -f ios/build/export/DistributionSummary.plist ]; then
                 echo; echo "Entitlements signed into the upload:"; echo '```'
-                plutil -convert xml1 -o - ios/build/export/DistributionSummary.plist | grep -E "aps-environment|ubiquity-kvstore|application-identifier|<string>(production|development)</string>" | head -20
+                plutil -convert xml1 -o - ios/build/export/DistributionSummary.plist | grep -E "aps-environment|applesignin|ubiquity-kvstore|application-identifier|<string>(production|development)</string>" | head -20
                 echo '```'
               fi
             elif [ "${{ steps.secrets.outputs.ready }}" != "true" ]; then
@@ -170,7 +206,7 @@ jobs:
         run: |
           mkdir -p ci-out
           [ -f ios/build/asc.log ] && cp ios/build/asc.log ci-out/release-asc.log
-          for f in archive export; do
+          for f in archive check export; do
             [ -f ios/build/$f.log ] && grep -vE "^\s*$" ios/build/$f.log | grep -E "error|warning: |SUCCEEDED|FAILED|Exported|Upload|signing|profile|certificate" | tail -300 > ci-out/release-$f.log || true
           done
           if [ -f ios/build/export/DistributionSummary.plist ]; then
@@ -181,7 +217,8 @@ jobs:
           git config user.name "periop-signal-ci"
           git config user.email "ci@periopsignal.invalid"
           if git fetch origin "$RESULTS_BRANCH" 2>/dev/null; then
-            git checkout -B "$RESULTS_BRANCH" "origin/$RESULTS_BRANCH"
+            # -f: earlier steps change tracked files (the entitlements), which would stop the switch.
+            git checkout -f -B "$RESULTS_BRANCH" "origin/$RESULTS_BRANCH"
           else
             git checkout --orphan "$RESULTS_BRANCH"
             git rm -rf --cached . >/dev/null 2>&1 || true
