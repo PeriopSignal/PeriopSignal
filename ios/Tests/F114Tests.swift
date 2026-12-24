@@ -101,6 +101,136 @@ final class F114Tests: XCTestCase {
         XCTAssertNil(typo?.request)
     }
 
+    func testEachKindOfReminderCarriesItsButtons() {
+        typealias C = CaseTimerActions.Category
+        for k in [CaseReminder.Kind.antibiotic, .longCase, .bloodLoss] { XCTAssertEqual(C(k), .given, k.rawValue) }
+        for k in [CaseReminder.Kind.abg, .lab] { XCTAssertEqual(C(k), .sent, k.rawValue) }
+        for k in [CaseReminder.Kind.act, .protamineACT] { XCTAssertEqual(C(k), .act, k.rawValue) }
+        XCTAssertEqual(C(.glucose), .glucose)
+    }
+
+    private func reminder(_ id: String, _ r: PatientRecord, _ d: CaseTimerData) throws -> CaseReminder {
+        try XCTUnwrap(CaseTimerEngine.reminders(r.timers, record: r, data: d).first { $0.id == id })
+    }
+
+    /// What a button on `rem`'s notification asks for, by way of the notification itself.
+    private func tap(_ action: String, _ rem: CaseReminder, text: String? = nil, case id: UUID = UUID(), after: TimeInterval = 60) throws -> CaseTimerRequest {
+        let due = try XCTUnwrap(rem.due)
+        let info = CaseTimerNotifier.userInfo(caseID: id, reminderID: rem.id, due: due)
+        return try XCTUnwrap(CaseTimerNotifier.request(action: "ps.timer.action." + action, text: text, info: info, now: due.addingTimeInterval(after))?.request)
+    }
+
+    func testSentNowLogsTheGasAndTheNextCheckRunsFromIt() throws {
+        let d = try data()
+        var r = PatientRecord()
+        r.timers.checks["abg"] = LabCheckCourse(every: 30, started: t0)
+        let q = try tap("sent", reminder("abg", r, d))
+        XCTAssertEqual(CaseTimerActions.apply(q, to: &r, data: d), .applied)
+        XCTAssertEqual(r.timers.checks["abg"]?.done.map(\.time), [q.at])
+        XCTAssertEqual(try reminder("abg", r, d).due, q.at.addingTimeInterval(30 * 60))
+        XCTAssertEqual(CaseTimerActions.apply(q, to: &r, data: d), .stale, "the same notification again")
+        XCTAssertEqual(r.timers.checks["abg"]?.done.count, 1)
+    }
+
+    func testLogACTLogsTheSecondsAndRefusesWhatTheAppWould() throws {
+        let d = try data()
+        var r = PatientRecord()
+        var h = HeparinCourse(purpose: "bypass", goal: 480, actEvery: 30)
+        h.actStart = t0
+        r.timers.heparin = h
+        let rem = try reminder("act", r, d)
+        guard case .refused = CaseTimerActions.apply(try tap("value", rem, text: "12"), to: &r, data: d) else { return XCTFail("12 s is not an ACT") }
+        XCTAssertEqual(r.timers.heparin?.acts.count, 0)
+        let q = try tap("value", rem, text: "512 s")
+        XCTAssertEqual(CaseTimerActions.apply(q, to: &r, data: d), .applied)
+        XCTAssertEqual(r.timers.heparin?.acts.map(\.value), [512])
+        XCTAssertEqual(r.timers.heparin?.acts.first?.time, q.at)
+        XCTAssertEqual(try reminder("act", r, d).due, q.at.addingTimeInterval(30 * 60))
+    }
+
+    func testLogGlucoseLogsTheValueAndRefusesZero() throws {
+        let d = try data()
+        var r = PatientRecord()
+        r.timers.checks["glucose"] = LabCheckCourse(every: 60, started: t0)
+        let rem = try reminder("glucose", r, d)
+        guard case .refused = CaseTimerActions.apply(try tap("value", rem, text: "0"), to: &r, data: d) else { return XCTFail("0 is not a glucose") }
+        XCTAssertEqual(r.timers.checks["glucose"]?.done.count, 0)
+        let q = try tap("value", rem, text: "142 mg/dL")
+        XCTAssertEqual(CaseTimerActions.apply(q, to: &r, data: d), .applied)
+        XCTAssertEqual(r.timers.checks["glucose"]?.done.map(\.value), [142])
+        XCTAssertEqual(r.timers.checks["glucose"]?.done.first?.time, q.at)
+    }
+
+    // MARK: Timer buttons tapped while the phone is locked
+
+    func testTheReminderBroughtBackHasItsButtonsAndTheyFindIt() throws {
+        let d = try data()
+        var (r, rem) = try antibioticCase(d)
+        let category = CaseTimerActions.Category(rem.kind).rawValue
+        let later = try tap("later", rem)
+        let again = CaseTimerNotifier.againContent(later, title: "OR 12", category: category, minutes: CaseTimerActions.laterMinutes)
+        XCTAssertEqual(again.categoryIdentifier, category, "with its buttons")
+        // The app is opened (the kept button is applied), then Given now is tapped on the reminder brought back.
+        XCTAssertEqual(CaseTimerActions.apply(later, to: &r, data: d), .applied)
+        let given = try XCTUnwrap(CaseTimerNotifier.request(action: "ps.timer.action.given", text: nil, info: again.userInfo, now: later.at.addingTimeInterval(660))?.request)
+        XCTAssertEqual(CaseTimerActions.apply(given, to: &r, data: d), .applied)
+        XCTAssertEqual(r.timers.antibiotics.first?.doses.count, 2)
+    }
+
+    private func queueDefaults() throws -> UserDefaults {
+        let suite = "f114.queue"
+        let u = try XCTUnwrap(UserDefaults(suiteName: suite))
+        u.removePersistentDomain(forName: suite)
+        return u
+    }
+
+    func testKeptButtonsAreAppliedInOrderAndOneThatLogsNothingIsReported() throws {
+        let d = try data(), u = try queueDefaults(), n = CaseTimerNotifier()
+        let (r, rem) = try antibioticCase(d)
+        let store = PatientStore(url: nil)
+        store.update { $0 = r }
+        let id = store.book.currentID
+        let later = try tap("later", rem, case: id)
+        let again = CaseTimerNotifier.againContent(later, title: "OR 12", category: "", minutes: CaseTimerActions.laterMinutes)
+        let given = try XCTUnwrap(CaseTimerNotifier.request(action: "ps.timer.action.given", text: nil, info: again.userInfo, now: later.at.addingTimeInterval(660))?.request)
+        n.queue(later, title: "OR 12", defaults: u)
+        n.queue(given, title: "OR 12", defaults: u)
+        XCTAssertEqual(CaseTimerNotifier.queued(u).map(\.request), [later, given], "the second does not replace the first")
+        XCTAssertEqual(n.drainQueue(store: store, data: d, defaults: u), [])
+        XCTAssertEqual(store.record.timers.antibiotics.first?.doses.last?.time, given.at)
+        XCTAssertEqual(store.record.timers.antibiotics.first?.doses.count, 2)
+        XCTAssertEqual(CaseTimerNotifier.queued(u), [])
+        // The dose is logged by now: a kept tap for it logs nothing, and says so.
+        n.queue(given, title: "OR 12", defaults: u)
+        XCTAssertEqual(n.drainQueue(store: store, data: d, defaults: u).map(\.tap.title), ["OR 12"])
+        XCTAssertEqual(store.record.timers.antibiotics.first?.doses.count, 2)
+        // One put off that no longer applies had nothing to log.
+        n.queue(later, title: "OR 12", defaults: u)
+        XCTAssertEqual(n.drainQueue(store: store, data: d, defaults: u), [])
+    }
+
+    func testKeptButtonsStayWhileTheCasesCannotBeRead() throws {
+        let d = try data(), u = try queueDefaults(), n = CaseTimerNotifier()
+        // A folder where the file should be: it is there and cannot be read, as on a locked phone.
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("f114-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let store = PatientStore(url: url)
+        XCTAssertFalse(store.loaded)
+        let (_, rem) = try antibioticCase(d)
+        n.queue(try tap("given", rem), title: "OR 12", defaults: u)
+        XCTAssertEqual(n.drainQueue(store: store, data: d, defaults: u), [])
+        XCTAssertEqual(CaseTimerNotifier.queued(u).count, 1, "still kept")
+    }
+
+    func testAButtonKeptBy1140IsStillRead() throws {
+        let d = try data(), u = try queueDefaults()
+        let (_, rem) = try antibioticCase(d)
+        let q = try tap("given", rem)
+        u.set(try JSONEncoder().encode([q]), forKey: "ps.timer.queue")
+        XCTAssertEqual(CaseTimerNotifier.queued(u).map(\.request), [q])
+    }
+
     // MARK: Recently used
 
     func testRecentToolsAreNewestFirstWithoutEmergencyFoldersOrStars() throws {
