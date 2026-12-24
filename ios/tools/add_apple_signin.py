@@ -5,7 +5,7 @@ import json, pathlib, plistlib
 
 root = pathlib.Path(__file__).resolve().parents[2]
 account = json.loads((root / "reference.json").read_text(encoding="utf-8")).get("account") or {}
-if account.get("apple") is True:
+if account.get("appleSignIn") is True:
     p = root / "ios/PeriopSignal/Resources/PeriopSignal.entitlements"
     d = plistlib.loads(p.read_bytes())
     d["com.apple.developer.applesignin"] = ["Default"]

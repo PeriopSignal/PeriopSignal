@@ -27276,5 +27276,12 @@
   },
   "contact": {
     "email": null
+  },
+  "account": {
+    "apiKey": "AIzaSyCh61YXYGr-zw0Se3AM8Q98yMAIHSDUlIQ",
+    "projectId": "periop-signal",
+    "authDomain": "periop-signal.firebaseapp.com",
+    "appleSignIn": true,
+    "googleClientID": "714499295545-6li4uh4fj399l0n9iki3c6p6agkjbha3.apps.googleusercontent.com"
   }
 }

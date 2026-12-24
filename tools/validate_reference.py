@@ -588,9 +588,10 @@ def main(path):
     if acc is not None:
         for k in ("apiKey", "projectId", "authDomain"):
             need(isinstance(acc.get(k), str) and acc[k], f"account: {k} must be set")
-        need(acc.get("apple") is True or not acc.get("googleClientID"), "account: the app offers Google only beside Apple")
+        need("apple" not in acc, "account: 1.14.0 would show Apple's button, which it is not signed for; the key is appleSignIn")
+        need(acc.get("appleSignIn") is True or not acc.get("googleClientID"), "account: the app offers Google only beside Apple")
         need(acc.get("googleClientID") is None or str(acc["googleClientID"]).endswith(".apps.googleusercontent.com"), "account: googleClientID must be the iOS client ID")
-        need(not set(acc) - {"apiKey", "projectId", "authDomain", "apple", "googleClientID"}, "account: only the public settings belong here")
+        need(not set(acc) - {"apiKey", "projectId", "authDomain", "apple", "appleSignIn", "googleClientID"}, "account: only the public settings belong here")
 
     ct = data.get("caseTimers")
     if ct is not None:

@@ -53,8 +53,8 @@ final class AccountSyncTests: XCTestCase {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "reference", withExtension: "json"))
         // Null until docs/ACCOUNTS.md is done; then it has to be complete.
         if let set = try JSONDecoder().decode(ReferenceBundle.self, from: Data(contentsOf: url)).account { XCTAssertTrue(set.usable) }
-        XCTAssertFalse(AccountConfig(apiKey: "", projectId: "p", apple: true).usable)
-        XCTAssertFalse(AccountConfig(apiKey: "k", projectId: "p", apple: nil, googleClientID: "g").usable, "Google is not offered without Apple")
+        XCTAssertFalse(AccountConfig(apiKey: "", projectId: "p", appleSignIn: true).usable)
+        XCTAssertFalse(AccountConfig(apiKey: "k", projectId: "p", appleSignIn: nil, googleClientID: "g").usable, "Google is not offered without Apple")
     }
 
     func testGoogleSendsTheReaderBackToTheReversedClient() {
