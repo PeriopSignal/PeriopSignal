@@ -1,1 +1,3 @@
-ls: ios/build/export: No such file or directory
+total 8
+drwxr-xr-x 2 root root 4096 Dec 24 15:34 .
+drwxr-xr-x 3 root root 4096 Dec 24 15:34 ..
