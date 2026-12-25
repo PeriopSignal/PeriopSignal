@@ -1,3 +1,13 @@
-1 post(s) to synthesize with kokoro:af_heart
-  lancet-2026-remap-cap-oseltamivir-critically-ill-influenza: 188 s, 1469 KB, 50 s to make
-synthesized 1, failed 0, 2291 characters, 1 min
+[0;93m2026-12-25 09:10:01.499147211 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+10 post(s) to synthesize with kokoro:af_heart
+  chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline: 181 s, 1413 KB, 72 s to make
+  jtacs-2026-tap-early-empiric-pcc-trauma: 218 s, 1705 KB, 85 s to make
+  stroke-2026-aha-asa-ich-guideline: 201 s, 1572 KB, 78 s to make
+  jtacs-2026-elso-aast-trauma-ecmo-guideline: 198 s, 1544 KB, 76 s to make
+  fda-2026-ecliptis-laa-exclusion-removal: 144 s, 1129 KB, 56 s to make
+  anesthesiology-2027-asa-preoperative-optimization-advisory: 194 s, 1515 KB, 76 s to make
+  anesthesiology-2027-asa-regional-orthopedic-advisory: 198 s, 1547 KB, 80 s to make
+  jamapeds-2026-lateral-vs-supine-pacu-children: 171 s, 1332 KB, 67 s to make
+  fda-2026-portex-uncuffed-ett-softness: 162 s, 1263 KB, 65 s to make
+  fda-2026-asundexian-first-factor-xia-inhibitor: 178 s, 1394 KB, 69 s to make
+synthesized 10, failed 0, 23416 characters, 12 min
