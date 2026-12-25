@@ -37,3 +37,6 @@ jama-2026-vital-tiva-vs-volatile-noncardiac | 42584898 | PMID; embargoed
 jama-2026-pitstop-prehospital-ceftriaxone-sepsis | PMC13798123 | PMC full text empty; BioC not reachable this run
 jama-2026-pitstop-prehospital-fluids-sepsis | PMC13798122 | PMC full text empty; BioC not reachable this run
 lrm-2026-fissh-ringers-lactate-vs-saline-septic-shock | 43078115 | PMID; no PMC copy yet
+jamapeds-2026-lateral-vs-supine-pacu-children | PMC13845810 | embargoed
+jtacs-2026-tap-early-empiric-pcc-trauma | 43159597 | PMID; embargoed
+stroke-2026-aha-asa-ich-guideline | 43202381 | PMID; embargoed

@@ -1,7 +1,333 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-18T09:13:13+00:00",
+ "generatedAt": "2026-12-25T09:08:31+00:00",
  "posts": [
+  {
+   "id": "chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline",
+   "date": "2026-12-22",
+   "dateApprox": false,
+   "journal": "Chest",
+   "jshort": "CHEST",
+   "kind": "Guideline",
+   "topics": [
+    "general",
+    "trauma",
+    "criticalCare"
+   ],
+   "headline": "CHEST guideline on anticoagulant reversal: PCC over FFP for VKA bleeding, reversal for DOAC bleeding, none strong",
+   "summary": "The American College of Chest Physicians used GRADE to answer 8 questions on reversing vitamin K antagonists and DOACs in serious bleeding or urgent surgery, and on restarting anticoagulation afterward.",
+   "takeHome": [
+    "In VKA-treated patients, reversal with PCC over FFP for major bleeding, and FFP or PCC over no reversal for urgent surgery.",
+    "In DOAC-treated patients with major bleeding, it suggests reversal over no reversal when there is potential to limit or stop further bleeding.",
+    "Resuming anticoagulation over not resuming is suggested after major bleeding; no recommendation is strong and the authors call the evidence limited."
+   ],
+   "takeHomeBy": "authors",
+   "authorLimitations": [
+    "There were no strong recommendations; the key recommendations are conditional.",
+    "Conclusive evidence for managing anticoagulated patients with major bleeding or urgent surgery is limited.",
+    "Additional studies are needed to inform best practices."
+   ],
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Anticoagulated patients who bleed or need emergency surgery are a routine call for anesthesiologists, and the evidence for reversal is thin. The author panel includes anesthesiologists.\n\n**What it is.** The panel took 8 PICO questions covering vitamin K antagonists (VKA) and direct oral anticoagulants (DOAC) in two settings, serious or life-threatening bleeding and urgent or emergency surgery, plus restarting anticoagulation after major bleeding. Recommendations were graded with GRADE.\n\n**What it recommends.**\n- VKA with major bleeding: reversal with PCC over FFP.\n- VKA with urgent surgery: reversal with FFP or PCC over no reversal.\n- DOAC with major bleeding: reversal over no reversal, when reversal could limit or stop further bleeding.\n- After major bleeding on either drug class: resume anticoagulation over not resuming.\n\n**Caveats.** There were no strong recommendations; all are conditional. The authors state that conclusive evidence is limited and more studies are needed. I read the abstract only, so the choice among specific DOAC reversal agents, the certainty ratings and any remarks on timing are not summarized here.\n\n**For anesthesiologists.** The guideline supports reversing a VKA with PCC rather than plasma when bleeding is major, and reversing a DOAC when reversal can plausibly stop the bleeding. It gives a conditional nod to reversal before urgent surgery on a VKA. Since all of this is conditional, local protocols and the specific agent available still decide the plan, and the guideline's own advice on restarting anticoagulation is worth handing to the surgical team.",
+   "url": "https://doi.org/10.1016/j.chest.2026.11.048",
+   "impact": 2,
+   "trialName": "",
+   "firstAuthor": "Douketis",
+   "title": "Management of Serious/Life-threatening Bleeding and Urgent Surgery in Patients Taking Oral Anticoagulant Therapy: An American College of Chest Physicians Clinical Practice Guideline",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "TAP",
+   "firstAuthor": "Jansen",
+   "id": "jtacs-2026-tap-early-empiric-pcc-trauma",
+   "date": "2026-12-09",
+   "journal": "J Trauma Acute Care Surg",
+   "jshort": "JTACS",
+   "kind": "RCT",
+   "topics": [
+    "trauma",
+    "criticalCare"
+   ],
+   "headline": "TAP: early empiric 4-factor PCC in bleeding trauma raised 6-hour deaths (7.2% vs 4.1%) and kidney injury",
+   "summary": "Double-blind, placebo-controlled trial of a single early dose of 4-factor PCC, on top of usual care, in injured patients predicted to need a large-volume transfusion. It stopped early, and the signal points toward harm.",
+   "takeHome": [
+    "Death within 6 hours: 31 of 432 (7.2%) with PCC versus 18 of 436 (4.1%) with placebo.",
+    "Posterior probability that PCC lowered mortality was 3.1% at 6 hours, 3.0% at 24 hours and 1.4% at 30 days.",
+    "Acute kidney injury needing renal replacement was more common with PCC (relative risk 1.82, 95% CI 1.17 to 2.83); thromboembolic events did not differ."
+   ],
+   "authorLimitations": [
+    "The trial stopped early because overall mortality and enrollment were both lower than expected."
+   ],
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Giving PCC up front in massive transfusion is tempting: small volume, fast, no thawing. PROCOAG (2023) already found no transfusion benefit. This is the first large trial built around mortality, and it went the wrong way.\n\n**What they did.** Patients with major injury and an activated massive transfusion protocol received one blinded dose of 4-factor PCC, 2000 IU under 75 kg or 3000 IU at 75 kg and above, or placebo. The primary outcome was death at 6 hours, analysed with a prespecified Bayesian model.\n\n**What they found.**\n- Median age 36, injury severity score 29, admission systolic pressure 99 mmHg.\n- 6-hour mortality was 7.2% with PCC and 4.1% with placebo; modelled difference (placebo minus PCC) -2.8%, 95% credible interval -5.8% to 0.1%.\n- More dialysis-requiring kidney injury with PCC. Multiorgan failure, ARDS and thromboembolic events were similar.\n\n**Caveats.** The credible interval just includes zero, with only 49 deaths by 6 hours, and the trial stopped far short of the 8,000 patients planned. ClinicalTrials.gov lists 1,366 patients enrolled while the abstract reports 868 without explaining the gap; the analysis plan limits the primary population to transfused patients with a reduced coma score, which may account for it. Registry deaths among everyone randomized point the same way (146 of 689 with PCC, 114 of 677 with placebo). The sponsor, CSL Behring, makes the product and says it did not stop for safety. I read the abstract only.\n\n**For us.** This is about empiric PCC in patients not known to be anticoagulated; known anticoagulant use was an exclusion. Reversing warfarin is a different question. For everyone else, stay with balanced blood products, early hemorrhage control and test-guided factor replacement, and take routine early PCC out of the massive transfusion pack.",
+   "url": "https://doi.org/10.1097/TA.0000000000005259",
+   "impact": 3,
+   "title": "Early, empiric 4-factor prothrombin complex concentrate in trauma patients predicted to require a large-volume blood transfusion",
+   "glance": {
+    "design": "Double-blind, placebo-controlled large simple RCT, stopped early",
+    "n": "868 trauma patients predicted to need a large-volume transfusion",
+    "outcome": "Mortality at 6 hours",
+    "result": "7.2% with PCC vs 4.1% with placebo; difference -2.8% (95% CrI -5.8% to 0.1%)"
+   },
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "Ziai",
+   "id": "stroke-2026-aha-asa-ich-guideline",
+   "date": "2026-12-17",
+   "journal": "Stroke",
+   "jshort": "Stroke",
+   "kind": "Guideline",
+   "topics": [
+    "criticalCare",
+    "general"
+   ],
+   "headline": "AHA/ASA 2026 ICH guideline: 'Code ICH' bundles, SBP 130-140 within an hour, reversal started within 60 minutes",
+   "summary": "The American Heart Association and American Stroke Association replaced their 2022 guideline on spontaneous intracerebral hemorrhage. The theme is speed: imaging, reversal, blood pressure control and neurosurgical consultation run as one timed bundle.",
+   "takeHome": [
+    "Mild to moderate ICH within 6 hours: lower systolic pressure to 130-140 mmHg within 30-60 minutes when it presents at 140-220 mmHg.",
+    "Start anticoagulation reversal within 60 minutes of arrival, as part of bundled 'Code ICH' care.",
+    "For selected lobar, not deep, hemorrhage, minimally invasive surgery or stereotactic craniotomy within 24-48 hours improves function."
+   ],
+   "authorLimitations": [
+    "The net benefit of resuming antiplatelet therapy, or starting anticoagulation for nonvalvular atrial fibrillation, after ICH remains uncertain.",
+    "The authors say the guideline highlights gaps in knowledge and an urgent need for continued research."
+   ],
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** ICH reaches us as the emergency craniotomy, the anticoagulated patient who bleeds in the ICU, and the LVAD or mechanical valve patient with a new headache. This update changes the clock for all of them.\n\n**What is new or sharper.**\n- **Blood pressure:** 130-140 mmHg systolic within 30-60 minutes for presentations of 140-220 mmHg. Above 220, go more gently and over longer.\n- **Reversal:** begin within 60 minutes of arrival. Trade coverage lists 4-factor PCC over plasma plus 10 mg IV vitamin K for warfarin with INR 2.0 or higher (Class 1), idarucizumab for dabigatran (2a), and PCC as reasonable for factor Xa inhibitors (2b).\n- **Platelets:** the same report lists transfusion for antiplatelet-treated patients not going to emergency surgery as harmful (Class 3).\n- **ICU care:** one ceftriaxone dose within 12 hours of intubation may reduce early pneumonia, transfusing to hemoglobin of at least 9 g/dL may improve function, and early tracheostomy does not help.\n- **Surgery:** decompressive craniectomy adds no benefit for large hematomas during lifesaving craniotomy.\n\n**Caveats.** I read the AHA's official summary and the abstract, not the full document. Classes of recommendation come from HCPLive's report, so check the original before writing a protocol.\n\n**For us.** Going to the OR, treat 130-140 as a target with a floor, and avoid overshooting at induction. For LVAD and mechanical valve patients, HCPLive reports that resuming anticoagulation 6-14 days after the bleed is considered reasonable (2a): a useful starting point for that team discussion.",
+   "url": "https://doi.org/10.1161/STR.0000000000000541",
+   "impact": 2,
+   "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "Powell",
+   "id": "jtacs-2026-elso-aast-trauma-ecmo-guideline",
+   "date": "2026-12-15",
+   "journal": "J Trauma Acute Care Surg",
+   "jshort": "JTACS",
+   "kind": "Guideline",
+   "topics": [
+    "trauma",
+    "mcs",
+    "criticalCare",
+    "thoracic"
+   ],
+   "headline": "ELSO/AAST trauma ECMO guideline: VV early for refractory ARDS and airway repair, VA only as a selective bridge",
+   "summary": "The first joint ELSO and AAST guideline on ECMO after trauma, developed with the European trauma society ESTES. It uses GRADE to cover patient selection, lungs, burns, arrest, anticoagulation, brain injury, the operating room, transport and children.",
+   "takeHome": [
+    "Consider ECMO for survivable injuries failing conventional therapy, as a damage-control adjunct that complements, rather than delays, hemorrhage control (strong, very low certainty).",
+    "VV ECMO is recommended before and during airway or thoracic repair if ventilation cannot be safely maintained and an experienced team is immediately available.",
+    "VA ECMO may be considered in refractory traumatic arrest with short downtime and reversible injury, without delaying hemorrhage control or thoracotomy (conditional)."
+   ],
+   "authorLimitations": [
+    "Most included studies were retrospective or observational, with potential for selection bias.",
+    "Most recommendations rest on low or very low certainty evidence, despite predominantly strong recommendations based on expert consensus.",
+    "GRADE may not fully capture the effect of clinician expertise, center experience and evolving technology."
+   ],
+   "authorBasis": "full text",
+   "deepDive": "**Why it matters.** Bleeding patients used to be the ones you did not cannulate. Heparin-light circuits have changed that, and trauma teams have been working without a shared reference.\n\n**What it says.**\n- **Lungs:** for severe ARDS not improving with optimal ventilation, consider VV ECMO early as a bridge to recovery (strong, low certainty). Similar advice covers burns and inhalation injury at experienced centers.\n- **Operating room:** VV ECMO before and during airway or thoracic repair is recommended when conventional ventilation fails or is unsafe (strong, very low certainty).\n- **Heart and arrest:** VA ECMO is conditional, for reversible cardiac injury or short-downtime arrest, after or alongside hemorrhage control.\n- **Anticoagulation:** start once bleeding is controlled; low-dose or heparin-sparing strategies may be considered when bleeding risk is high (conditional).\n- **Brain injury:** not an automatic exclusion. Use minimal heparin, neuromonitoring and tight carbon dioxide control, and avoid abrupt CO2 shifts.\n- **Transport:** call an ECMO center early; cannulate on site and move if appropriate.\n\n**Caveats.** Strong recommendations on very low certainty evidence deserve a raised eyebrow. The panel's argument is that untreated refractory failure is usually fatal. There are no numeric triggers for starting, no futility thresholds and no anticoagulation targets, and the authors list all of these as gaps.\n\n**For us.** The operating room section is the one to act on. For a tracheobronchial injury or a lung you cannot ventilate, the ECMO call belongs in the plan before induction, with access sites discussed and the team in the room. After cannulation, bring CO2 down slowly, especially with a head injury.",
+   "url": "https://doi.org/10.1097/TA.0000000000005245",
+   "impact": 2,
+   "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES)",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "",
+   "id": "fda-2026-ecliptis-laa-exclusion-removal",
+   "date": "2026-12-15",
+   "journal": "FDA",
+   "jshort": "FDA",
+   "kind": "Safety alert",
+   "topics": [
+    "cardiacSurgery",
+    "cardiac",
+    "echo"
+   ],
+   "headline": "FDA early alert: Edwards pulls all ECLIPTIS left atrial appendage clips because they can shift or detach",
+   "summary": "Edwards Lifesciences is removing every lot of its ECLIPTIS surgical left atrial appendage exclusion system after reports of clips being displaced during procedures or detaching afterwards. FDA posted the early alert on December 15.",
+   "takeHome": [
+    "All lots of models ECS135, ECS140, ECS145 and ECS150 are affected; stop using the device and quarantine inventory.",
+    "A detached clip ends appendage exclusion, which may raise stroke risk in atrial fibrillation, and could injure a bypass graft or abrade the heart.",
+    "Edwards had reported no serious injuries or deaths as of November 16, 2026."
+   ],
+   "authorLimitations": [],
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** Appendage clipping is now a routine add-on to bypass and valve surgery, and a loose clip in a closed pericardium is a problem that may surface long after the case.\n\n**What happened.** Edwards wrote to customers on November 24 telling them to stop using ECLIPTIS and set aside all units. FDA published the early alert on December 15. MedTech Dive reports that the device was cleared only in June 2026 and was in limited release at a small number of US sites, so few patients should be affected.\n\n**The risk.**\n- Displacement while the clip is being placed, or detachment after the operation.\n- Loss of exclusion, with thromboembolic stroke risk in patients with atrial fibrillation.\n- Graft injury or cardiac abrasion from a free clip.\n- Retrieval may need another operation.\n\n**What FDA says to do.** Stop using it, check inventory, quarantine every unit and report problems to MedWatch. The notice as I read it does not give a follow-up or imaging plan for patients who already have one.\n\n**Caveats.** This is an early alert, so FDA has not yet classified the recall, and the number of clips that moved is not given.\n\n**For us.** Ask whether your surgeons had access to this clip. If a patient with one comes back, look for it on TEE: clip position, any residual appendage flow or stump, and any new effusion. Do not assume the appendage is closed when anticoagulation is being stopped for surgery. Other manufacturers' clips are not part of this action.",
+   "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system",
+   "impact": 2,
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "Hepner",
+   "id": "anesthesiology-2027-asa-preoperative-optimization-advisory",
+   "date": "2026-12-08",
+   "journal": "Anesthesiology",
+   "jshort": "ALN",
+   "kind": "Guideline",
+   "topics": [
+    "general"
+   ],
+   "headline": "ASA 2027 preop advisory: consider checking HbA1c, hemoglobin, nutrition and frailty before moderate or major surgery",
+   "summary": "The ASA's new practice advisory moves preoperative assessment away from routine testing and toward finding and treating four things: poor glycemic control, anemia, malnutrition and frailty. It covers adults having nonemergency, noncardiac, nonobstetric surgery.",
+   "takeHome": [
+    "Consider HbA1c or glucose in patients with or at risk for diabetes, optimizing if glucose exceeds 180 mg/dL or HbA1c is at least 8%.",
+    "Measure hemoglobin before procedures with significant blood loss; if low, consider oral or IV iron and/or tranexamic acid.",
+    "Consider screening for malnutrition and, in adults of any age, frailty; follow positives with nutritional support or multidisciplinary care."
+   ],
+   "authorLimitations": [
+    "Only three randomized trials were found across all four topics; most evidence came from nonrandomized before-and-after studies.",
+    "Optimal glucose, HbA1c and hemoglobin thresholds for intervention remain unclear.",
+    "Screening alone does not directly improve outcomes; benefits may come from the interventions it triggers."
+   ],
+   "authorBasis": "full text",
+   "deepDive": "**Why it matters.** The last ASA preanesthesia advisory (2012) was mostly about which tests to order. This one, online December 8 and in the January 2027 issue, asks what we can fix before surgery.\n\n**What it says.** All four recommendations are conditional.\n- **Glycemia** (very low evidence): check HbA1c or glucose in patients with diabetes, prediabetes or risk factors.\n- **Anemia** (moderate evidence): the firmest wording of the four, \"measure hemoglobin\" before procedures with significant blood loss.\n- **Malnutrition** (low): screen, then offer counseling and protein or nutritional drinks.\n- **Frailty** (low): screen at any adult age, then build a multidisciplinary plan covering goals, discharge and social support.\n\n**The numbers behind it.** Anemia pathways were tied to fewer transfusions (RR 0.47, 32 studies, about 1.2 million patients). Glycemic pathways were tied to fewer surgical site infections (RR 0.37, six studies). Mortality estimates for nutrition and frailty were imprecise.\n\n**Caveats.** Of 60 studies, only three were randomized. Before-and-after studies flatter any new clinic, because everything else improves too. The panel does not say how long to delay surgery for optimization. It is an advisory, not a standard.\n\n**For us.** Cardiac surgery is out of scope, though the same four problems fill our lists. The practical point is timing: a low hemoglobin or HbA1c of 9% found the day before surgery helps nobody. Use this to argue for screening at the surgical booking visit, with an iron pathway and a named owner for each abnormal result.",
+   "url": "https://doi.org/10.1097/ALN.0000000000006371",
+   "impact": 2,
+   "title": "2027 American Society of Anesthesiologists Practice Advisory for Preoperative Assessment and Optimization",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "Joshi",
+   "id": "anesthesiology-2027-asa-regional-orthopedic-advisory",
+   "date": "2026-12-08",
+   "journal": "Anesthesiology",
+   "jshort": "ALN",
+   "kind": "Guideline",
+   "topics": [
+    "regional",
+    "pediatric"
+   ],
+   "headline": "ASA 2027 advisory on orthopedic blocks: fascial plane blocks for hips and open spine, catheters for shoulders",
+   "summary": "The ASA reviewed local and regional techniques for orthopedic surgery and issued seven recommendations, five for adults and two for children. All are conditional, rest on low-strength evidence and focus on the first 24 hours.",
+   "takeHome": [
+    "Knee arthroplasty: single-injection or continuous peripheral nerve block, or periarticular infiltration. Hip arthroplasty: fascial plane blocks for dynamic pain and opioid use.",
+    "Open lumbar spine surgery: consider fascial plane blocks to reduce opioid use in the first 24 hours.",
+    "Total shoulder arthroplasty and arthroscopic cuff repair: continuous peripheral nerve blocks to reduce pain in the first 24 hours."
+   ],
+   "authorLimitations": [
+    "Certainty was low to very low for most outcomes because of risk of bias, imprecision and incomplete reporting.",
+    "Harms were poorly reported, so no conclusions about safety could be drawn.",
+    "Few studies measured recovery, function or anything beyond the immediate postoperative period.",
+    "Pediatric evidence was very limited, with only four trials."
+   ],
+   "authorBasis": "full text",
+   "deepDive": "**Why it matters.** This is the companion to the ASA's 2026 guideline on blocks for cardiothoracic, breast and abdominal surgery, and it covers the operations where most of us do the most blocks.\n\n**What it says.**\n- **Knee arthroplasty:** block (femoral or adductor canal) or periarticular infiltration. Continuous catheters have not shown a clear advantage over single shots within multimodal care.\n- **Hip arthroplasty:** fascial plane blocks, including fascia iliaca, PENG, erector spinae and anterior quadratus lumborum. Infiltration alone should not be relied on.\n- **Open lumbar spine:** erector spinae, thoracolumbar interfascial plane or retrolaminar block.\n- **Shoulder:** continuous interscalene block for arthroplasty; continuous interscalene or suprascapular block for arthroscopic cuff repair.\n- **Children:** consider erector spinae block for spine surgery and peripheral nerve blocks for knee surgery.\n\n**How big are the effects?** Modest for hips: dynamic pain fell 1.19 points and opioid use about 19 mg of oral morphine equivalents. For lumbar laminectomy opioid use fell about 30 mg. For cuff repair, single-injection blocks made almost no difference to 24-hour rest pain (-0.09) while catheters did (-1.08).\n\n**Caveats.** Everything is judged at 24 hours, so falls, rebound pain, diaphragm paresis and function barely register. Drug choice, adjuvants and block timing were left out. The total shoulder advice rests on three trials against infiltration.\n\n**For us.** If your cuff repairs go home on single-shot blocks, expect the benefit to be gone by the next morning. Either run catheters or plan oral analgesia for that window. When combining a hip block with surgeon infiltration, add up the total local anesthetic dose.",
+   "url": "https://doi.org/10.1097/ALN.0000000000006370",
+   "impact": 2,
+   "title": "2027 American Society of Anesthesiologists Practice Advisory on Perioperative Pain Management Using Local and Regional Analgesia for Orthopedic Surgeries",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "Feng",
+   "id": "jamapeds-2026-lateral-vs-supine-pacu-children",
+   "date": "2026-12-07",
+   "journal": "JAMA Pediatrics",
+   "jshort": "JAMAP",
+   "kind": "RCT",
+   "topics": [
+    "pediatric"
+   ],
+   "headline": "Waking children on their side cut PACU hypoxemia from 13.2% to 4.1% in a 14-hospital trial",
+   "summary": "Healthy children aged 1 to 12 having same-day surgery arrived in the PACU still intubated and were randomized to recover on their side or on their back until discharge from the unit.",
+   "takeHome": [
+    "Hypoxemia (SpO2 90% or lower for at least 5 seconds): 4.1% lateral versus 13.2% supine, number needed to treat 11.",
+    "Severe hypoxemia (SpO2 85% or lower) fell from 8.9% to 1.9%, and airway rescue interventions from 11.9% to 3.0%.",
+    "Extubation time did not differ (31.4 vs 32.0 minutes); PACU stay was slightly shorter on the side (57.1 vs 59.6 minutes)."
+   ],
+   "authorLimitations": [],
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** The recovery position is taught everywhere and tested almost nowhere. This trial puts a number on it, and the intervention costs nothing.\n\n**What they did.** Fourteen hospitals in seven Chinese provinces randomized 1,264 children, ASA 1 or 2, mean age 4.8 years. Positioning started on PACU arrival with the tracheal tube still in and continued through extubation to discharge.\n\n**What they found.**\n- Hypoxemia: 26 of 634 on their side, 83 of 630 on their back (adjusted risk ratio 0.31, 95% CI 0.20 to 0.47).\n- Severe hypoxemia, airway rescue and cough (3.3% vs 7.8%) all moved the same way.\n- No delay in extubation.\n\n**Caveats.** It was open label, so staff deciding when to intervene knew the position. The primary outcome needed only 5 seconds at 90%, and movement artifact can do that. All children were healthy, and all came to the PACU intubated, which is not how many North American units work: if you extubate in the operating room, this is indirect evidence. The abstract does not break results down by type of surgery. I could read only the abstract and Key Points, which state no limitations, and the trial is registered in China rather than on ClinicalTrials.gov.\n\n**For us.** Turning a sleepy child onto the side before extubation, or for the trip to recovery, is easy to adopt and hard to argue with. Expect the most from it in the children who obstruct, and keep the jaw, mask and monitoring within reach. It does not replace someone watching the airway.",
+   "url": "https://doi.org/10.1001/jamapediatrics.2026.5869",
+   "impact": 2,
+   "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial",
+   "glance": {
+    "design": "Open-label RCT, 14 hospitals in China",
+    "n": "1,264 children aged 1-12 years, ASA I-II, same-day surgery",
+    "outcome": "SpO2 of 90% or lower for at least 5 seconds, positioning to PACU discharge",
+    "result": "4.1% lateral vs 13.2% supine; adjusted RR 0.31 (95% CI 0.20-0.47); NNT 11"
+   },
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "",
+   "firstAuthor": "",
+   "id": "fda-2026-portex-uncuffed-ett-softness",
+   "date": "2026-11-25",
+   "journal": "FDA",
+   "jshort": "FDA",
+   "kind": "Safety alert",
+   "topics": [
+    "pediatric",
+    "criticalCare"
+   ],
+   "headline": "FDA early alert: some small uncuffed Portex tracheal tubes are too soft and can kink; one death reported",
+   "summary": "ICU Medical is removing certain uncuffed Portex tracheal tubes, sizes 2.5 to 3.5 mm, because variable plasticizer content can leave them softer than expected. FDA posted the early alert on November 25.",
+   "takeHome": [
+    "Five item numbers are affected: Murphy eye oral/nasal 2.5, 3.0 and 3.5 mm, and Polar Clear South oral 3.0 and 3.5 mm.",
+    "Soft tubes can kink, raise ventilation resistance and make intubation difficult in neonates and young infants.",
+    "Check all inventory, stop using affected product and destroy or quarantine it; one associated death was reported as of November 16, 2026."
+   ],
+   "authorLimitations": [],
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** In a 3 kg baby a small loss of tube lumen matters, and a kinked tube can look just like bronchospasm or a blocked tube. One death has already been linked to this problem.\n\n**What happened.** The resin used in these tubes has variable plasticizer content, so some are softer than intended. ICU Medical wrote to customers on November 20, and FDA posted the early alert on November 25.\n\n**What is affected.**\n- 100/127/025, 100/127/030 and 100/127/035: Murphy eye, oral/nasal, 2.5, 3.0 and 3.5 mm.\n- 100/134/030 and 100/134/035: Polar Clear South, oral, 3.0 and 3.5 mm.\n- All are uncuffed. The lot list is a separate download on the FDA page.\n\n**What can go wrong.** Delayed or difficult intubation, kinking, inadequate ventilation if the cause is missed, and unplanned tube changes.\n\n**Caveats.** This is an early alert, not yet a classified recall on the page I read. FDA does not say how many tubes are involved or describe the fatal case, and an associated death is not proof of cause.\n\n**For us.** Check more than the main supply room: neonatal carts, pediatric cardiac rooms, transport bags, code carts and off-site anesthetizing locations all hold these sizes. If a small uncuffed tube is hard to ventilate through, suspect a kink early, look in the mouth, pass a suction catheter and be ready to change the tube rather than treating the lungs first.",
+   "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-icu-medical-removes-portex-endotracheal-tubes",
+   "impact": 2,
+   "addedAt": "2026-12-25"
+  },
+  {
+   "dateApprox": false,
+   "takeHomeBy": "authors",
+   "trialName": "OCEANIC-STROKE",
+   "firstAuthor": "",
+   "id": "fda-2026-asundexian-first-factor-xia-inhibitor",
+   "date": "2026-11-09",
+   "journal": "FDA",
+   "jshort": "FDA",
+   "kind": "FDA/Regulatory",
+   "topics": [
+    "general",
+    "cardiac",
+    "regional"
+   ],
+   "headline": "FDA approves asundexian, the first factor XIa inhibitor; label says stop at least 24 hours before elective surgery",
+   "summary": "Asundexian (Sunharbo), 50 mg once daily, is approved on top of antiplatelet therapy to reduce stroke risk in adults after a recent noncardioembolic ischemic stroke or high-risk TIA. It is a new drug class for the preoperative medication list.",
+   "takeHome": [
+    "In OCEANIC-STROKE (12,327 adults), it cut ischemic stroke by 26% versus placebo; overall major bleeding was similar.",
+    "Interrupt at least 24 hours before elective surgery or invasive procedures; restart once adequate hemostasis is established.",
+    "It prolongs aPTT but not PT, has a half-life of about 24 hours, is not dialyzable, and has no specific overdose treatment."
+   ],
+   "authorLimitations": [
+    "Major bleeding was higher with asundexian in patients over 75 and during the first 90 days; gastrointestinal bleeding was also more common."
+   ],
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** This is the first drug of its class, and patients taking it will also be on antiplatelet therapy. It will not look like a DOAC on the medication list, and the usual DOAC instructions do not cover it.\n\n**What was approved.** FDA approved it on November 9, 2026 for adults with a recent mild-to-moderate noncardioembolic stroke (NIHSS 15 or less) or high-risk TIA. It is not approved for atrial fibrillation.\n\n**What the label says that we need.**\n- Stop at least 24 hours before elective surgery or an invasive procedure.\n- Restart as soon as adequate hemostasis is established.\n- Withhold for at least 24 hours after thrombolysis for acute stroke.\n- aPTT rises with concentration, PT does not change, and routine monitoring is not recommended. aPTT results vary with the reagent used.\n- Half-life is about 24 hours, so a one-day hold leaves roughly half the drug on board.\n\n**Caveats.** There is no specific reversal agent and dialysis will not remove it. The spinal and epidural hematoma language I found sits in the labor and delivery section; I saw no hold time for neuraxial blocks. The perioperative advice is a label instruction, not the result of a surgical trial.\n\n**For us.** Add it to the preoperative anticoagulant screen now. The 24-hour minimum may suit low-bleeding-risk procedures; for neuraxial blocks, deep blocks, cardiac or intracranial surgery, I would want longer and a conversation with neurology, because a recent stroke also argues for delaying elective surgery. A normal PT tells you nothing about it. On bypass, expect a prolonged baseline aPTT, and check with your lab whether it affects your heparin monitoring.",
+   "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-factor-xla-inhibitor-help-prevent-stroke-certain-adults-high-risk",
+   "impact": 2,
+   "addedAt": "2026-12-25"
+  },
   {
    "id": "lancet-2026-remap-cap-oseltamivir-critically-ill-influenza",
    "date": "2026-12-16",
