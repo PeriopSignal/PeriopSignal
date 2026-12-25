@@ -34,7 +34,13 @@
    "trialName": "",
    "firstAuthor": "Douketis",
    "title": "Management of Serious/Life-threatening Bleeding and Urgent Surgery in Patients Taking Oral Anticoagulant Therapy: An American College of Chest Physicians Clinical Practice Guideline",
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline.mp3",
+    "seconds": 181,
+    "bytes": 1447724,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -71,7 +77,13 @@
     "outcome": "Mortality at 6 hours",
     "result": "7.2% with PCC vs 4.1% with placebo; difference -2.8% (95% CrI -5.8% to 0.1%)"
    },
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jtacs-2026-tap-early-empiric-pcc-trauma.mp3",
+    "seconds": 218,
+    "bytes": 1746476,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -103,7 +115,13 @@
    "url": "https://doi.org/10.1161/STR.0000000000000541",
    "impact": 2,
    "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/stroke-2026-aha-asa-ich-guideline.mp3",
+    "seconds": 201,
+    "bytes": 1610732,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -138,7 +156,13 @@
    "url": "https://doi.org/10.1097/TA.0000000000005245",
    "impact": 2,
    "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES)",
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jtacs-2026-elso-aast-trauma-ecmo-guideline.mp3",
+    "seconds": 198,
+    "bytes": 1581164,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -167,7 +191,13 @@
    "deepDive": "**Why it matters.** Appendage clipping is now a routine add-on to bypass and valve surgery, and a loose clip in a closed pericardium is a problem that may surface long after the case.\n\n**What happened.** Edwards wrote to customers on November 24 telling them to stop using ECLIPTIS and set aside all units. FDA published the early alert on December 15. MedTech Dive reports that the device was cleared only in June 2026 and was in limited release at a small number of US sites, so few patients should be affected.\n\n**The risk.**\n- Displacement while the clip is being placed, or detachment after the operation.\n- Loss of exclusion, with thromboembolic stroke risk in patients with atrial fibrillation.\n- Graft injury or cardiac abrasion from a free clip.\n- Retrieval may need another operation.\n\n**What FDA says to do.** Stop using it, check inventory, quarantine every unit and report problems to MedWatch. The notice as I read it does not give a follow-up or imaging plan for patients who already have one.\n\n**Caveats.** This is an early alert, so FDA has not yet classified the recall, and the number of clips that moved is not given.\n\n**For us.** Ask whether your surgeons had access to this clip. If a patient with one comes back, look for it on TEE: clip position, any residual appendage flow or stump, and any new effusion. Do not assume the appendage is closed when anticoagulation is being stopped for surgery. Other manufacturers' clips are not part of this action.",
    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system",
    "impact": 2,
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/fda-2026-ecliptis-laa-exclusion-removal.mp3",
+    "seconds": 144,
+    "bytes": 1156268,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -199,7 +229,13 @@
    "url": "https://doi.org/10.1097/ALN.0000000000006371",
    "impact": 2,
    "title": "2027 American Society of Anesthesiologists Practice Advisory for Preoperative Assessment and Optimization",
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/anesthesiology-2027-asa-preoperative-optimization-advisory.mp3",
+    "seconds": 194,
+    "bytes": 1551980,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -233,7 +269,13 @@
    "url": "https://doi.org/10.1097/ALN.0000000000006370",
    "impact": 2,
    "title": "2027 American Society of Anesthesiologists Practice Advisory on Perioperative Pain Management Using Local and Regional Analgesia for Orthopedic Surgeries",
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/anesthesiology-2027-asa-regional-orthopedic-advisory.mp3",
+    "seconds": 198,
+    "bytes": 1584236,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -267,7 +309,13 @@
     "outcome": "SpO2 of 90% or lower for at least 5 seconds, positioning to PACU discharge",
     "result": "4.1% lateral vs 13.2% supine; adjusted RR 0.31 (95% CI 0.20-0.47); NNT 11"
    },
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jamapeds-2026-lateral-vs-supine-pacu-children.mp3",
+    "seconds": 171,
+    "bytes": 1364780,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -295,7 +343,13 @@
    "deepDive": "**Why it matters.** In a 3 kg baby a small loss of tube lumen matters, and a kinked tube can look just like bronchospasm or a blocked tube. One death has already been linked to this problem.\n\n**What happened.** The resin used in these tubes has variable plasticizer content, so some are softer than intended. ICU Medical wrote to customers on November 20, and FDA posted the early alert on November 25.\n\n**What is affected.**\n- 100/127/025, 100/127/030 and 100/127/035: Murphy eye, oral/nasal, 2.5, 3.0 and 3.5 mm.\n- 100/134/030 and 100/134/035: Polar Clear South, oral, 3.0 and 3.5 mm.\n- All are uncuffed. The lot list is a separate download on the FDA page.\n\n**What can go wrong.** Delayed or difficult intubation, kinking, inadequate ventilation if the cause is missed, and unplanned tube changes.\n\n**Caveats.** This is an early alert, not yet a classified recall on the page I read. FDA does not say how many tubes are involved or describe the fatal case, and an associated death is not proof of cause.\n\n**For us.** Check more than the main supply room: neonatal carts, pediatric cardiac rooms, transport bags, code carts and off-site anesthetizing locations all hold these sizes. If a small uncuffed tube is hard to ventilate through, suspect a kink early, look in the mouth, pass a suction catheter and be ready to change the tube rather than treating the lungs first.",
    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-icu-medical-removes-portex-endotracheal-tubes",
    "impact": 2,
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/fda-2026-portex-uncuffed-ett-softness.mp3",
+    "seconds": 162,
+    "bytes": 1293932,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "dateApprox": false,
@@ -326,7 +380,13 @@
    "deepDive": "**Why it matters.** This is the first drug of its class, and patients taking it will also be on antiplatelet therapy. It will not look like a DOAC on the medication list, and the usual DOAC instructions do not cover it.\n\n**What was approved.** FDA approved it on November 9, 2026 for adults with a recent mild-to-moderate noncardioembolic stroke (NIHSS 15 or less) or high-risk TIA. It is not approved for atrial fibrillation.\n\n**What the label says that we need.**\n- Stop at least 24 hours before elective surgery or an invasive procedure.\n- Restart as soon as adequate hemostasis is established.\n- Withhold for at least 24 hours after thrombolysis for acute stroke.\n- aPTT rises with concentration, PT does not change, and routine monitoring is not recommended. aPTT results vary with the reagent used.\n- Half-life is about 24 hours, so a one-day hold leaves roughly half the drug on board.\n\n**Caveats.** There is no specific reversal agent and dialysis will not remove it. The spinal and epidural hematoma language I found sits in the labor and delivery section; I saw no hold time for neuraxial blocks. The perioperative advice is a label instruction, not the result of a surgical trial.\n\n**For us.** Add it to the preoperative anticoagulant screen now. The 24-hour minimum may suit low-bleeding-risk procedures; for neuraxial blocks, deep blocks, cardiac or intracranial surgery, I would want longer and a conversation with neurology, because a recent stroke also argues for delaying elective surgery. A normal PT tells you nothing about it. On bypass, expect a prolonged baseline aPTT, and check with your lab whether it affects your heparin monitoring.",
    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-factor-xla-inhibitor-help-prevent-stroke-certain-adults-high-risk",
    "impact": 2,
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-25",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/fda-2026-asundexian-first-factor-xia-inhibitor.mp3",
+    "seconds": 178,
+    "bytes": 1428140,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "lancet-2026-remap-cap-oseltamivir-critically-ill-influenza",
