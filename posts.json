@@ -40,6 +40,26 @@
     "seconds": 181,
     "bytes": 1447724,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Management of Serious/Life-threatening Bleeding and Urgent Surgery in Patients Taking Oral Anticoagulant Therapy: An American College of Chest Physicians Clinical Practice Guideline",
+    "authors": [
+     "Douketis JD",
+     "Connors JM",
+     "Keshavarz H",
+     "Carlin S",
+     "Frere C",
+     "Goldin M",
+     "Tang LV",
+     "Arcelus JI",
+     "Barkun AN",
+     "Eikelboom R",
+     "Levy JH",
+     "Ntaios G"
+    ],
+    "journal": "CHEST",
+    "doi": "10.1016/j.chest.2026.11.048",
+    "year": 2026
    }
   },
   {
@@ -83,6 +103,24 @@
     "seconds": 218,
     "bytes": 1746476,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Early, empiric 4-factor prothrombin complex concentrate in trauma patients predicted to require a large-volume blood transfusion",
+    "authors": [
+     "Jansen JO",
+     "Stephens SW",
+     "Goldstein B",
+     "Mansfield T",
+     "Sloan SR",
+     "Suen A",
+     "Xu S",
+     "Joseph B",
+     "Holcomb JB",
+     "TAP Study Group, Birmingham, Alabama"
+    ],
+    "journal": "Journal of Trauma and Acute Care Surgery",
+    "doi": "10.1097/TA.0000000000005259",
+    "year": 2026
    }
   },
   {
@@ -121,6 +159,26 @@
     "seconds": 201,
     "bytes": 1610732,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+    "authors": [
+     "Ziai WC",
+     "Sheth KN",
+     "Mack WJ",
+     "Al-Shahi Salman R",
+     "Anderson CS",
+     "Awad I",
+     "Bandela S",
+     "Carvalho Poyraz F",
+     "deHavenon A",
+     "Dowlatshahi D",
+     "Frontera JA",
+     "Goldstein J"
+    ],
+    "journal": "Stroke",
+    "doi": "10.1161/STR.0000000000000541",
+    "year": 2026
    }
   },
   {
@@ -155,13 +213,36 @@
    "deepDive": "**Why it matters.** Bleeding patients used to be the ones you did not cannulate. Heparin-light circuits have changed that, and trauma teams have been working without a shared reference.\n\n**What it says.**\n- **Lungs:** for severe ARDS not improving with optimal ventilation, consider VV ECMO early as a bridge to recovery (strong, low certainty). Similar advice covers burns and inhalation injury at experienced centers.\n- **Operating room:** VV ECMO before and during airway or thoracic repair is recommended when conventional ventilation fails or is unsafe (strong, very low certainty).\n- **Heart and arrest:** VA ECMO is conditional, for reversible cardiac injury or short-downtime arrest, after or alongside hemorrhage control.\n- **Anticoagulation:** start once bleeding is controlled; low-dose or heparin-sparing strategies may be considered when bleeding risk is high (conditional).\n- **Brain injury:** not an automatic exclusion. Use minimal heparin, neuromonitoring and tight carbon dioxide control, and avoid abrupt CO2 shifts.\n- **Transport:** call an ECMO center early; cannulate on site and move if appropriate.\n\n**Caveats.** Strong recommendations on very low certainty evidence deserve a raised eyebrow. The panel's argument is that untreated refractory failure is usually fatal. There are no numeric triggers for starting, no futility thresholds and no anticoagulation targets, and the authors list all of these as gaps.\n\n**For us.** The operating room section is the one to act on. For a tracheobronchial injury or a lung you cannot ventilate, the ECMO call belongs in the plan before induction, with access sites discussed and the team in the room. After cannulation, bring CO2 down slowly, especially with a head injury.",
    "url": "https://doi.org/10.1097/TA.0000000000005245",
    "impact": 2,
-   "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES)",
+   "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients",
    "addedAt": "2026-12-25",
    "audio": {
     "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/jtacs-2026-elso-aast-trauma-ecmo-guideline.mp3",
     "seconds": 198,
     "bytes": 1581164,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients",
+    "authors": [
+     "Powell EK",
+     "O’Neil E",
+     "Sams V",
+     "Galvagno S",
+     "Diaz R",
+     "Finney S",
+     "Ait Hssain A",
+     "Podell J",
+     "Mendonca M",
+     "Hines M",
+     "Betzold R",
+     "Montan C"
+    ],
+    "journal": "Journal of Trauma and Acute Care Surgery",
+    "doi": "10.1097/TA.0000000000005245",
+    "year": 2027,
+    "volume": "102",
+    "issue": "1",
+    "pages": "22-38"
    }
   },
   {
@@ -235,6 +316,29 @@
     "seconds": 194,
     "bytes": 1551980,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "2027 American Society of Anesthesiologists Practice Advisory for Preoperative Assessment and Optimization",
+    "authors": [
+     "Hepner DL",
+     "Blitz J",
+     "Chung F",
+     "Cohn SL",
+     "Edwards AF",
+     "Joshi GP",
+     "McEvoy MD",
+     "McIsaac DI",
+     "Oprea AD",
+     "Pulley D",
+     "Sweitzer B",
+     "Urman RD"
+    ],
+    "journal": "Anesthesiology",
+    "doi": "10.1097/ALN.0000000000006371",
+    "year": 2027,
+    "volume": "146",
+    "issue": "1",
+    "pages": "41-60"
    }
   },
   {
@@ -275,6 +379,29 @@
     "seconds": 198,
     "bytes": 1584236,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "2027 American Society of Anesthesiologists Practice Advisory on Perioperative Pain Management Using Local and Regional Analgesia for Orthopedic Surgeries",
+    "authors": [
+     "Joshi GP",
+     "Mariano ER",
+     "Elkassabany NM",
+     "Gelfand H",
+     "Harbell MW",
+     "Hassebrock JD",
+     "Johnson RL",
+     "Li J",
+     "Napolitano L",
+     "Schwartz G",
+     "Suresh S",
+     "Wyatt-Thompson KEK"
+    ],
+    "journal": "Anesthesiology",
+    "doi": "10.1097/ALN.0000000000006370",
+    "year": 2027,
+    "volume": "146",
+    "issue": "1",
+    "pages": "21-40"
    }
   },
   {
@@ -302,7 +429,7 @@
    "deepDive": "**Why it matters.** The recovery position is taught everywhere and tested almost nowhere. This trial puts a number on it, and the intervention costs nothing.\n\n**What they did.** Fourteen hospitals in seven Chinese provinces randomized 1,264 children, ASA 1 or 2, mean age 4.8 years. Positioning started on PACU arrival with the tracheal tube still in and continued through extubation to discharge.\n\n**What they found.**\n- Hypoxemia: 26 of 634 on their side, 83 of 630 on their back (adjusted risk ratio 0.31, 95% CI 0.20 to 0.47).\n- Severe hypoxemia, airway rescue and cough (3.3% vs 7.8%) all moved the same way.\n- No delay in extubation.\n\n**Caveats.** It was open label, so staff deciding when to intervene knew the position. The primary outcome needed only 5 seconds at 90%, and movement artifact can do that. All children were healthy, and all came to the PACU intubated, which is not how many North American units work: if you extubate in the operating room, this is indirect evidence. The abstract does not break results down by type of surgery. I could read only the abstract and Key Points, which state no limitations, and the trial is registered in China rather than on ClinicalTrials.gov.\n\n**For us.** Turning a sleepy child onto the side before extubation, or for the trip to recovery, is easy to adopt and hard to argue with. Expect the most from it in the children who obstruct, and keep the jaw, mask and monitoring within reach. It does not replace someone watching the airway.",
    "url": "https://doi.org/10.1001/jamapediatrics.2026.5869",
    "impact": 2,
-   "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial",
+   "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children",
    "glance": {
     "design": "Open-label RCT, 14 hospitals in China",
     "n": "1,264 children aged 1-12 years, ASA I-II, same-day surgery",
@@ -315,6 +442,26 @@
     "seconds": 171,
     "bytes": 1364780,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children",
+    "authors": [
+     "Feng B",
+     "Kong LY",
+     "Yang LF",
+     "Li YX",
+     "Li CF",
+     "Zhang QH",
+     "Zheng JJ",
+     "Zhang X",
+     "Ma R",
+     "Liu L",
+     "Wu C",
+     "Li W"
+    ],
+    "journal": "JAMA Pediatr",
+    "doi": "10.1001/jamapediatrics.2026.5869",
+    "year": 2026
    }
   },
   {
