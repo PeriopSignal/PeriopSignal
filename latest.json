@@ -1,6 +1,74 @@
 {
- "newestAddedAt": "2026-12-25",
+ "newestAddedAt": "2026-12-28",
  "posts": [
+  {
+   "id": "anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic",
+   "addedAt": "2026-12-28",
+   "date": "2026-12-21",
+   "headline": "S-ketamine was non-inferior to dexmedetomidine for delirium prevention after thoracic surgery in older adults",
+   "journal": "Anaesthesia",
+   "kind": "RCT",
+   "impact": 2,
+   "trialName": "SKED",
+   "firstAuthor": "Wei",
+   "title": "Effects of subanaesthetic S‐ketamine on postoperative delirium in older patients undergoing thoracic surgery: a randomised, double‐blind, active‐controlled non‐inferiority trial",
+   "url": "https://doi.org/10.1111/anae.70469",
+   "takeHome": [
+    "Delirium occurred in 23.2% with S-ketamine vs 22.6% with dexmedetomidine (risk difference 0.6%, 95% CI -6.7 to 7.9%), meeting non-inferiority",
+    "S-ketamine shortened intra-operative hypotension by a median 3 min and bradycardia by 2 min, and lowered day-1 cough pain by 1 point",
+    "Authors call S-ketamine a viable alternative when dexmedetomidine is contraindicated or poorly tolerated; adverse events were comparable"
+   ],
+   "authorLimitations": [
+    "Single-centre, demographically homogeneous population limits generalisability; multicentre replication is needed before broad adoption",
+    "The predefined 12% non-inferiority margin is liberal; a smaller margin would have needed a much larger sample",
+    "Distinct haemodynamic effects may have let clinicians infer allocation, a functional unblinding the safeguards could not fully prevent",
+    "Powered for efficacy, not safety, and cannot show whether either drug beats no prophylaxis"
+   ],
+   "glance": {
+    "design": "Single-centre double-blind active-controlled non-inferiority RCT, China",
+    "n": "520 randomised (506 mITT), aged 60-90, thoracic surgery with one-lung ventilation",
+    "outcome": "Delirium (3D-CAM) within 4 postoperative days; 12% non-inferiority margin",
+    "result": "23.2% vs 22.6%; risk difference 0.6% (95% CI -6.72 to 7.93%), non-inferior"
+   }
+  },
+  {
+   "id": "resus-2026-lvad-cardiac-arrest-maude-pump-stop",
+   "addedAt": "2026-12-28",
+   "date": "2026-12-15",
+   "headline": "LVAD arrests in FDA reports: about 1 in 4 involved a power-related pump stop, mostly disconnects or flat batteries",
+   "journal": "Resuscitation",
+   "kind": "Observational",
+   "impact": 1,
+   "firstAuthor": "Haskiah",
+   "title": "Cardiac Arrest and Acute Circulatory Collapse in Patients Supported With Durable Left Ventricular Assist Devices: Insights From the FDA MAUDE Database",
+   "url": "https://doi.org/10.1016/j.resuscitation.2026.111429",
+   "takeHome": [
+    "Of 2,429 reports of arrest, collapse or patients found dead, 81.6% were fatal and 47.0% occurred out of hospital",
+    "A power-related pump stop appeared in 24.8% of reports: 36.3% of out-of-hospital vs 12.2% of in-hospital events",
+    "Most stops were driveline or power-source disconnections (63.4%) or battery depletion (25.0%); findings support checking pump power first"
+   ],
+   "glance": {
+    "design": "Retrospective analysis of FDA MAUDE reports, HeartMate 3 and HVAD",
+    "n": "114,604 reports screened; 2,429 arrest, collapse or found-deceased reports",
+    "outcome": "Power-related pump stop at the event (rule PPV 85%, sensitivity 44%)",
+    "result": "577 of 2,324 reports (24.8%); 36.3% out of hospital vs 12.2% in hospital"
+   }
+  },
+  {
+   "id": "cms-2026-care-rule-crna-supervision-rfi",
+   "addedAt": "2026-12-28",
+   "date": "2026-11-10",
+   "headline": "CMS asks whether to keep, revise or drop Medicare's CRNA supervision rule; comments close January 11, 2027",
+   "journal": "CMS",
+   "kind": "FDA/Regulatory",
+   "impact": 2,
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/11/10/2026-22812.txt",
+   "takeHome": [
+    "CMS seeks comments on whether anesthesia supervision requirements should be retained, revised or otherwise modified; the rule text proposes no change",
+    "Questions cover opt-out effects on access, safety studies, documentation or coding changes, and consequences of keeping or ending supervision",
+    "Since 2001 a governor can opt a state out; CMS lists 26 states and Guam; comments are due January 11, 2027"
+   ]
+  },
   {
    "id": "chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline",
    "addedAt": "2026-12-25",
@@ -80,7 +148,7 @@
    "kind": "Guideline",
    "impact": 2,
    "firstAuthor": "Powell",
-   "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES)",
+   "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients",
    "url": "https://doi.org/10.1097/TA.0000000000005245",
    "takeHome": [
     "Consider ECMO for survivable injuries failing conventional therapy, as a damage-control adjunct that complements, rather than delays, hemorrhage control (strong, very low certainty).",
@@ -162,7 +230,7 @@
    "kind": "RCT",
    "impact": 2,
    "firstAuthor": "Feng",
-   "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial",
+   "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children",
    "url": "https://doi.org/10.1001/jamapediatrics.2026.5869",
    "takeHome": [
     "Hypoxemia (SpO2 90% or lower for at least 5 seconds): 4.1% lateral versus 13.2% supine, number needed to treat 11.",
@@ -209,30 +277,6 @@
    "authorLimitations": [
     "Major bleeding was higher with asundexian in patients over 75 and during the first 90 days; gastrointestinal bleeding was also more common."
    ]
-  },
-  {
-   "id": "lancet-2026-remap-cap-oseltamivir-critically-ill-influenza",
-   "addedAt": "2026-12-18",
-   "date": "2026-12-16",
-   "headline": "REMAP-CAP: oseltamivir in critically ill influenza was ineffective, with a signal of higher 90-day mortality",
-   "journal": "Lancet",
-   "kind": "RCT",
-   "impact": 2,
-   "trialName": "REMAP-CAP",
-   "firstAuthor": "Murthy",
-   "title": "Oseltamivir for critically ill patients with influenza (REMAP-CAP): an open-label, randomised, controlled, adaptive platform trial",
-   "url": "https://doi.org/10.1016/S0140-6736(26)02249-X",
-   "takeHome": [
-    "In critically ill patients with influenza, oseltamivir for 5 or 10 days was ineffective versus no antiviral, and recruitment stopped early for inferiority.",
-    "90-day mortality was 14% with no antiviral, 20% with 5 days and 19% with 10 days; median adjusted ORs 2.13 and 2.17 favoured no antiviral.",
-    "Posterior probability of harm was about 98% for both durations; authors call the signal unexpected. Attributable adverse events did not differ notably."
-   ],
-   "glance": {
-    "design": "Multicentre open-label Bayesian adaptive platform RCT, 139 sites, 18 countries",
-    "n": "442 critically ill patients aged 12+ with confirmed influenza",
-    "outcome": "90-day mortality",
-    "result": "14% (no antiviral) vs 20% (5 days) and 19% (10 days); adjusted OR 2.13 and 2.17"
-   }
   }
  ]
 }

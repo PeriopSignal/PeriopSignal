@@ -1,7 +1,110 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-25T09:08:31+00:00",
+ "generatedAt": "2026-12-28T09:07:35+00:00",
  "posts": [
+  {
+   "id": "anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic",
+   "date": "2026-12-21",
+   "dateApprox": false,
+   "journal": "Anaesthesia",
+   "jshort": "Anaes",
+   "kind": "RCT",
+   "topics": [
+    "thoracic",
+    "general"
+   ],
+   "headline": "S-ketamine was non-inferior to dexmedetomidine for delirium prevention after thoracic surgery in older adults",
+   "summary": "A single-centre Chinese double-blind trial randomised 520 patients aged 60-90 having thoracic surgery with one-lung ventilation to an intra-operative S-ketamine or dexmedetomidine infusion and compared delirium over the first 4 postoperative days.",
+   "takeHome": [
+    "Delirium occurred in 23.2% with S-ketamine vs 22.6% with dexmedetomidine (risk difference 0.6%, 95% CI -6.7 to 7.9%), meeting non-inferiority",
+    "S-ketamine shortened intra-operative hypotension by a median 3 min and bradycardia by 2 min, and lowered day-1 cough pain by 1 point",
+    "Authors call S-ketamine a viable alternative when dexmedetomidine is contraindicated or poorly tolerated; adverse events were comparable"
+   ],
+   "authorLimitations": [
+    "Single-centre, demographically homogeneous population limits generalisability; multicentre replication is needed before broad adoption",
+    "The predefined 12% non-inferiority margin is liberal; a smaller margin would have needed a much larger sample",
+    "Distinct haemodynamic effects may have let clinicians infer allocation, a functional unblinding the safeguards could not fully prevent",
+    "Powered for efficacy, not safety, and cannot show whether either drug beats no prophylaxis"
+   ],
+   "takeHomeBy": "authors",
+   "authorBasis": "full text",
+   "deepDive": "**Why it matters.** Dexmedetomidine is the drug most guidelines lean on for delirium prophylaxis in older surgical patients, but bradycardia and hypotension limit it, especially during one-lung ventilation. Head-to-head data for a ketamine alternative have been thin, and PODCAST left racemic ketamine looking ineffective.\n\n**What they did.** At one high-volume cancer centre, 520 patients aged 60-90 (ASA 1-3, MMSE 23 or more) having lobectomy, segmentectomy or oesophagectomy expected to last at least 2 h were randomised to S-ketamine (0.25 mg/kg load, 0.1 mg/kg/h) or dexmedetomidine (0.2 µg/kg load, 0.2 µg/kg/h) until skin closure. Syringes and rates were identical. Delirium was assessed with 3D-CAM twice daily for 4 days; the non-inferiority margin was 12%.\n\n**What they found.**\n- Delirium 59/254 (23.2%) vs 57/252 (22.6%); risk difference 0.6% (95% CI -6.7 to 7.9%); per-protocol results agreed.\n- Slightly less hypotension and bradycardia and 1 point less cough pain on day 1 with S-ketamine; psychotomimetic effects were rare and similar.\n\n**Caveats.** The 12% margin is generous (the authors note the upper bound fell under 8%, post hoc), there was no placebo arm, and the clinical effects of the drugs may have unmasked allocation. The trial was registered as a three-arm placebo-controlled design and amended before recruitment; the registered primary outcome (3D-CAM delirium within 4 days, NCT05242692) and enrollment of 520 match the paper.\n\n**For us.** For an older thoracic patient who is bradycardic or pressor-dependent, a low-dose S-ketamine infusion looks like a reasonable swap for dexmedetomidine rather than skipping prophylaxis. It does not show that either drug beats doing nothing, and IV S-ketamine is not routinely stocked in US ORs, where racemic ketamine is the usual option.",
+   "url": "https://doi.org/10.1111/anae.70469",
+   "impact": 2,
+   "trialName": "SKED",
+   "firstAuthor": "Wei",
+   "title": "Effects of subanaesthetic S‐ketamine on postoperative delirium in older patients undergoing thoracic surgery: a randomised, double‐blind, active‐controlled non‐inferiority trial",
+   "glance": {
+    "design": "Single-centre double-blind active-controlled non-inferiority RCT, China",
+    "n": "520 randomised (506 mITT), aged 60-90, thoracic surgery with one-lung ventilation",
+    "outcome": "Delirium (3D-CAM) within 4 postoperative days; 12% non-inferiority margin",
+    "result": "23.2% vs 22.6%; risk difference 0.6% (95% CI -6.72 to 7.93%), non-inferior"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "resus-2026-lvad-cardiac-arrest-maude-pump-stop",
+   "date": "2026-12-15",
+   "dateApprox": false,
+   "journal": "Resuscitation",
+   "jshort": "Resus",
+   "kind": "Observational",
+   "topics": [
+    "mcs",
+    "cardiac",
+    "criticalCare"
+   ],
+   "headline": "LVAD arrests in FDA reports: about 1 in 4 involved a power-related pump stop, mostly disconnects or flat batteries",
+   "summary": "Investigators screened all 114,604 FDA MAUDE reports for HeartMate 3 and HVAD to describe cardiac arrest and acute collapse in durable LVAD recipients, focusing on whether the pump had stopped for power reasons.",
+   "takeHome": [
+    "Of 2,429 reports of arrest, collapse or patients found dead, 81.6% were fatal and 47.0% occurred out of hospital",
+    "A power-related pump stop appeared in 24.8% of reports: 36.3% of out-of-hospital vs 12.2% of in-hospital events",
+    "Most stops were driveline or power-source disconnections (63.4%) or battery depletion (25.0%); findings support checking pump power first"
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** Resuscitating a patient with a durable LVAD starts with a question standard ACLS does not ask: is the pump running? Guidance already says to check the controller and power first, but there have been few numbers on how often a pump stop is the cause.\n\n**What they did.** The authors searched all 114,604 MAUDE reports for HeartMate 3 (2017-2026) and HeartWare HVAD (2012-2026). A deterministic rule built on device problem codes and narrative terms flagged power-related pump stops; a large language model abstracted other details. On manual review of 200 reports, the rule had a positive predictive value of 85% but a sensitivity of 44%, so it likely undercounts.\n\n**What they found.**\n- 2,429 reports described cardiac arrest, acute collapse or a patient found deceased; 81.6% had a documented fatal outcome.\n- After excluding 105 planned withdrawals, a power-related stop was found in 577 of 2,324 reports (24.8%), and in 36.3% of out-of-hospital vs 12.2% of in-hospital reports.\n- Among 691 model-identified stops, 63.4% involved driveline or power disconnection and 25.0% battery depletion; recovery after restart was documented in 134.\n\n**Caveats.** MAUDE is voluntary, unverified and has no denominator, so these are not incidence rates, and timing of the stop relative to collapse was stated in only 170 reports. No full text was available; limitations are not listed here.\n\n**For us.** In any LVAD collapse, in the ED, the GI lab or the OR, the first 30 seconds belong to the controller: listen for the hum, check alarms, cables and batteries, and restart if stopped. It is also a strong argument for drilling transfers and battery changes, the moments when disconnects happen.",
+   "url": "https://doi.org/10.1016/j.resuscitation.2026.111429",
+   "impact": 1,
+   "trialName": "",
+   "firstAuthor": "Haskiah",
+   "title": "Cardiac Arrest and Acute Circulatory Collapse in Patients Supported With Durable Left Ventricular Assist Devices: Insights From the FDA MAUDE Database",
+   "glance": {
+    "design": "Retrospective analysis of FDA MAUDE reports, HeartMate 3 and HVAD",
+    "n": "114,604 reports screened; 2,429 arrest, collapse or found-deceased reports",
+    "outcome": "Power-related pump stop at the event (rule PPV 85%, sensitivity 44%)",
+    "result": "577 of 2,324 reports (24.8%); 36.3% out of hospital vs 12.2% in hospital"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "cms-2026-care-rule-crna-supervision-rfi",
+   "date": "2026-11-10",
+   "dateApprox": false,
+   "journal": "CMS",
+   "jshort": "CMS",
+   "kind": "FDA/Regulatory",
+   "topics": [
+    "general"
+   ],
+   "headline": "CMS asks whether to keep, revise or drop Medicare's CRNA supervision rule; comments close January 11, 2027",
+   "summary": "Inside its CARE deregulation proposed rule (CMS-3484-P, Federal Register November 10, 2026), CMS included a request for information on the Medicare requirement that nurse anesthetists be supervised, and on the state opt-out. It proposes no change.",
+   "takeHome": [
+    "CMS seeks comments on whether anesthesia supervision requirements should be retained, revised or otherwise modified; the rule text proposes no change",
+    "Questions cover opt-out effects on access, safety studies, documentation or coding changes, and consequences of keeping or ending supervision",
+    "Since 2001 a governor can opt a state out; CMS lists 26 states and Guam; comments are due January 11, 2027"
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "summary page",
+   "deepDive": "**Why it matters.** The Medicare Conditions of Participation require that a CRNA be supervised by the operating practitioner or an anesthesiologist unless the state has opted out. Changing it would be the largest federal change to anesthesia staffing rules since the 2001 opt-out, and CMS has now formally asked the question.\n\n**What CMS did.** The Cutting Administrative Requirements for Excellence in Patient Care (CARE) proposed rule, published in the Federal Register on November 10, 2026, is mostly about trimming hospital and nursing-home requirements. Section H, \"Supervision of Anesthesia Services RFI\", asks for comments on the supervision rules for hospitals (42 CFR 482.52), critical access hospitals (485.639), rural emergency hospitals (485.524) and ambulatory surgery centers (416.42). Its six questions ask how the opt-out has changed practice and access, whether recent objective safety studies support a change, what documentation or coding would make outcomes measurable, and what would follow from keeping or ending the policy.\n\n**The positions.**\n- ASA (November 20 statement) urges CMS to keep supervision, saying \"patient safety is not a regulatory burden\", that opt-out studies show no meaningful access gain, and that ending it saves Medicare nothing directly.\n- AANA (December 18 open letter) says dropping the federal mandate would let hospitals still choose anesthesiologist supervision, citing opt-out studies that found no rise in deaths or complications.\n\n**Caveats.** This is a request for information, not a proposal; any change would need a later rulemaking. One trade summary gave an earlier comment date; the Federal Register gives January 11, 2027.\n\n**For us.** Comments go to regulations.gov under CMS-3484-P. Whatever your view, data on supervision models, emergencies and outcomes from your own practice is what the questions ask for.",
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/11/10/2026-22812.txt",
+   "impact": 2,
+   "trialName": "",
+   "firstAuthor": "",
+   "addedAt": "2026-12-28"
+  },
   {
    "id": "chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline",
    "date": "2026-12-22",
