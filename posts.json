@@ -46,6 +46,26 @@
     "seconds": 243,
     "bytes": 1948076,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Effects of subanaesthetic S‐ketamine on postoperative delirium in older patients undergoing thoracic surgery: a randomised, double‐blind, active‐controlled non‐inferiority trial",
+    "authors": [
+     "Wei W",
+     "Lu D",
+     "Zhang A",
+     "Jiang T",
+     "Gu Y",
+     "Chen L",
+     "Zheng X",
+     "Fu W",
+     "Zhou W",
+     "Zhou M",
+     "Yao Y",
+     "Xu B"
+    ],
+    "journal": "Anaesthesia",
+    "doi": "10.1111/anae.70469",
+    "year": 2026
    }
   },
   {
@@ -88,6 +108,21 @@
     "seconds": 195,
     "bytes": 1557356,
     "voice": "kokoro:af_heart"
+   },
+   "citation": {
+    "title": "Cardiac Arrest and Acute Circulatory Collapse in Patients Supported With Durable Left Ventricular Assist Devices: Insights From the FDA MAUDE Database",
+    "authors": [
+     "Haskiah F",
+     "Hamza S",
+     "Yassin M",
+     "Murad O",
+     "Arow Z",
+     "Younis A"
+    ],
+    "journal": "Resuscitation",
+    "doi": "10.1016/j.resuscitation.2026.111429",
+    "year": 2026,
+    "pages": "111429"
    }
   },
   {
