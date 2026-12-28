@@ -40,7 +40,13 @@
     "outcome": "Delirium (3D-CAM) within 4 postoperative days; 12% non-inferiority margin",
     "result": "23.2% vs 22.6%; risk difference 0.6% (95% CI -6.72 to 7.93%), non-inferior"
    },
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-28",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic.mp3",
+    "seconds": 243,
+    "bytes": 1948076,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "resus-2026-lvad-cardiac-arrest-maude-pump-stop",
@@ -76,7 +82,13 @@
     "outcome": "Power-related pump stop at the event (rule PPV 85%, sensitivity 44%)",
     "result": "577 of 2,324 reports (24.8%); 36.3% out of hospital vs 12.2% in hospital"
    },
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-28",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/resus-2026-lvad-cardiac-arrest-maude-pump-stop.mp3",
+    "seconds": 195,
+    "bytes": 1557356,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "cms-2026-care-rule-crna-supervision-rfi",
@@ -103,7 +115,13 @@
    "impact": 2,
    "trialName": "",
    "firstAuthor": "",
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-28",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/cms-2026-care-rule-crna-supervision-rfi.mp3",
+    "seconds": 188,
+    "bytes": 1502636,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "chest-2026-accp-oral-anticoagulant-reversal-bleeding-urgent-surgery-guideline",
