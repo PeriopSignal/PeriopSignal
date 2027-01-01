@@ -1,5 +1,4 @@
-3 post(s) to synthesize with kokoro:af_heart
-  anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic: 243 s, 1902 KB, 63 s to make
-  resus-2026-lvad-cardiac-arrest-maude-pump-stop: 195 s, 1520 KB, 50 s to make
-  cms-2026-care-rule-crna-supervision-rfi: 188 s, 1467 KB, 49 s to make
-synthesized 3, failed 0, 7634 characters, 3 min
+[0;93m2027-01-01 09:08:29.442494702 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+1 post(s) to synthesize with kokoro:af_heart
+  bja-2026-traumox2-1-year-restrictive-liberal-oxygen-trauma: 188 s, 1469 KB, 75 s to make
+synthesized 1, failed 0, 2282 characters, 1 min
