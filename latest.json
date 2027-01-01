@@ -1,6 +1,30 @@
 {
- "newestAddedAt": "2026-12-28",
+ "newestAddedAt": "2027-01-01",
  "posts": [
+  {
+   "id": "bja-2026-traumox2-1-year-restrictive-liberal-oxygen-trauma",
+   "addedAt": "2027-01-01",
+   "date": "2026-12-31",
+   "headline": "TRAUMOX2 at 1 year: restrictive oxygen after trauma did not lower mortality or improve function",
+   "journal": "Br J Anaesth",
+   "kind": "Trial update",
+   "impact": 2,
+   "trialName": "TRAUMOX2",
+   "firstAuthor": "Dinesen",
+   "title": "Mortality and functional outcome 1 year after restrictive versus liberal oxygen for patients with traumatic injuries: follow-up of the TRAUMOX2 randomised clinical trial",
+   "url": "https://doi.org/10.1016/j.bja.2026.11.024",
+   "takeHome": [
+    "One-year mortality was 12.3% with restrictive oxygen and 10.4% with liberal oxygen (risk difference 1.67, 95% CI -1.26 to 4.61; P=0.26).",
+    "There were no differences between groups in secondary outcomes, including Glasgow Outcome Scale Extended scores at 6 and 12 months.",
+    "Restrictive oxygen during the first 8 hours after trauma did not significantly reduce 1-year mortality or improve functional outcomes."
+   ],
+   "glance": {
+    "design": "Pre-planned 1-year follow-up of multicentre RCT: restrictive vs liberal oxygen for 8 h",
+    "n": "1,508 adults with traumatic injuries",
+    "outcome": "1-year mortality; GOSE at 6 and 12 months secondary",
+    "result": "12.3% vs 10.4%, risk difference 1.67 (95% CI -1.26 to 4.61); P=0.26"
+   }
+  },
   {
    "id": "anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic",
    "addedAt": "2026-12-28",

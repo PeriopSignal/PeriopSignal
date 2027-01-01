@@ -1,7 +1,42 @@
 {
  "name": "Periop Signal",
- "generatedAt": "2026-12-28T09:07:35+00:00",
+ "generatedAt": "2027-01-01T09:07:53+00:00",
  "posts": [
+  {
+   "id": "bja-2026-traumox2-1-year-restrictive-liberal-oxygen-trauma",
+   "date": "2026-12-31",
+   "dateApprox": false,
+   "journal": "Br J Anaesth",
+   "jshort": "BJA",
+   "kind": "Trial update",
+   "topics": [
+    "trauma",
+    "criticalCare"
+   ],
+   "headline": "TRAUMOX2 at 1 year: restrictive oxygen after trauma did not lower mortality or improve function",
+   "summary": "This pre-planned follow-up of the TRAUMOX2 randomized trial compares an 8-hour restrictive (SpO2 94%) versus liberal oxygen strategy in 1,508 adults with traumatic injuries, looking at mortality and functional outcome 1 year later.",
+   "takeHome": [
+    "One-year mortality was 12.3% with restrictive oxygen and 10.4% with liberal oxygen (risk difference 1.67, 95% CI -1.26 to 4.61; P=0.26).",
+    "There were no differences between groups in secondary outcomes, including Glasgow Outcome Scale Extended scores at 6 and 12 months.",
+    "Restrictive oxygen during the first 8 hours after trauma did not significantly reduce 1-year mortality or improve functional outcomes."
+   ],
+   "authorLimitations": [],
+   "takeHomeBy": "authors",
+   "authorBasis": "abstract",
+   "deepDive": "**Why it matters.** TRAUMOX2 (JAMA 2025) asked whether an 8-hour restrictive oxygen strategy after trauma beats the liberal oxygen that ATLS-style care has long used. This pre-planned follow-up asks the question that matters to patients: does the strategy change survival and function a year later.\n\n**What they did.** 1,508 adults with trauma-team activation were randomized 1:1, prehospital or on trauma-centre arrival, to restrictive oxygen (SpO2 target 94%) or liberal oxygen (12-15 L/min, or FiO2 0.6-1.0) for 8 hours. The follow-up primary outcome was 1-year mortality, with Glasgow Outcome Scale Extended (GOSE) scores at 6 and 12 months as secondary outcomes.\n\n**What they found.** Median age was 50 and median Injury Severity Score 14. One-year mortality was known for 94.2% and GOSE at 12 months for 78.2%. Mortality was 12.3% with restrictive and 10.4% with liberal oxygen (risk difference 1.67, 95% CI -1.26 to 4.61; P=0.26). Secondary outcomes did not differ.\n\n**Caveats.** The ClinicalTrials.gov primary outcome for TRAUMOX2 is the 30-day composite of death or major respiratory complication, so 1-year mortality, registered as a secondary outcome, is a different primary measure here. The point estimate leans against restriction, and the interval does not exclude a modest harm. GOSE data are missing for about one in five participants. This text was read from the abstract only.\n\n**For anesthesiologists.** Nothing here supports withholding oxygen in the trauma bay or operating room to chase a lower saturation target. Restrictive oxygen gave no long-term survival or functional gain, so the default of generous oxygen during early resuscitation stays defensible.",
+   "url": "https://doi.org/10.1016/j.bja.2026.11.024",
+   "impact": 2,
+   "trialName": "TRAUMOX2",
+   "firstAuthor": "Dinesen",
+   "title": "Mortality and functional outcome 1 year after restrictive versus liberal oxygen for patients with traumatic injuries: follow-up of the TRAUMOX2 randomised clinical trial",
+   "glance": {
+    "design": "Pre-planned 1-year follow-up of multicentre RCT: restrictive vs liberal oxygen for 8 h",
+    "n": "1,508 adults with traumatic injuries",
+    "outcome": "1-year mortality; GOSE at 6 and 12 months secondary",
+    "result": "12.3% vs 10.4%, risk difference 1.67 (95% CI -1.26 to 4.61); P=0.26"
+   },
+   "addedAt": "2027-01-01"
+  },
   {
    "id": "anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic",
    "date": "2026-12-21",
