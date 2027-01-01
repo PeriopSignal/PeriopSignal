@@ -35,7 +35,13 @@
     "outcome": "1-year mortality; GOSE at 6 and 12 months secondary",
     "result": "12.3% vs 10.4%, risk difference 1.67 (95% CI -1.26 to 4.61); P=0.26"
    },
-   "addedAt": "2027-01-01"
+   "addedAt": "2027-01-01",
+   "audio": {
+    "url": "https://github.com/PeriopSignal/PeriopSignal/releases/download/audio/bja-2026-traumox2-1-year-restrictive-liberal-oxygen-trauma.mp3",
+    "seconds": 188,
+    "bytes": 1504940,
+    "voice": "kokoro:af_heart"
+   }
   },
   {
    "id": "anaesthesia-2026-sked-s-ketamine-vs-dexmedetomidine-delirium-thoracic",
